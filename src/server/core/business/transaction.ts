@@ -7,6 +7,7 @@ import transactionService from '@server/service/transactionService';
 import accountService from '@server/service/accountService';
 import authService from '@server/service/authService';
 import logger from '@server/base/logger';
+import { getUserLocale } from '@server/lib/userLocale';
 import type { TransactionType } from '@typings/transaction';
 
 // ============== Query Operations ==============
@@ -33,7 +34,9 @@ export async function getTransactionHistory(
   }
   const accountId = accountInfo.id;
 
-  logger.info(`[business/transaction] getTransactionHistory: accountId=${accountId}, limit=${limit}, offset=${offset}`);
+  logger.info(
+    `[business/transaction] getTransactionHistory: accountId=${accountId}, limit=${limit}, offset=${offset}`,
+  );
 
   try {
     const { transactions, totalCount } = await transactionService.getTransactionHistory(
@@ -46,8 +49,10 @@ export async function getTransactionHistory(
       return `账户 ${accountId} 暂无交易记录。`;
     }
 
+    const userLocale = getUserLocale();
+
     const lines = transactions.map((tx) => {
-      const date = tx.createdAt ? new Date(tx.createdAt).toLocaleDateString('zh-CN') : 'N/A';
+      const date = tx.createdAt ? new Date(tx.createdAt).toLocaleDateString(userLocale) : 'N/A';
       const type = tx.type || 'N/A';
       const symbol = tx.symbol || '-';
       const quantity = tx.quantity !== undefined ? tx.quantity.toString() : '-';
@@ -89,7 +94,9 @@ export async function getTransactionHistoryByDateRange(
   }
   const accountId = accountInfo.id;
 
-  logger.info(`[business/transaction] getTransactionHistoryByDateRange: accountId=${accountId}, ${startDate} ~ ${endDate}`);
+  logger.info(
+    `[business/transaction] getTransactionHistoryByDateRange: accountId=${accountId}, ${startDate} ~ ${endDate}`,
+  );
 
   try {
     const start = new Date(startDate);
@@ -111,8 +118,10 @@ export async function getTransactionHistoryByDateRange(
       return `账户 ${accountId} 在 ${startDate} 至 ${endDate} 期间无交易记录。`;
     }
 
+    const userLocale = getUserLocale();
+
     const lines = transactions.map((tx) => {
-      const date = tx.createdAt ? new Date(tx.createdAt).toLocaleDateString('zh-CN') : 'N/A';
+      const date = tx.createdAt ? new Date(tx.createdAt).toLocaleDateString(userLocale) : 'N/A';
       const type = tx.type || 'N/A';
       const symbol = tx.symbol || '-';
       const quantity = tx.quantity !== undefined ? tx.quantity.toString() : '-';
@@ -148,7 +157,9 @@ export async function getAccountBalance(
   }
   const accountId = accountInfo.id;
 
-  logger.info(`[business/transaction] getAccountBalance: accountId=${accountId}, beforeTransactionId=${beforeTransactionId}`);
+  logger.info(
+    `[business/transaction] getAccountBalance: accountId=${accountId}, beforeTransactionId=${beforeTransactionId}`,
+  );
 
   try {
     const tradingAccount = await accountService.getTradingAccount(accountId);
@@ -171,10 +182,7 @@ export async function getAccountBalance(
  * @param limit - 记录数量限制（默认 50）
  * @returns Markdown 格式的交易摘要
  */
-export async function getTransactionSummary(
-  _accountId: string,
-  limit?: number,
-): Promise<string> {
+export async function getTransactionSummary(_accountId: string, limit?: number): Promise<string> {
   // 自动获取当前用户账户 ID，忽略外部传入的 accountId（防止 AI 编造无效 ID）
   const accountInfo = await authService.getCurrentUserAccount();
   if (!accountInfo) {
@@ -182,7 +190,9 @@ export async function getTransactionSummary(
   }
   const accountId = accountInfo.id;
 
-  logger.info(`[business/transaction] getTransactionSummary: accountId=${accountId}, limit=${limit}`);
+  logger.info(
+    `[business/transaction] getTransactionSummary: accountId=${accountId}, limit=${limit}`,
+  );
 
   try {
     return await transactionService.getTransactionSummaryMarkdown(accountId, limit ?? 50);
@@ -229,7 +239,9 @@ export async function addTransaction(options: {
   }
   const accountId = accountInfo.id;
 
-  logger.info(`[business/transaction] addTransaction: accountId=${accountId}, type=${type}, symbol=${symbol}`);
+  logger.info(
+    `[business/transaction] addTransaction: accountId=${accountId}, type=${type}, symbol=${symbol}`,
+  );
 
   try {
     const transactionData: any = {

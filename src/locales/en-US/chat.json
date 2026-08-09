@@ -1,6 +1,10 @@
 {
   "addAiMessage": "Add AI Message",
   "addUserMessage": "Add User Message",
+  "agent": {
+    "builtin": "Built-in",
+    "switchAgent": "Switch Agent"
+  },
   "artifact": {
     "generating": "Generating...",
     "unknownTitle": "Untitled Artifact"
@@ -83,15 +87,52 @@
     "system": "System",
     "user": "You"
   },
-  "agent": {
-    "builtin": "Built-in",
-    "switchAgent": "Switch Agent"
-  },
   "model": "Model",
   "newChat": "New Chat",
   "noMessages": "No Messages",
   "notLike": "Dislike",
   "notLikeMessage": "Dislike Message",
+  "observability": {
+    "action": "Action",
+    "arguments": "Arguments",
+    "cost": "Cost",
+    "duration": "Duration",
+    "executionTimeline": "Execution Timeline",
+    "file": "File",
+    "inputPrompt": "Input Prompt",
+    "inputTokens": "Input Tokens",
+    "latency": "Latency",
+    "live": "Live",
+    "messages": "Messages",
+    "model": "Model",
+    "noTraceData": "No execution trace data",
+    "output": "Output",
+    "outputTokens": "Output Tokens",
+    "rawAttributes": "Raw Attributes",
+    "result": "Result",
+    "saved": "Saved",
+    "skill": "Skill",
+    "span": {
+      "contextCompression": "Context Compression",
+      "llmCall": "LLM Call",
+      "skillUse": "Skill Use",
+      "toolCall": "Tool Call"
+    },
+    "status": {
+      "error": "Error",
+      "internal": "Internal",
+      "success": "Success"
+    },
+    "timeline": "Timeline",
+    "title": "Observability",
+    "tokens": "Tokens",
+    "tokensAfter": "Tokens After",
+    "tokensBefore": "Tokens Before",
+    "tokensShort": "tok",
+    "tool": "Tool",
+    "tools": "Tools",
+    "total": "Total"
+  },
   "pin": "Pin",
   "pinnedSessions": "Pin",
   "professionalAssistantList": "Assistant List",
@@ -138,46 +179,5 @@
   "withFooter": "With Footer",
   "withRole": "With Role",
   "withSystemRole": "With System Role",
-  "observability": {
-    "title": "Observability",
-    "live": "Live",
-    "tokens": "Tokens",
-    "cost": "Cost",
-    "latency": "Latency",
-    "tools": "Tools",
-    "executionTimeline": "Execution Timeline",
-    "timeline": "Timeline",
-    "noTraceData": "No execution trace data",
-    "total": "Total",
-    "tokensShort": "tok",
-    "span": {
-      "llmCall": "LLM Call",
-      "toolCall": "Tool Call",
-      "skillUse": "Skill Use",
-      "contextCompression": "Context Compression"
-    },
-    "status": {
-      "success": "Success",
-      "error": "Error",
-      "internal": "Internal"
-    },
-    "model": "Model",
-    "duration": "Duration",
-    "inputTokens": "Input Tokens",
-    "outputTokens": "Output Tokens",
-    "messages": "Messages",
-    "inputPrompt": "Input Prompt",
-    "output": "Output",
-    "rawAttributes": "Raw Attributes",
-    "tool": "Tool",
-    "skill": "Skill",
-    "action": "Action",
-    "file": "File",
-    "arguments": "Arguments",
-    "result": "Result",
-    "tokensBefore": "Tokens Before",
-    "tokensAfter": "Tokens After",
-    "saved": "Saved"
-  },
   "zenMode": "Zen Mode"
 }

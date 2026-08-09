@@ -1,4 +1,11 @@
 {
+  "agentEvents": {
+    "completed": "执行完成",
+    "completedWithCount": "执行完成（{{count}} 步）",
+    "running": "执行中...",
+    "status": "状态更新",
+    "toolCall": "调用工具"
+  },
   "sidebar": {
     "documents": {
       "addMarketInfo": "添加市场信息",
@@ -15,25 +22,18 @@
       "aiReports": "AI报告",
       "deepAnalysis": "深度分析",
       "positionManagement": "持仓管理",
-      "taskManagement": "任务管理",
       "scheduledJobs": "定时任务",
+      "taskManagement": "任务管理",
       "tradeRecords": "交易记录"
     },
     "settings": {
-      "settings": "设置",
-      "notification": "通知中心"
+      "notification": "通知中心",
+      "settings": "设置"
     }
   },
   "thinking": {
     "completed": "深度思考完成",
     "completedWithDuration": "深度思考完成（用时 {{duration}} 秒）",
     "inProgress": "深度思考中..."
-  },
-  "agentEvents": {
-    "running": "执行中...",
-    "completed": "执行完成",
-    "completedWithCount": "执行完成（{{count}} 步）",
-    "toolCall": "调用工具",
-    "status": "状态更新"
   }
 }

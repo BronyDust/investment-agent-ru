@@ -1,0 +1,91 @@
+{
+  "actions": {
+    "edit": "Редактировать",
+    "viewDetails": "View Details",
+    "viewInfo": "View Info"
+  },
+  "alerts": {
+    "description": "Risk matters that need attention",
+    "high": "High",
+    "low": "Low",
+    "medium": "Medium",
+    "title": "Risk Alerts"
+  },
+  "currency": {
+    "cny": "¥",
+    "hkd": "HK$",
+    "usd": "$"
+  },
+  "editDialog": {
+    "actions": {
+      "cancel": "Отмена",
+      "save": "Сохранить",
+      "saving": "Сохранение..."
+    },
+    "description": "Modify position information, click save to apply changes.",
+    "fields": {
+      "averageCost": "Average Cost",
+      "quantity": "Position Quantity",
+      "symbol": "Stock Symbol"
+    },
+    "title": "Редактировать Position"
+  },
+  "error": {
+    "description": "Unable to get position data, please try again later",
+    "title": "Load Ошибка"
+  },
+  "filter": {
+    "all": "Все Markets",
+    "cn": "A Shares",
+    "hk": "HK Stocks",
+    "market": "Market",
+    "us": "US Stocks"
+  },
+  "fund": {
+    "noData": "No fund holdings",
+    "search": {
+      "placeholder": "Поиск fund code..."
+    },
+    "table": {
+      "actions": "Actions",
+      "avgNav": "Avg Cost",
+      "fundCode": "Fund Code",
+      "marketValue": "Market Value",
+      "nav": "NAV",
+      "returnRate": "Return Rate",
+      "shares": "Shares",
+      "unrealizedPnL": "Unrealized P&L"
+    },
+    "totalGain": "Total Fund Gain",
+    "totalValue": "Total Fund Value"
+  },
+  "loading": "Загрузка...",
+  "noData": "No position data",
+  "search": {
+    "placeholder": "Поиск stock symbol..."
+  },
+  "sort": {
+    "ascending": "Ascending",
+    "descending": "Descending"
+  },
+  "tab": {
+    "fund": "Funds",
+    "stock": "Stocks"
+  },
+  "table": {
+    "actions": "Actions",
+    "averageCost": "Average Cost",
+    "currentPrice": "Current Price",
+    "holdingInfo": "Holding (Value/Qty)",
+    "market": "Market",
+    "marketValue": "Market Value",
+    "positionRatio": "Position Ratio",
+    "priceInfo": "Price (Current/Avg)",
+    "quantity": "Quantity",
+    "symbol": "Stock Symbol",
+    "unrealizedPnL": "Unrealized P&L"
+  },
+  "title": "Holdings",
+  "totalGain": "Total Position Gain",
+  "totalValue": "Total Stock Value"
+}

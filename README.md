@@ -80,7 +80,7 @@ English Version | [中文版本](./doc/zh/README.md)
 ### Modern Interface
 - Clean dashboard with light/dark themes
 - Real-time data visualization
-- i18n support (English/Chinese)
+- i18n support (English / Chinese / Russian)
 - Desktop app (Electron) support
 
 ## Documentation

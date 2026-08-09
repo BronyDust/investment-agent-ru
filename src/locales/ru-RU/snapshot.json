@@ -1,0 +1,62 @@
+{
+  "benchmark": "Benchmark ({{symbol}})",
+  "collapse": "Collapse",
+  "createButton": "Create Snapshot",
+  "createdOn": "Created on {{date}}",
+  "deleteConfirm": {
+    "cancelButton": "Отмена",
+    "confirmButton": "Подтвердить Удалить",
+    "description": "This action cannot be undone. It will permanently delete the snapshot record from {{date}}.",
+    "title": "Подтвердить Удалить?"
+  },
+  "emptyState": {
+    "description": "Click \"Create Snapshot\" button to record current portfolio state",
+    "title": "No Snapshot Data"
+  },
+  "expand": "Details",
+  "firstSnapshotButton": "Create First Snapshot",
+  "loading": "Загрузка...",
+  "loadingFailed": {
+    "description": "Unable to load snapshot data, please try again later",
+    "title": "Загрузка Ошибка"
+  },
+  "positions": {
+    "count": "Position Count",
+    "detailsTitle": "Position Details",
+    "empty": "No position records",
+    "table": {
+      "costPrice": "Cost Price",
+      "currentPrice": "Current Price",
+      "marketValue": "Market Value",
+      "pnl": "P&L",
+      "quantity": "Quantity",
+      "symbol": "Symbol"
+    },
+    "totalValue": "Общая стоимость"
+  },
+  "refreshButton": "Обновить",
+  "retryButton": "Повторить",
+  "source": {
+    "backfill": "Backfill",
+    "manual": "Manual",
+    "scheduled": "Scheduled"
+  },
+  "stats": {
+    "cashBalance": "Денежные средства Balance",
+    "earliestSnapshot": "Earliest Snapshot",
+    "latestSnapshot": "Latest Snapshot",
+    "positionCount": "Position Count",
+    "positionCountDiff": "{{count}} vs prev",
+    "positionValue": "Position Value",
+    "totalSnapshots": "Total Snapshots",
+    "totalValue": "Общая стоимость"
+  },
+  "subtitle": "Record historical states of your portfolio for performance analysis and report generation",
+  "title": "Портфель Snapshots",
+  "toasts": {
+    "createFailed": "Creation failed: {{message}}",
+    "createSuccess": "Snapshot created successfully",
+    "deleteFailed": "Deletion failed: {{message}}",
+    "deleteSuccess": "Snapshot deleted"
+  }
+}

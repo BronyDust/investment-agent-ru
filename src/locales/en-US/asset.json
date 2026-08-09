@@ -13,6 +13,10 @@
       "noData": ""
     }
   },
+  "common": {
+    "hideAmount": "Hide Amount",
+    "showAmount": "Show Amount"
+  },
   "concentrationChart": {
     "asset": "Asset",
     "description": "Distribution of assets in your portfolio",
@@ -140,9 +144,5 @@
     "position": "Asset Structure",
     "revenue": "Performance"
   },
-  "title": "Asset Management",
-  "common": {
-    "hideAmount": "Hide Amount",
-    "showAmount": "Show Amount"
-  }
+  "title": "Asset Management"
 }

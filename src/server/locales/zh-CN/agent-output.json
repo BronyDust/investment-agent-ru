@@ -1,0 +1,13 @@
+{
+  "diversification": {
+    "totalValue": "总价值: ${{value}}",
+    "cash": "现金: ${{value}}"
+  },
+  "scenario": {
+    "totalValue": "当前投资组合总价值: ${{value}}"
+  },
+  "strategy": {
+    "totalValue": "总价值: ${{value}}",
+    "cash": "现金: ${{value}}"
+  }
+}

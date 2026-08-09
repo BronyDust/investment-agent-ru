@@ -63,10 +63,7 @@ const fetchSnapshot = async (id: number) => {
 };
 
 const createSnapshot = async (payload: { date?: string; source?: SnapshotSource }) => {
-  const response = await post<{ success: boolean; data: SnapshotRecord }>(
-    '/api/snapshot',
-    payload,
-  );
+  const response = await post<{ success: boolean; data: SnapshotRecord }>('/api/snapshot', payload);
   return response.data;
 };
 
@@ -116,8 +113,8 @@ export const useDeleteSnapshot = () => {
 };
 
 // 辅助函数：格式化金额（cents to dollars）
-export const formatCentsToDollars = (cents: number): string => {
-  return `$${(cents / 100).toLocaleString('en-US', {
+export const formatCentsToDollars = (cents: number, locale: string = 'en-US'): string => {
+  return `$${(cents / 100).toLocaleString(locale, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -148,16 +145,13 @@ export const computeSnapshotDiff = (
   current: SnapshotRecord,
   prev: SnapshotRecord,
 ): SnapshotDiff => {
-  const safePct = (diff: number, base: number) =>
-    base !== 0 ? (diff / base) * 100 : 0;
+  const safePct = (diff: number, base: number) => (base !== 0 ? (diff / base) * 100 : 0);
 
   const totalDiff = current.totalValueCents - prev.totalValueCents;
   const posDiff =
-    current.positions.totalPositionsValueCents -
-    prev.positions.totalPositionsValueCents;
+    current.positions.totalPositionsValueCents - prev.positions.totalPositionsValueCents;
   const cashDiff = current.cashBalanceCents - prev.cashBalanceCents;
-  const countDiff =
-    current.positions.positionCount - prev.positions.positionCount;
+  const countDiff = current.positions.positionCount - prev.positions.positionCount;
 
   return {
     totalValueDiffCents: totalDiff,

@@ -6,6 +6,7 @@
 import scheduledJobService from '@server/service/scheduledJobService';
 import authService from '@server/service/authService';
 import logger from '@server/base/logger';
+import { getUserLocale } from '@server/lib/userLocale';
 import type { JobType } from '@/types/scheduledJob';
 
 export async function createScheduledJobBiz(
@@ -35,15 +36,18 @@ export async function createScheduledJobBiz(
       timeoutMs: options?.timeoutMs,
     });
 
+    const userLocale = getUserLocale();
     const nextRunStr = job.nextRunAt
-      ? job.nextRunAt.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+      ? job.nextRunAt.toLocaleString(userLocale, { timeZone: 'Asia/Shanghai' })
       : '未知';
 
     return `定时任务创建成功！\nID: ${job.id}\n名称: ${job.name}\n类型: ${job.jobType}\nCron: ${job.cronExpression}\n下次执行: ${nextRunStr}`;
   } catch (e) {
     const msg = (e as Error).message;
     if (msg === 'INVALID_CRON_EXPRESSION') {
-      throw new Error(`Cron 表达式无效: "${cronExpression}"，请使用标准 cron 格式（如 "0 9 * * 1"）`);
+      throw new Error(
+        `Cron 表达式无效: "${cronExpression}"，请使用标准 cron 格式（如 "0 9 * * 1"）`,
+      );
     }
     throw new Error(`定时任务创建失败: ${msg}`);
   }
@@ -59,6 +63,7 @@ export async function listScheduledJobsBiz(): Promise<string> {
   logger.info(`[business/scheduledJob] listScheduledJobsBiz: userId=${userId}`);
   try {
     const { items } = await scheduledJobService.listJobs(userId);
+    const userLocale = getUserLocale();
 
     if (items.length === 0) {
       return '您目前没有设置任何定时任务。';
@@ -67,7 +72,7 @@ export async function listScheduledJobsBiz(): Promise<string> {
     const lines = items.map((job) => {
       const status = job.isEnabled ? '启用' : '禁用';
       const nextRun = job.nextRunAt
-        ? job.nextRunAt.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+        ? job.nextRunAt.toLocaleString(userLocale, { timeZone: 'Asia/Shanghai' })
         : '无';
       return `[${job.id}] [${status}] ${job.name} (${job.jobType}) — cron: ${job.cronExpression} — 下次: ${nextRun}`;
     });

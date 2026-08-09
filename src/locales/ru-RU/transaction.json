@@ -1,0 +1,88 @@
+{
+  "asset": {
+    "allocationChart": {
+      "noData": "[to be translated]:"
+    }
+  },
+  "dialog": {
+    "addButton": "Добавить Transaction",
+    "amount": "Amount",
+    "assetType": "Asset Type",
+    "cancel": "Отмена",
+    "crypto": "Crypto",
+    "currencyType": "Currency Type",
+    "description": "Description",
+    "descriptionPlaceholder": "Please enter transaction description",
+    "etf": "ETF",
+    "fund": "Fund",
+    "fundCode": "Fund Code",
+    "fundCodePlaceholder": "Please enter fund code, e.g. 110011",
+    "fundPrice": "NAV",
+    "fundPricePlaceholder": "Please enter NAV ({{symbol}})",
+    "fundQuantity": "Shares",
+    "fundQuantityPlaceholder": "Please enter fund shares",
+    "marketType": "Market Type",
+    "price": "Price",
+    "pricePlaceholder": "Please enter price ({{symbol}})",
+    "quantity": "Quantity",
+    "quantityPlaceholder": "Please enter quantity",
+    "stock": "Stock",
+    "submitting": "Adding...",
+    "symbol": "Symbol",
+    "symbolPlaceholder": "Please enter symbol, e.g. AAPL",
+    "time": "Trade Time",
+    "timePlaceholder": "Please select trade time",
+    "title": "Добавить Transaction Record",
+    "tradeType": "Type",
+    "tradeTypePlaceholder": "Select type",
+    "type": {
+      "buy": "Buy",
+      "deposit": "Deposit",
+      "sell": "Sell",
+      "withdrawal": "Withdrawal"
+    }
+  },
+  "history": {
+    "addButton": "Добавить",
+    "editButton": "Редактировать",
+    "error": "Ошибка loading transaction records",
+    "filter": {
+      "all": "Все Types",
+      "buy": "Buy",
+      "deposit": "Deposit",
+      "sell": "Sell",
+      "withdrawal": "Withdrawal"
+    },
+    "loading": "Загрузка transaction records...",
+    "market": {
+      "CN": "A Поделиться",
+      "HK": "HK Stock",
+      "US": "US Stock"
+    },
+    "noRecords": "No transaction records",
+    "reload": "Reload",
+    "reverseButton": "Reverse",
+    "reverseConfirm": {
+      "cancel": "Отмена",
+      "confirm": "Подтвердить Reverse",
+      "description": "Reversing this transaction will roll back related position and balance changes. This action cannot be undone. Are you sure?",
+      "error": "Reverse failed: {{message}}",
+      "success": "Transaction has been successfully reversed",
+      "title": "Подтвердить Reverse Transaction"
+    },
+    "searchPlaceholder": "Поиск transactions...",
+    "table": {
+      "action": "Action",
+      "amount": "Amount",
+      "description": "Description",
+      "market": "Market",
+      "price": "Price",
+      "quantity": "Quantity",
+      "symbol": "Symbol",
+      "time": "Time",
+      "type": "Type"
+    },
+    "title": "Transaction History"
+  },
+  "title": "Transaction"
+}

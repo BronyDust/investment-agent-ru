@@ -6,16 +6,13 @@
     "edit": "Edit",
     "refresh": "Refresh",
     "save": "Save",
-  "view": "View"
- },
- "navigation": {
-   "back": "Back"
- },
- "assetTypeLabels": {
-    "stock": "Stock",
+    "view": "View"
+  },
+  "assetTypeLabels": {
+    "crypto": "Crypto",
     "etf": "ETF",
     "fund": "Fund",
-    "crypto": "Crypto"
+    "stock": "Stock"
   },
   "basicInfo": {
     "buttons": {
@@ -45,22 +42,22 @@
     "title": "Asset Basic Information"
   },
   "companyInfo": {
+    "addTitle": "Add Company Info",
     "buttons": {
       "cancel": "Cancel",
       "save": "Save",
       "saving": "Saving..."
     },
-    "editTitle": "Edit Company Info",
-    "addTitle": "Add Company Info",
     "description": "Please enter the title and content of the company info",
-    "fundEditTitle": "Edit Fund Info",
-    "fundAddTitle": "Add Fund Info",
-    "fundDescription": "Please enter the title and content of the fund info",
+    "editTitle": "Edit Company Info",
     "error": "Error",
     "fields": {
       "content": "Content",
       "title": "Title"
     },
+    "fundAddTitle": "Add Fund Info",
+    "fundDescription": "Please enter the title and content of the fund info",
+    "fundEditTitle": "Edit Fund Info",
     "placeholders": {
       "content": "Please enter content",
       "title": "Please enter title"
@@ -218,6 +215,9 @@
     "title": "Investment Memo"
   },
   "loading": "Loading...",
+  "navigation": {
+    "back": "Back"
+  },
   "save": {
     "failed": "Save failed",
     "success": "Save successful"

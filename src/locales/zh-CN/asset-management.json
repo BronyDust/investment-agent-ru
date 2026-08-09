@@ -1,9 +1,9 @@
 {
- "actions": {
-   "edit": "编辑",
-   "viewInfo": "查看信息",
-   "viewDetails": "查看详情"
- },
+  "actions": {
+    "edit": "编辑",
+    "viewDetails": "查看详情",
+    "viewInfo": "查看信息"
+  },
   "alerts": {
     "description": "需要关注的风险事项",
     "high": "高",
@@ -41,6 +41,24 @@
     "market": "市场",
     "us": "美股"
   },
+  "fund": {
+    "noData": "暂无基金持仓",
+    "search": {
+      "placeholder": "搜索基金代码..."
+    },
+    "table": {
+      "actions": "操作",
+      "avgNav": "持仓成本",
+      "fundCode": "基金代码",
+      "marketValue": "市值",
+      "nav": "单位净值",
+      "returnRate": "收益率",
+      "shares": "份额",
+      "unrealizedPnL": "浮动盈亏"
+    },
+    "totalGain": "基金总收益",
+    "totalValue": "基金总市值"
+  },
   "loading": "加载中...",
   "noData": "暂无持仓数据",
   "search": {
@@ -50,40 +68,22 @@
     "ascending": "升序",
     "descending": "降序"
   },
+  "tab": {
+    "fund": "基金持仓",
+    "stock": "股票持仓"
+  },
   "table": {
     "actions": "操作",
     "averageCost": "均价",
     "currentPrice": "当前价",
-    "priceInfo": "价格 (当前/均价)",
-    "market": "市场",
     "holdingInfo": "持仓 (市值/数量)",
+    "market": "市场",
     "marketValue": "市值",
     "positionRatio": "持仓占比",
+    "priceInfo": "价格 (当前/均价)",
     "quantity": "数量",
     "symbol": "股票代码",
     "unrealizedPnL": "持仓盈亏"
-  },
-  "tab": {
-    "stock": "股票持仓",
-    "fund": "基金持仓"
-  },
-  "fund": {
-    "table": {
-      "fundCode": "基金代码",
-      "shares": "份额",
-      "nav": "单位净值",
-      "avgNav": "持仓成本",
-      "marketValue": "市值",
-      "unrealizedPnL": "浮动盈亏",
-      "returnRate": "收益率",
-      "actions": "操作"
-    },
-    "totalValue": "基金总市值",
-    "totalGain": "基金总收益",
-    "noData": "暂无基金持仓",
-    "search": {
-      "placeholder": "搜索基金代码..."
-    }
   },
   "title": "持仓管理",
   "totalGain": "持仓总收益",

@@ -1,0 +1,91 @@
+{
+  "actions": {
+    "addInfo": "Добавить Market Info",
+    "reload": "Reload"
+  },
+  "dateRange": {
+    "label": "Date Range:",
+    "to": "to"
+  },
+  "detail": {
+    "backToList": "Назад to List",
+    "contentMode": "Content Mode",
+    "contentModeAI": "AI Summary",
+    "contentModeOriginal": "Original",
+    "delete": "Удалить",
+    "deleteConfirm": {
+      "cancel": "Отмена",
+      "confirm": "Удалить",
+      "deleting": "Deleting...",
+      "description": "Are you sure you want to delete this market info? This action cannot be undone.",
+      "title": "Подтвердить Удалить"
+    },
+    "edit": "Редактировать",
+    "importanceLabel": "Importance",
+    "noData": {
+      "description": "The specified market information was not found.",
+      "title": "No Data"
+    },
+    "publishedAt": "Published At",
+    "sections": {
+      "keyDataPoints": "Key Data Points",
+      "keyTopics": "Key Topics",
+      "marketImpact": "Market Impact",
+      "originalContent": "Original Content",
+      "relatedAssets": "Related Assets",
+      "source": "Source",
+      "sourceName": "Source Name",
+      "sourceUrl": "Source URL",
+      "summary": "Summary"
+    },
+    "sentiment": "Sentiment",
+    "updatedAt": "Updated At"
+  },
+  "edit": {
+    "buttons": {
+      "cancel": "Отмена",
+      "save": "Сохранить",
+      "saving": "Сохранение..."
+    },
+    "fields": {
+      "importance": "Importance (1-10)",
+      "keyDataPoints": "Key Data Points",
+      "keyTopics": "Key Topics",
+      "marketImpact": "Market Impact",
+      "sentiment": "Sentiment",
+      "sentimentPlaceholder": "Select sentiment",
+      "sourceName": "Source Name",
+      "sourceUrl": "Source URL",
+      "summary": "Summary",
+      "title": "Title"
+    },
+    "title": "Редактировать Market Info"
+  },
+  "error": {
+    "deleteFailed": "Удалить failed",
+    "fetchDetailFailed": "Ошибка to fetch market info detail",
+    "fetchFailed": "Ошибка to fetch data",
+    "reload": "Reload",
+    "saveFailed": "Сохранить failed",
+    "title": "Ошибка",
+    "unknown": "Unknown error"
+  },
+  "importance": "Importance",
+  "list": {
+    "noData": {
+      "description": "No asset market information available.",
+      "title": "No Data"
+    }
+  },
+  "loading": "Загрузка...",
+  "sentiment": {
+    "negative": "Negative",
+    "neutral": "Neutral",
+    "positive": "Positive"
+  },
+  "tabs": {
+    "dateRange": "Date Range",
+    "latest": "Latest News"
+  },
+  "title": "Информация о рынке актива"
+}

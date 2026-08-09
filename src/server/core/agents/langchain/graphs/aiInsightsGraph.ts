@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { chatModelOpenAI, ModelMap } from '@server/core/agents/langchain/provider/chatModel';
 import logger from '@/server/base/logger';
 import { recordPrompt } from '@/server/utils/file';
+import { getUserLocale } from '@server/lib/userLocale';
 import { createDeepAgent } from 'deepagents';
 import { HumanMessage } from 'langchain';
 
@@ -87,12 +88,10 @@ export class AIInsightsGraph {
 
 **持仓详情：**
 ${positions
-  .map(
-    (pos) => {
-        const cs = pos.currency === 'CNY' ? '¥' : pos.currency === 'HKD' ? 'HK$' : '$';
-        return `${pos.symbol}: ${pos.quantity}股 @ ${cs}${pos.currentPrice} (${(((pos.currentPrice * pos.quantity) / (portfolio.totalValue || 1)) * 100).toFixed(1)}%)${pos.investmentMemo ? ` - 投资笔记: ${pos.investmentMemo}` : ''}`;
-      },
-  )
+  .map((pos) => {
+    const cs = pos.currency === 'CNY' ? '¥' : pos.currency === 'HKD' ? 'HK$' : '$';
+    return `${pos.symbol}: ${pos.quantity}股 @ ${cs}${pos.currentPrice} (${(((pos.currentPrice * pos.quantity) / (portfolio.totalValue || 1)) * 100).toFixed(1)}%)${pos.investmentMemo ? ` - 投资笔记: ${pos.investmentMemo}` : ''}`;
+  })
   .join('\n')}
 
 **投资组合概况：**
@@ -126,7 +125,12 @@ ${JSON.stringify(portfolio, null, 2)}
 ${JSON.stringify(portfolioAnalysis, null, 2)}
 
 **持仓详情：**
-${positions.map((pos) => { const cs = pos.currency === 'CNY' ? '¥' : pos.currency === 'HKD' ? 'HK$' : '$'; return `${pos.symbol}: ${pos.quantity}股 @ ${cs}${pos.currentPrice}${pos.investmentMemo ? ` - 投资笔记: ${pos.investmentMemo}` : ''}`; }).join('\n')}
+${positions
+  .map((pos) => {
+    const cs = pos.currency === 'CNY' ? '¥' : pos.currency === 'HKD' ? 'HK$' : '$';
+    return `${pos.symbol}: ${pos.quantity}股 @ ${cs}${pos.currentPrice}${pos.investmentMemo ? ` - 投资笔记: ${pos.investmentMemo}` : ''}`;
+  })
+  .join('\n')}
 
 请识别以下风险类型：
 1. 集中度风险
@@ -204,7 +208,8 @@ ${positions.map((pos) => `${pos.symbol}${pos.investmentMemo ? ` (${pos.investmen
 
       // 获取时间相关信息
       const now = new Date();
-      const nowStr = now.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
+      const userLocale = getUserLocale();
+      const nowStr = now.toLocaleString(userLocale, { timeZone: 'Asia/Shanghai' });
 
       // 计算数据新鲜度
       const dataFreshnessMap = calculateDataFreshness(positions);

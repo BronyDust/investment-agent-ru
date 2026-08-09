@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RegisterForm } from './auth-forms/RegisterForm';
 import { LoginForm } from './auth-forms/LoginForm';
 import { Alert } from '@renderer/components/ui/alert';
+import { LanguageSwitcher } from '@renderer/components/language-switcher';
 
 export default function AuthPage() {
+  const { t } = useTranslation('auth');
   const [hasUsers, setHasUsers] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,19 +24,19 @@ export default function AuthPage() {
           setShowLogin(data.data.hasUsers);
         }
       } catch (err) {
-        setError('检查用户状态失败');
+        setError(t('checkUsersFailed'));
       } finally {
         setLoading(false);
       }
     };
 
     checkUsers();
-  }, []);
+  }, [t]);
 
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="text-muted-foreground">加载中...</div>
+        <div className="text-muted-foreground">{t('loading')}</div>
       </div>
     );
   }
@@ -49,43 +52,48 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      {showLogin ? (
-        <div className="w-full max-w-md">
-          <LoginForm />
-          <p className="text-center mt-4 text-sm text-muted-foreground">
-            没有账号？{' '}
-            <button
-              type="button"
-              onClick={() => setShowLogin(false)}
-              className="text-primary hover:underline"
-            >
-              去注册
-            </button>
-          </p>
-        </div>
-      ) : (
-        <div className="w-full max-w-md">
-          <RegisterForm />
-          {!hasUsers && (
+    <div className="flex min-h-screen flex-col p-4">
+      <div className="flex justify-end">
+        <LanguageSwitcher />
+      </div>
+      <div className="flex flex-1 items-center justify-center">
+        {showLogin ? (
+          <div className="w-full max-w-md">
+            <LoginForm />
             <p className="text-center mt-4 text-sm text-muted-foreground">
-              这是第一个账户，创建后将跳转到交易账户设置
-            </p>
-          )}
-          {hasUsers && (
-            <p className="text-center mt-4 text-sm text-muted-foreground">
-              已有账号？{' '}
+              {t('register.switchToRegister')}{' '}
               <button
                 type="button"
-                onClick={() => setShowLogin(true)}
+                onClick={() => setShowLogin(false)}
                 className="text-primary hover:underline"
               >
-                去登录
+                {t('register.switchToRegisterLink')}
               </button>
             </p>
-          )}
-        </div>
-      )}
+          </div>
+        ) : (
+          <div className="w-full max-w-md">
+            <RegisterForm />
+            {!hasUsers && (
+              <p className="text-center mt-4 text-sm text-muted-foreground">
+                {t('register.firstAccountHint')}
+              </p>
+            )}
+            {hasUsers && (
+              <p className="text-center mt-4 text-sm text-muted-foreground">
+                {t('register.switchToLogin')}{' '}
+                <button
+                  type="button"
+                  onClick={() => setShowLogin(true)}
+                  className="text-primary hover:underline"
+                >
+                  {t('register.switchToLoginLink')}
+                </button>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

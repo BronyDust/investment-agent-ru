@@ -1,9 +1,9 @@
 {
- "actions": {
-   "edit": "Edit",
-   "viewInfo": "View Info",
-   "viewDetails": "View Details"
- },
+  "actions": {
+    "edit": "Edit",
+    "viewDetails": "View Details",
+    "viewInfo": "View Info"
+  },
   "alerts": {
     "description": "Risk matters that need attention",
     "high": "High",
@@ -41,6 +41,24 @@
     "market": "Market",
     "us": "US Stocks"
   },
+  "fund": {
+    "noData": "No fund holdings",
+    "search": {
+      "placeholder": "Search fund code..."
+    },
+    "table": {
+      "actions": "Actions",
+      "avgNav": "Avg Cost",
+      "fundCode": "Fund Code",
+      "marketValue": "Market Value",
+      "nav": "NAV",
+      "returnRate": "Return Rate",
+      "shares": "Shares",
+      "unrealizedPnL": "Unrealized P&L"
+    },
+    "totalGain": "Total Fund Gain",
+    "totalValue": "Total Fund Value"
+  },
   "loading": "Loading...",
   "noData": "No position data",
   "search": {
@@ -50,40 +68,22 @@
     "ascending": "Ascending",
     "descending": "Descending"
   },
+  "tab": {
+    "fund": "Funds",
+    "stock": "Stocks"
+  },
   "table": {
     "actions": "Actions",
     "averageCost": "Average Cost",
     "currentPrice": "Current Price",
-    "priceInfo": "Price (Current/Avg)",
-    "market": "Market",
     "holdingInfo": "Holding (Value/Qty)",
+    "market": "Market",
     "marketValue": "Market Value",
     "positionRatio": "Position Ratio",
+    "priceInfo": "Price (Current/Avg)",
     "quantity": "Quantity",
     "symbol": "Stock Symbol",
     "unrealizedPnL": "Unrealized P&L"
-  },
-  "tab": {
-    "stock": "Stocks",
-    "fund": "Funds"
-  },
-  "fund": {
-    "table": {
-      "fundCode": "Fund Code",
-      "shares": "Shares",
-      "nav": "NAV",
-      "avgNav": "Avg Cost",
-      "marketValue": "Market Value",
-      "unrealizedPnL": "Unrealized P&L",
-      "returnRate": "Return Rate",
-      "actions": "Actions"
-    },
-    "totalValue": "Total Fund Value",
-    "totalGain": "Total Fund Gain",
-    "noData": "No fund holdings",
-    "search": {
-      "placeholder": "Search fund code..."
-    }
   },
   "title": "Holdings",
   "totalGain": "Total Position Gain",

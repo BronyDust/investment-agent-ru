@@ -1,11 +1,23 @@
 'use client';
 
 import * as React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@renderer/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@renderer/components/ui/card';
 import { Label } from '@renderer/components/ui/label';
 import { Button } from '@renderer/components/ui/button';
 import { Switch } from '@renderer/components/ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@renderer/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@renderer/components/ui/select';
 import { Separator } from '@renderer/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@renderer/components/ui/avatar';
 import { Check, Globe, Bell, User, Camera, Trash2 } from 'lucide-react';
@@ -14,11 +26,13 @@ import { SupportedLanguage } from '@typings/user';
 import { useTranslation } from 'react-i18next';
 import i18nInstance, { defaultLanguage } from '@renderer/lib/i18n';
 
-type GeneralSettingsProps = object
+type GeneralSettingsProps = object;
 
-export default function GeneralSettings({
-  // Add props if needed
-}: GeneralSettingsProps) {
+export default function GeneralSettings(
+  {
+    // Add props if needed
+  }: GeneralSettingsProps,
+) {
   const { t } = useTranslation('setting');
   // const [dataRetention, setDataRetention] = React.useState('30d');
   const [saving, setSaving] = React.useState(false);
@@ -26,13 +40,16 @@ export default function GeneralSettings({
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   // 从store获取和更新所有设置，优先使用 i18n 当前语言避免闪烁
-  const storeLanguage = useUserStore(state => state.preference.language);
-  const currentLanguage = storeLanguage || (i18nInstance.language as SupportedLanguage) || defaultLanguage;
-  const currentNotifications = useUserStore(state => state.preference.enableNotifications ?? false);
-  const currentAutoSave = useUserStore(state => state.preference.autoSave ?? true);
-  const currentAvatar = useUserStore(state => state.avatar);
-  const updatePreference = useUserStore(state => state.updatePreference);
-  const updateAvatar = useUserStore(state => state.updateAvatar);
+  const storeLanguage = useUserStore((state) => state.preference.language);
+  const currentLanguage =
+    storeLanguage || (i18nInstance.language as SupportedLanguage) || defaultLanguage;
+  const currentNotifications = useUserStore(
+    (state) => state.preference.enableNotifications ?? false,
+  );
+  const currentAutoSave = useUserStore((state) => state.preference.autoSave ?? true);
+  const currentAvatar = useUserStore((state) => state.avatar);
+  const updatePreference = useUserStore((state) => state.updatePreference);
+  const updateAvatar = useUserStore((state) => state.updateAvatar);
 
   const handleLanguageChange = async (value: string) => {
     const newLanguage = value as SupportedLanguage;
@@ -87,7 +104,7 @@ export default function GeneralSettings({
     setSaving(true);
     // 实际保存操作已经在各个变更处理函数中完成
     // 这里可以执行额外的保存逻辑
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500));
     setSaved(true);
     setSaving(false);
     setTimeout(() => setSaved(false), 2000);
@@ -98,9 +115,7 @@ export default function GeneralSettings({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">{t('general.title')}</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            {t('general.description')}
-          </p>
+          <p className="text-sm text-muted-foreground mt-1">{t('general.description')}</p>
         </div>
         {saved && (
           <div className="flex items-center gap-2 text-sm text-green-600">
@@ -144,9 +159,7 @@ export default function GeneralSettings({
                   </Button>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">
-                JPG, PNG or GIF. Max 2MB.
-              </p>
+              <p className="text-xs text-muted-foreground">JPG, PNG or GIF. Max 2MB.</p>
             </div>
             <input
               ref={fileInputRef}
@@ -175,33 +188,33 @@ export default function GeneralSettings({
         <CardContent className="space-y-6">
           <div className="grid grid-cols-2">
             <div className="space-y-2">
-            <Label htmlFor="language">{t('general.language')}</Label>
-            <Select value={currentLanguage} onValueChange={handleLanguageChange}>
-              <SelectTrigger id="language">
-                <SelectValue placeholder={t('general.selectLanguage')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="zh-CN">{t('language.zh-CN')}</SelectItem>
-                <SelectItem value="en-US">{t('language.en-US')}</SelectItem>
+              <Label htmlFor="language">{t('general.language')}</Label>
+              <Select value={currentLanguage} onValueChange={handleLanguageChange}>
+                <SelectTrigger id="language">
+                  <SelectValue placeholder={t('general.selectLanguage')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="zh-CN">{t('language.zh-CN')}</SelectItem>
+                  <SelectItem value="en-US">{t('language.en-US')}</SelectItem>
+                  <SelectItem value="ru-RU">{t('language.ru-RU')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="timezone">{t('general.timezone')}</Label>
-            <Select defaultValue="Asia/Shanghai">
-              <SelectTrigger id="timezone">
-                <SelectValue placeholder={t('general.selectTimezone')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Asia/Shanghai">{t('general.asiaShanghai')}</SelectItem>
-                <SelectItem value="Asia/Tokyo">{t('general.asiaTokyo')}</SelectItem>
-                <SelectItem value="America/New_York">{t('general.americaNewYork')}</SelectItem>
-                <SelectItem value="Europe/London">{t('general.europeLondon')}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="timezone">{t('general.timezone')}</Label>
+              <Select defaultValue="Asia/Shanghai">
+                <SelectTrigger id="timezone">
+                  <SelectValue placeholder={t('general.selectTimezone')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Asia/Shanghai">{t('general.asiaShanghai')}</SelectItem>
+                  <SelectItem value="Asia/Tokyo">{t('general.asiaTokyo')}</SelectItem>
+                  <SelectItem value="America/New_York">{t('general.americaNewYork')}</SelectItem>
+                  <SelectItem value="Europe/London">{t('general.europeLondon')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </CardContent>
       </Card>

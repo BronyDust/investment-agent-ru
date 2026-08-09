@@ -7,6 +7,7 @@
 import { SSEEmitter } from '@server/base/sseEmitter';
 import { streamClaude } from './claudeClient';
 import { getToolDisplayName } from './toolNameMapper';
+import { getUserLocale } from '@server/lib/userLocale';
 import logger from '@server/base/logger';
 import type {
   SSEEvent,
@@ -15,7 +16,12 @@ import type {
   ApiProvider,
   FileAttachment,
 } from '@/types';
-import type { IAgentEngine, EngineRunContext, EngineRunResult, ClaudeEngineExtra } from '@server/core/engine/types';
+import type {
+  IAgentEngine,
+  EngineRunContext,
+  EngineRunResult,
+  ClaudeEngineExtra,
+} from '@server/core/engine/types';
 
 export class ClaudeEngine implements IAgentEngine {
   readonly name = 'claude';
@@ -90,7 +96,11 @@ export class ClaudeEngine implements IAgentEngine {
         },
       });
 
-      const { content: finalContent, usage } = await this.consumeStream(stream, emitter, ctx.messageId);
+      const { content: finalContent, usage } = await this.consumeStream(
+        stream,
+        emitter,
+        ctx.messageId,
+      );
 
       return {
         content: finalContent,
@@ -145,7 +155,8 @@ export class ClaudeEngine implements IAgentEngine {
               case 'tool_use': {
                 try {
                   const toolData = JSON.parse(event.data);
-                  const displayName = getToolDisplayName(toolData.name, 'zh-CN', true);
+                  const locale = getUserLocale();
+                  const displayName = getToolDisplayName(toolData.name, locale, true);
                   await emitter.sendToolUseEvent(toolData.id, displayName, toolData.input);
                   await emitter.sendStatus(`tool ${toolData.name} started`, {
                     id: toolData.id,

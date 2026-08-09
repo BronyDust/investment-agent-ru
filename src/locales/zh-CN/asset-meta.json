@@ -6,16 +6,13 @@
     "edit": "编辑",
     "refresh": "刷新",
     "save": "保存",
-  "view": "查看"
- },
- "navigation": {
-   "back": "返回"
- },
- "assetTypeLabels": {
-    "stock": "股票",
+    "view": "查看"
+  },
+  "assetTypeLabels": {
+    "crypto": "加密货币",
     "etf": "ETF基金",
     "fund": "基金",
-    "crypto": "加密货币"
+    "stock": "股票"
   },
   "basicInfo": {
     "buttons": {
@@ -45,22 +42,22 @@
     "title": "资产基本信息"
   },
   "companyInfo": {
+    "addTitle": "添加公司纪要",
     "buttons": {
       "cancel": "取消",
       "save": "保存",
       "saving": "保存中..."
     },
-    "editTitle": "编辑公司纪要",
-    "addTitle": "添加公司纪要",
     "description": "请输入公司纪要的标题和内容",
-    "fundEditTitle": "编辑基金概况",
-    "fundAddTitle": "添加基金概况",
-    "fundDescription": "请输入基金概况的标题和内容",
+    "editTitle": "编辑公司纪要",
     "error": "错误",
     "fields": {
       "content": "内容",
       "title": "标题"
     },
+    "fundAddTitle": "添加基金概况",
+    "fundDescription": "请输入基金概况的标题和内容",
+    "fundEditTitle": "编辑基金概况",
     "placeholders": {
       "content": "请输入内容",
       "title": "请输入标题"
@@ -218,6 +215,9 @@
     "title": "投资笔记"
   },
   "loading": "加载中...",
+  "navigation": {
+    "back": "返回"
+  },
   "save": {
     "failed": "保存失败",
     "success": "保存成功"

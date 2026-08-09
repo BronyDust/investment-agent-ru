@@ -1,0 +1,183 @@
+{
+  "addAiMessage": "Добавить AI Message",
+  "addUserMessage": "Добавить User Message",
+  "agent": {
+    "builtin": "Встроенные",
+    "switchAgent": "Switch Agent"
+  },
+  "artifact": {
+    "generating": "Generating...",
+    "unknownTitle": "Untitled Artifact"
+  },
+  "backToBottom": "Назад to Bottom",
+  "beforeUnloadWarning": "You have requests being generated, are you sure you want to leave?",
+  "cancelPin": "Отмена Pin",
+  "clearChatMessages": "Clear Chat Messages",
+  "clearHistory": "Clear History",
+  "confirm": {
+    "deleteSessionSuccess": "Successfully deleted",
+    "deleteSessionTitle": "The session will be deleted and cannot be recovered. Please proceed with caution."
+  },
+  "continue": "Continue",
+  "conversation": {
+    "delete": "Удалить Conversation",
+    "export": "Export",
+    "new": "New Conversation",
+    "rename": "Rename",
+    "share": "Поделиться",
+    "title": "Conversation"
+  },
+  "copy": "Copy",
+  "copySuccess": "Copy Успешно",
+  "defaultAgent": "Default Agent",
+  "delete": "Удалить",
+  "deleteAndRegenerate": "Удалить and Regenerate",
+  "edit": "Редактировать",
+  "errorOccurred": "Ошибка Occurred",
+  "exportChat": "Export Chat",
+  "feedback": {
+    "betterAnswer": {
+      "placeholder": "Please enter",
+      "title": "What do you think is the ideal answer?"
+    },
+    "cancel": "Отмена",
+    "misunderstanding": {
+      "answerNotRelevant": "Answer not relevant",
+      "cannotUnderstandContext": "Cannot understand context",
+      "missedProblem": "Missed problems made",
+      "noUnderstandInstruction": "Did not understand instruction",
+      "title": "Misunderstanding"
+    },
+    "poorAnswer": {
+      "formatError": "Format error",
+      "logicalConfusion": "Logical confusion",
+      "repetitiveAnswer": "Repetitive answer",
+      "title": "Poor Answer"
+    },
+    "submit": "Отправить",
+    "title": "Further Feedback"
+  },
+  "historySummary": "History Summary",
+  "imageFormat": "Image Format",
+  "importChat": "Import Chat",
+  "inbox": {
+    "description": "Comprehensive Investment Research Analysis",
+    "title": "Investment Research Analysis"
+  },
+  "includeTool": "Include Tool",
+  "includeUser": "Include User",
+  "input": {
+    "send": "Send",
+    "warp": "Return"
+  },
+  "inputPlaceholder": "Input Message",
+  "json": "JSON",
+  "like": "Like",
+  "likeCancelSuccess": "Like Отмена Успешно",
+  "likeMessage": "Like Message",
+  "likeSuccess": "Like Успешно",
+  "maxTokens": "Max Tokens",
+  "message": {
+    "assistant": "Assistant",
+    "copied": "Скопировано",
+    "copy": "Copy",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "regenerate": "Regenerate",
+    "system": "System",
+    "user": "You"
+  },
+  "model": "Model",
+  "newChat": "New Chat",
+  "noMessages": "No Messages",
+  "notLike": "Dislike",
+  "notLikeMessage": "Dislike Message",
+  "observability": {
+    "action": "Action",
+    "arguments": "Arguments",
+    "cost": "Cost",
+    "duration": "Duration",
+    "executionTimeline": "Execution Timeline",
+    "file": "File",
+    "inputPrompt": "Input Prompt",
+    "inputTokens": "Input Tokens",
+    "latency": "Latency",
+    "live": "Live",
+    "messages": "Messages",
+    "model": "Model",
+    "noTraceData": "No execution trace data",
+    "output": "Output",
+    "outputTokens": "Output Tokens",
+    "rawAttributes": "Raw Attributes",
+    "result": "Result",
+    "saved": "Saved",
+    "skill": "Skill",
+    "span": {
+      "contextCompression": "Context Compression",
+      "llmCall": "LLM Call",
+      "skillUse": "Skill Use",
+      "toolCall": "Tool Call"
+    },
+    "status": {
+      "error": "Ошибка",
+      "internal": "Internal",
+      "success": "Успешно"
+    },
+    "timeline": "Timeline",
+    "title": "Observability",
+    "tokens": "Tokens",
+    "tokensAfter": "Tokens After",
+    "tokensBefore": "Tokens Before",
+    "tokensShort": "tok",
+    "tool": "Tool",
+    "tools": "Tools",
+    "total": "Total"
+  },
+  "pin": "Pin",
+  "pinnedSessions": "Pin",
+  "professionalAssistantList": "Assistant List",
+  "rag": {
+    "userQuery": {
+      "actions": {
+        "delete": "Удалить Query",
+        "regenerate": "Regenerate Query"
+      }
+    }
+  },
+  "regenerate": "Regenerate",
+  "retry": "Повторить",
+  "screenshot": "Screenshot",
+  "send": "Send",
+  "sendWithCmdEnter": "Send with Cmd + Enter",
+  "sendWithEnter": "Send with Enter",
+  "sessionConfig": {
+    "defaultDescription": "Activate brain cluster, spark thinking. Your AI assistant, communicating with you here",
+    "defaultTitle": "Общие Assistant",
+    "inboxDescription": "Activate brain cluster, spark thinking. Your AI assistant, communicating with you here",
+    "inboxTitle": "Just Chat",
+    "selectModelMessage": "Please select a model"
+  },
+  "shareFooterTitle": "Ваш ИИ-ассистент для инвестиций",
+  "shareTitle": "Поделиться",
+  "stop": "Stop",
+  "systemPrompt": "System Prompt",
+  "temperature": "Temperature",
+  "text": "Text",
+  "title": "Title",
+  "toggleAssistantPanel": "Show/Hide Assistant Panel",
+  "toggleTopicPanel": "Show/Hide Topic Panel",
+  "tools": {
+    "plugins": {
+      "groupName": "Встроенные Plugins"
+    },
+    "skills": {
+      "groupName": "Skills"
+    }
+  },
+  "typing": "Typing...",
+  "withBackground": "With Background",
+  "withFooter": "With Footer",
+  "withRole": "With Role",
+  "withSystemRole": "With System Role",
+  "zenMode": "Zen Mode"
+}
