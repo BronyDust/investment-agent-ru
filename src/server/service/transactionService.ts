@@ -1,13 +1,17 @@
 import { TransactionRecordType, TransactionType } from '@typings/transaction';
 import logger from '@server/base/logger';
 import positionService from './positionService';
-import { transactionRepository, type UpdateTransactionData } from '../repository/transactionRepository';
+import {
+  transactionRepository,
+  type UpdateTransactionData,
+} from '../repository/transactionRepository';
 import { transactions, assetPositions, accountFunds } from '@/drizzle/schema';
 import { eq, and, gte, lte } from 'drizzle-orm';
 import { AssetType, MarketType } from '@typings/asset';
 import { accountFundRepository } from '../repository/accountFundRepository';
 import priceService from './priceService';
 import { db } from '@server/lib/db';
+import { getUserLocale } from '@server/lib/userLocale';
 
 export class TransactionService {
   constructor() {
@@ -142,18 +146,24 @@ export class TransactionService {
       // 如果是出入金交易，同步更新账户资金余额
       if (transactionData.type === 'deposit' || transactionData.type === 'withdrawal') {
         // 使用 Repository 查询账户资金
-        const accountFund = await accountFundRepository.findByAccountId(parseInt(transactionData.accountId));
+        const accountFund = await accountFundRepository.findByAccountId(
+          parseInt(transactionData.accountId),
+        );
 
         if (accountFund) {
           // 计算新的余额：入金增加，出金减少
-          const balanceChange = transactionData.type === 'deposit' ? totalAmountCents : -totalAmountCents;
+          const balanceChange =
+            transactionData.type === 'deposit' ? totalAmountCents : -totalAmountCents;
           const newAmountCents = accountFund.amountCents + balanceChange;
 
           // 更新账户资金余额
-          await accountFundRepository.updateBalance(parseInt(transactionData.accountId), newAmountCents);
+          await accountFundRepository.updateBalance(
+            parseInt(transactionData.accountId),
+            newAmountCents,
+          );
 
           logger.info(
-            `Account balance updated for deposit/withdrawal: accountId=${transactionData.accountId}, type=${transactionData.type}, change=${balanceChange / 100}, newBalance=${newAmountCents / 100}`
+            `Account balance updated for deposit/withdrawal: accountId=${transactionData.accountId}, type=${transactionData.type}, change=${balanceChange / 100}, newBalance=${newAmountCents / 100}`,
           );
         } else {
           // 如果没有 accountFunds 记录，创建一条新的（入金时）
@@ -161,33 +171,45 @@ export class TransactionService {
             await accountFundRepository.createAccountFund({
               accountId: parseInt(transactionData.accountId),
               amountCents: totalAmountCents,
-              currency: transactionData.market === 'HK' ? 'HKD' :
-                       transactionData.market === 'CN' ? 'CNY' : 'USD',
+              currency:
+                transactionData.market === 'HK'
+                  ? 'HKD'
+                  : transactionData.market === 'CN'
+                    ? 'CNY'
+                    : 'USD',
               leverage: 1,
             });
             logger.info(
-              `Created new account funds record for deposit: accountId=${transactionData.accountId}, amount=${totalAmountCents / 100}`
+              `Created new account funds record for deposit: accountId=${transactionData.accountId}, amount=${totalAmountCents / 100}`,
             );
           }
         }
       }
 
-     // 如果是股票/基金交易，则更新仓位
-     if (transactionData.type === 'buy' || transactionData.type === 'sell') {
+      // 如果是股票/基金交易，则更新仓位
+      if (transactionData.type === 'buy' || transactionData.type === 'sell') {
         // 更新账户资金余额：买入扣减，卖出增加
-        const accountFund = await accountFundRepository.findByAccountId(parseInt(transactionData.accountId));
+        const accountFund = await accountFundRepository.findByAccountId(
+          parseInt(transactionData.accountId),
+        );
         if (accountFund) {
           // 买入扣减现金，卖出增加现金
-          const balanceChange = transactionData.type === 'buy' ? -totalAmountCents : totalAmountCents;
+          const balanceChange =
+            transactionData.type === 'buy' ? -totalAmountCents : totalAmountCents;
           const newAmountCents = accountFund.amountCents + balanceChange;
-          
+
           if (newAmountCents < 0) {
-            throw new Error(`账户余额不足：当前余额 $${(accountFund.amountCents / 100).toFixed(2)}，需要 $${(totalAmountCents / 100).toFixed(2)}`);
+            throw new Error(
+              `账户余额不足：当前余额 $${(accountFund.amountCents / 100).toFixed(2)}，需要 $${(totalAmountCents / 100).toFixed(2)}`,
+            );
           }
-          
-          await accountFundRepository.updateBalance(parseInt(transactionData.accountId), newAmountCents);
+
+          await accountFundRepository.updateBalance(
+            parseInt(transactionData.accountId),
+            newAmountCents,
+          );
           logger.info(
-            `[TransactionService] Account balance updated for ${transactionData.type}: accountId=${transactionData.accountId}, change=${balanceChange / 100}, newBalance=${newAmountCents / 100}`
+            `[TransactionService] Account balance updated for ${transactionData.type}: accountId=${transactionData.accountId}, change=${balanceChange / 100}, newBalance=${newAmountCents / 100}`,
           );
         } else {
           // 买入时必须有账户资金记录
@@ -221,7 +243,9 @@ export class TransactionService {
               market: transactionData.market as MarketType,
             });
           } catch (error) {
-            logger.warn(`[TransactionService] Failed to ensure assetMeta for ${transactionData.symbol}: ${error}`);
+            logger.warn(
+              `[TransactionService] Failed to ensure assetMeta for ${transactionData.symbol}: ${error}`,
+            );
           }
         }
       }
@@ -368,19 +392,25 @@ export class TransactionService {
       const newTotalAmountCents = updatedTransaction.totalAmountCents || 0;
 
       // 处理出入金交易对余额的影响
-      if (originalType === 'deposit' || originalType === 'withdrawal' ||
-          newType === 'deposit' || newType === 'withdrawal') {
+      if (
+        originalType === 'deposit' ||
+        originalType === 'withdrawal' ||
+        newType === 'deposit' ||
+        newType === 'withdrawal'
+      ) {
         // 使用 Repository 查询账户资金
-        const accountFund = await accountFundRepository.findByAccountId(existingTransaction.accountId);
+        const accountFund = await accountFundRepository.findByAccountId(
+          existingTransaction.accountId,
+        );
 
         if (accountFund) {
           let balanceChangeCents = 0;
 
           // 撤销原交易的影响
           if (originalType === 'deposit') {
-            balanceChangeCents -= originalTotalAmountCents;  // 入金要减去
+            balanceChangeCents -= originalTotalAmountCents; // 入金要减去
           } else if (originalType === 'withdrawal') {
-            balanceChangeCents += originalTotalAmountCents;  // 出金要加回
+            balanceChangeCents += originalTotalAmountCents; // 出金要加回
           }
 
           // 应用新交易的影响
@@ -394,10 +424,13 @@ export class TransactionService {
             const newAmountCents = accountFund.amountCents + balanceChangeCents;
 
             // 使用 Repository 更新账户资金余额
-            await accountFundRepository.updateBalance(existingTransaction.accountId, newAmountCents);
+            await accountFundRepository.updateBalance(
+              existingTransaction.accountId,
+              newAmountCents,
+            );
 
             logger.info(
-              `Account balance updated for transaction update: accountId=${existingTransaction.accountId}, balanceChange=${balanceChangeCents / 100}, newBalance=${newAmountCents / 100}`
+              `Account balance updated for transaction update: accountId=${existingTransaction.accountId}, balanceChange=${balanceChangeCents / 100}, newBalance=${newAmountCents / 100}`,
             );
           }
         }
@@ -466,9 +499,10 @@ export class TransactionService {
             newSector = transactionData.sector;
           }
 
-          const newMarket = transactionData.market || (existingTransaction.market as 'US' | 'CN' | 'HK' | undefined);
-          const positionCurrency =
-            newSector === 'fund' && newMarket === 'CN' ? 'CNY' : 'USD';
+          const newMarket =
+            transactionData.market ||
+            (existingTransaction.market as 'US' | 'CN' | 'HK' | undefined);
+          const positionCurrency = newSector === 'fund' && newMarket === 'CN' ? 'CNY' : 'USD';
 
           await positionService.processTransaction(
             existingTransaction.accountId,
@@ -647,7 +681,10 @@ export class TransactionService {
 
     // 事务外预先读取所有需要的数据（避免 SQLite 嵌套事务问题）
     let accountFundData: { id: number; amountCents: number } | null = null;
-    let existingPosition: { id: number; quantity: number; averagePriceCents: number } | null | undefined = null;
+    let existingPosition:
+      | { id: number; quantity: number; averagePriceCents: number }
+      | null
+      | undefined = null;
 
     if (type === 'deposit' || type === 'withdrawal') {
       accountFundData = await accountFundRepository.findByAccountId(accountId);
@@ -655,7 +692,9 @@ export class TransactionService {
 
     if (type === 'buy' || type === 'sell') {
       if (!symbol || quantity <= 0) {
-        throw new Error(`撤销失败：交易缺少必要的持仓信息 (symbol=${symbol}, quantity=${quantity})`);
+        throw new Error(
+          `撤销失败：交易缺少必要的持仓信息 (symbol=${symbol}, quantity=${quantity})`,
+        );
       }
       existingPosition = await positionService.getPositionBySymbol(accountId, symbol);
 
@@ -699,18 +738,21 @@ export class TransactionService {
           // 撤销买入：减少持仓（existingPosition 已在事务外校验不为 null）
           const newQuantity = existingPosition!.quantity - quantity;
           if (newQuantity === 0) {
-            await tx
-              .delete(assetPositions)
-              .where(eq(assetPositions.id, existingPosition!.id));
+            await tx.delete(assetPositions).where(eq(assetPositions.id, existingPosition!.id));
           } else {
             // 重新计算均价：移除该笔买入对均价的影响
-            const originalTotalCost = existingPosition!.averagePriceCents * existingPosition!.quantity;
+            const originalTotalCost =
+              existingPosition!.averagePriceCents * existingPosition!.quantity;
             const removedCost = priceCents * quantity;
             const newTotalCost = originalTotalCost - removedCost;
             const newAveragePriceCents = Math.round(newTotalCost / newQuantity);
             await tx
               .update(assetPositions)
-              .set({ quantity: newQuantity, averagePriceCents: newAveragePriceCents, updatedAt: new Date() })
+              .set({
+                quantity: newQuantity,
+                averagePriceCents: newAveragePriceCents,
+                updatedAt: new Date(),
+              })
               .where(eq(assetPositions.id, existingPosition!.id));
           }
         } else {
@@ -724,18 +766,16 @@ export class TransactionService {
             // 持仓已被完全清除，重新创建
             const sector: AssetType = txn.market === 'CN' ? 'fund' : 'stock';
             const currency = txn.market === 'HK' ? 'HKD' : txn.market === 'CN' ? 'CNY' : 'USD';
-            await tx
-              .insert(assetPositions)
-              .values({
-                accountId,
-                symbol,
-                quantity,
-                averagePriceCents: priceCents,
-                sector,
-                currency,
-                createdAt: new Date(),
-                updatedAt: new Date(),
-              });
+            await tx.insert(assetPositions).values({
+              accountId,
+              symbol,
+              quantity,
+              averagePriceCents: priceCents,
+              sector,
+              currency,
+              createdAt: new Date(),
+              updatedAt: new Date(),
+            });
           }
         }
       }
@@ -768,22 +808,23 @@ export class TransactionService {
     sections.push('| 日期 | 类型 |代码 | 数量 | 价格 | 金额 |');
     sections.push('|------|------|----------|------|------|------|');
 
+    const userLocale = getUserLocale();
+
     transactions.forEach((transaction) => {
-      const date = transaction.createdAt ? new Date(transaction.createdAt).toLocaleDateString('zh-CN') : 'N/A';
+      const date = transaction.createdAt
+        ? new Date(transaction.createdAt).toLocaleDateString(userLocale)
+        : 'N/A';
       const type = transaction.type || 'N/A';
       const symbol = transaction.symbol || 'N/A';
       const quantity = transaction.quantity !== undefined ? transaction.quantity.toString() : 'N/A';
       const price = transaction.price !== undefined ? `$${transaction.price.toFixed(2)}` : 'N/A';
       const amount = transaction.amount !== undefined ? `$${transaction.amount.toFixed(2)}` : 'N/A';
 
-      sections.push(
-        `| ${date} | ${type} | ${symbol} | ${quantity} | ${price} | ${amount} |`,
-      );
+      sections.push(`| ${date} | ${type} | ${symbol} | ${quantity} | ${price} | ${amount} |`);
     });
 
     return sections.join('\n');
   }
-
 }
 
 const transactionService = new TransactionService();

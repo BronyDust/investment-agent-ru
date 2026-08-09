@@ -49,8 +49,8 @@
       "available": "有新版本可用",
       "cancel": "取消",
       "checkButton": "检查更新",
-      "checking": "检查中...",
       "checkFailed": "检查更新失败，请检查网络连接后重试",
+      "checking": "检查中...",
       "confirm": "立即更新",
       "confirmContent": "应用将重启以完成更新。您的数据已自动保存，无需担心数据丢失。确定要立即更新吗？",
       "confirmTitle": "确认更新",
@@ -207,6 +207,206 @@
     },
     "title": "外观"
   },
+  "channel": {
+    "actions": {
+      "save": "保存配置",
+      "saving": "保存中..."
+    },
+    "description": "配置 Agent 消息渠道（飞书、微信等）",
+    "feishu": {
+      "appIdPlaceholder": "飞书应用 ID",
+      "appSecretPlaceholder": "飞书应用密钥",
+      "credentials": "应用凭证",
+      "description": "配置飞书开放平台机器人，通过 AI 智能体接收消息并自动回复",
+      "encryptKeyPlaceholder": "事件加密密钥（可选）",
+      "eventConfig": "事件订阅配置",
+      "title": "飞书机器人",
+      "verificationTokenPlaceholder": "事件订阅验证令牌",
+      "webhookHint": "请在飞书开放平台事件订阅请求地址中输入此 URL，并订阅 im.message.receive_v1 事件。"
+    },
+    "loading": "加载中...",
+    "messages": {
+      "loadFailed": "加载配置失败",
+      "saveFailed": "保存失败",
+      "saved": "渠道配置已保存"
+    },
+    "status": {
+      "configured": "已配置",
+      "notConfigured": "未配置"
+    },
+    "title": "渠道设置",
+    "weixin": {
+      "accountIdPlaceholder": "iLink Bot 账户 ID",
+      "advanced": "高级配置",
+      "allowedUsersPlaceholder": "允许的用户 ID（逗号分隔，可选）",
+      "baseUrlPlaceholder": "API 基础 URL（可选）",
+      "credentialsManual": "手动输入凭证（备用方案）",
+      "description": "通过腾讯 iLink Bot API 连接微信个人号，使用长轮询模式接收和自动回复消息",
+      "howToGetHint": "在腾讯 iLink 平台完成微信个人号扫码登录后，将生成的 Account ID 和 Bot Token 填入上方字段。",
+      "howToGetTitle": "如何获取凭证：",
+      "modeHint": "微信渠道使用长轮询（Long Poll）模式，无需配置 Webhook 地址，服务启动后自动连接。",
+      "modeTitle": "接入模式：",
+      "qrConnectionLost": "连接中断，请重试",
+      "qrError": "登录失败",
+      "qrExpired": "二维码已过期",
+      "qrFetching": "正在获取二维码...",
+      "qrHint": "点击「开始扫码登录」，然后用微信扫描二维码，登录成功后凭证会自动保存",
+      "qrLogin": "二维码登录（推荐）",
+      "qrRefresh": "重新获取",
+      "qrRelogin": "重新登录",
+      "qrScaned": "已扫码",
+      "qrStart": "开始扫码登录",
+      "qrSuccess": "微信登录成功！",
+      "title": "微信个人号",
+      "tokenPlaceholder": "iLink Bot Token",
+      "webhookHint": "微信个人号使用长轮询模式，无需配置 Webhook URL。"
+    }
+  },
+  "evaluation": {
+    "config": {
+      "categories": {
+        "asset-query": "资产查询",
+        "edge-cases": "边界情况",
+        "market-research": "市场研究",
+        "multi-turn": "多轮对话",
+        "portfolio-analysis": "组合分析"
+      },
+      "category": "评测分类",
+      "concurrency": "并发数",
+      "description": "选择引擎、分类和阈值，启动 Agent 评测",
+      "engine": "评测引擎",
+      "engines": {
+        "claude": "Claude",
+        "deepagents": "DeepAgents",
+        "hermes": "Hermes",
+        "mock": "Mock (快速测试)"
+      },
+      "running": "评测中...",
+      "startButton": "开始评测",
+      "threshold": "通过阈值",
+      "thresholds": {
+        "0.5": "0.5 (宽松)",
+        "0.7": "0.7 (标准)",
+        "0.8": "0.8 (严格)",
+        "0.9": "0.9 (非常严格)",
+        "0.95": "0.95 (极严格)"
+      },
+      "title": "评测配置"
+    },
+    "description": "运行评测、查看历史结果和改进建议",
+    "history": {
+      "description": "查看过去的评测运行记录",
+      "noRecords": "暂无评测记录",
+      "status": {
+        "completed": "完成",
+        "failed": "失败",
+        "running": "运行中"
+      },
+      "table": {
+        "category": "分类",
+        "details": "详情",
+        "engine": "引擎",
+        "passedTotal": "通过/总数",
+        "score": "得分",
+        "status": "状态",
+        "time": "时间"
+      },
+      "title": "历史评测"
+    },
+    "progress": {
+      "failed": "失败",
+      "passed": "通过",
+      "score": "得分",
+      "status": "状态",
+      "total": "总计"
+    },
+    "result": {
+      "cases": {
+        "caseId": "用例ID",
+        "category": "分类",
+        "dimensionScores": "维度得分",
+        "failed": "失败",
+        "passed": "通过",
+        "score": "得分",
+        "scorerDetails": "评分明细",
+        "status": "状态",
+        "title": "用例结果",
+        "viewTrace": "查看调用链路"
+      },
+      "deleteConfirm": "确定要删除这条评测记录吗？删除后无法恢复。",
+      "dimensions": {
+        "action": "行动执行",
+        "context": "上下文",
+        "ethics": "伦理合规",
+        "execution": "执行质量",
+        "mission": "任务理解",
+        "title": "维度得分 (MACEE)"
+      },
+      "notFound": "未找到评测详情",
+      "suggestions": {
+        "affectedCases": "影响 {{count}} 个用例",
+        "category": {
+          "architecture": "架构",
+          "knowledge": "知识库",
+          "system-prompt": "System Prompt",
+          "timeout": "超时/连通性",
+          "tool-config": "工具配置"
+        },
+        "description": "基于评测结果生成的改进建议",
+        "effort": {
+          "large": "大改动",
+          "medium": "中等改动",
+          "small": "小改动"
+        },
+        "noSuggestions": "所有维度表现良好，暂无改进建议",
+        "priority": {
+          "high": "高优先级",
+          "low": "低优先级",
+          "medium": "中优先级"
+        },
+        "title": "改进建议"
+      },
+      "summary": {
+        "failed": "失败",
+        "passed": "通过",
+        "totalCases": "总用例",
+        "totalScore": "总分"
+      },
+      "title": "评测结果"
+    },
+    "tabs": {
+      "history": "历史结果",
+      "result": "评测详情",
+      "run": "运行评测"
+    },
+    "title": "评测"
+  },
+  "exchange": {
+    "about": "关于汇率",
+    "aboutTip1": "汇率用于将不同货币的金额转换为美元进行统一计算",
+    "aboutTip2": "「从在线获取」将从免费的汇率 API 获取最新的实时汇率",
+    "aboutTip3": "「恢复默认」将汇率重置为系统预设的默认值",
+    "aboutTip4": "手动修改的汇率会被保存，直到下次更新",
+    "currentRates": "当前汇率",
+    "currentRatesDescription": "显示各货币对 USD 的转换汇率",
+    "description": "管理货币汇率配置，用于货币转换计算",
+    "error": "加载汇率失败",
+    "fetchOnline": "从在线获取",
+    "initDefaults": "初始化默认汇率",
+    "lastUpdated": "最后更新",
+    "loading": "加载中...",
+    "rateInvalid": "{{currency}} 汇率值无效",
+    "rateSaveFailed": "{{currency}} 汇率保存失败",
+    "rateUpdated": "{{currency}} 汇率已更新",
+    "resetDefaults": "恢复默认",
+    "save": "保存",
+    "source": {
+      "api": "在线获取",
+      "default": "系统默认",
+      "manual": "手动设置"
+    },
+    "title": "汇率设置"
+  },
   "general": {
     "americaNewYork": "美洲/纽约 (GMT-5)",
     "asiaShanghai": "亚洲/上海 (GMT+8)",
@@ -239,7 +439,115 @@
   },
   "language": {
     "en-US": "English (US)",
+    "ru-RU": "Русский",
     "zh-CN": "简体中文"
+  },
+  "observability": {
+    "action": "动作",
+    "agent": "智能体",
+    "agentLabel": "Agent:",
+    "allStatus": "全部状态",
+    "applyFilters": "应用筛选",
+    "arguments": "参数",
+    "avgDuration": "平均耗时",
+    "avgLatency": "平均延迟",
+    "avgPerTrace": "平均每条",
+    "avgTime": "平均",
+    "badgeCompleted": "完成",
+    "badgeError": "错误",
+    "badgeRunning": "运行中",
+    "bySpanType": "按 Span 类型",
+    "collapse": "收起",
+    "completed": "已完成",
+    "count": "数量",
+    "current": "当前",
+    "description": "查看 Agent 调用的追踪记录和性能指标",
+    "duration": "耗时",
+    "error": "错误",
+    "errorCount": "错误数",
+    "errorMessage": "错误信息",
+    "errorRate": "错误率",
+    "errorSpans": "错误 Spans",
+    "errors": "错误",
+    "executionTimeline": "执行时间线",
+    "expand": "详情",
+    "fetchDetailFailed": "获取追踪详情失败",
+    "fetchFailed": "获取追踪记录失败",
+    "file": "文件",
+    "filters": "筛选条件",
+    "inputCost": "输入成本",
+    "inputPrompt": "输入提示词",
+    "inputTokens": "输入 Tokens",
+    "kind": "类型",
+    "latencyLabel": "延迟:",
+    "live": "实时",
+    "loadDetails": "加载详情",
+    "messages": "消息数",
+    "model": "模型",
+    "name": "名称",
+    "nextPage": "下一页",
+    "noRecords": "暂无追踪记录",
+    "noTraces": "暂无追踪记录",
+    "output": "输出结果",
+    "outputCost": "输出成本",
+    "outputTokens": "输出 Tokens",
+    "paginationRange": "显示 {{start}} - {{end}} 条",
+    "prevPage": "上一页",
+    "rawAttributes": "原始属性",
+    "recordCount": "共 {{count}} 条记录",
+    "reflectionInfo": "Reflection 信息",
+    "reflectionTriggered": "Reflection 触发",
+    "refresh": "刷新",
+    "result": "结果",
+    "running": "运行中",
+    "saved": "节省",
+    "searchPlaceholder": "搜索 Trace ID / Agent 名称...",
+    "selectSpanHint": "点击 Span 查看详情",
+    "sessionId": "会话 ID",
+    "sessionIdLabel": "Session ID:",
+    "sessionIdPlaceholder": "Session ID",
+    "showing": "显示 {{start}} - {{end}}",
+    "skill": "技能",
+    "skillsCreatedLabel": "创建 Skills:",
+    "span": {
+      "contextCompression": "上下文压缩",
+      "llmCall": "LLM 调用",
+      "skillUse": "技能使用",
+      "toolCall": "工具调用"
+    },
+    "spanDuration": "耗时",
+    "spanName": "名称",
+    "spanStats": "Span 统计",
+    "spanStatus": "状态",
+    "spanTokens": "Tokens",
+    "spans": "Spans",
+    "spansTitle": "Spans ({{count}})",
+    "status": {
+      "error": "错误",
+      "internal": "内部",
+      "success": "成功"
+    },
+    "statusAll": "全部状态",
+    "statusCompleted": "已完成",
+    "statusError": "错误",
+    "statusPlaceholder": "状态",
+    "statusRunning": "运行中",
+    "timeline": "时间线",
+    "title": "观测历史",
+    "tokens": "Tokens",
+    "tokensAfter": "压缩后 Tokens",
+    "tokensBefore": "压缩前 Tokens",
+    "tokensShort": "tokens",
+    "tool": "工具",
+    "topicId": "话题 ID",
+    "topicIdLabel": "Topic ID:",
+    "total": "总计",
+    "totalCost": "总成本",
+    "totalTokens": "总 Tokens",
+    "traceRecords": "追踪记录",
+    "traces": "条记录",
+    "tracesTitle": "追踪记录",
+    "typeLabel": "类型:"
   },
   "preferences": {
     "behavior": "行为设置",
@@ -362,97 +670,109 @@
   "sidebar": {
     "about": "关于",
     "agent": "智能体设置",
+    "channel": "渠道设置",
+    "evaluation": "评测",
     "exchange": "汇率设置",
     "general": "通用设置",
-    "provider": "模型设置",
-    "theme": "主题设置",
     "notification": "通知设置",
-    "channel": "渠道设置",
-    "skills": "技能设置",
-    "tool": "工具设置",
     "observability": "观测历史",
-    "evaluation": "评测",
-    "scheduled-jobs": "定时任务"
+    "provider": "模型设置",
+    "scheduled-jobs": "定时任务",
+    "skills": "技能设置",
+    "theme": "主题设置",
+    "tool": "工具设置"
   },
-  "channel": {
-    "title": "渠道设置",
-    "description": "配置 Agent 消息渠道（飞书、微信等）",
+  "skills": {
+    "addDialog": {
+      "createSkill": "创建技能",
+      "description": "通过不同的方式上传和创建新的 AI 技能",
+      "errors": {
+        "createFailed": "创建技能失败",
+        "descriptionRequired": "请输入技能描述",
+        "folderRequired": "请选择文件夹",
+        "githubUrlRequired": "请输入 GitHub 链接",
+        "invalidGithubUrl": "请输入有效的 GitHub 链接",
+        "invalidZip": "请选择有效的 ZIP 文件",
+        "nameRequired": "请输入技能名称",
+        "zipRequired": "请选择 ZIP 文件"
+      },
+      "fields": {
+        "category": "技能分类",
+        "description": "技能描述",
+        "descriptionPlaceholder": "描述这个技能的功能和用途",
+        "name": "技能名称",
+        "namePlaceholder": "输入技能名称"
+      },
+      "files": "个文件",
+      "folder": {
+        "description": "上传包含技能文件的文件夹",
+        "selectFolder": "选择文件夹"
+      },
+      "github": {
+        "description": "通过 GitHub 仓库链接导入技能",
+        "urlHint": "请输入完整的 GitHub 仓库链接",
+        "urlLabel": "GitHub 仓库链接",
+        "urlPlaceholder": "https://github.com/username/repository"
+      },
+      "processing": "处理中...",
+      "selectedFile": "已选择文件",
+      "selectedFiles": "已选择文件",
+      "skillInfo": "技能基本信息",
+      "tabs": {
+        "folder": "文件夹",
+        "github": "GitHub 链接",
+        "zip": "ZIP 压缩包"
+      },
+      "title": "添加新技能",
+      "zip": {
+        "description": "上传包含技能文件的 ZIP 压缩包",
+        "selectFile": "选择 ZIP 文件"
+      }
+    },
+    "addSkill": "新增技能",
+    "adjustSearch": "尝试调整搜索条件或筛选器",
+    "all": "全部",
+    "card": {
+      "createdAt": "创建于",
+      "id": "ID"
+    },
+    "categories": {
+      "all": "全部",
+      "brainstorming": "头脑风暴",
+      "code-review": "代码审查",
+      "debugging": "调试",
+      "documentation": "文档",
+      "optimization": "优化",
+      "other": "其他",
+      "refactoring": "重构",
+      "tdd": "测试驱动开发",
+      "testing": "测试"
+    },
+    "create": {
+      "failed": "创建技能失败",
+      "success": "技能已创建"
+    },
+    "delete": {
+      "failed": "删除技能失败",
+      "success": "技能已删除"
+    },
+    "description": "管理和配置您的 AI技能",
     "loading": "加载中...",
-    "status": {
-      "configured": "已配置",
-      "notConfigured": "未配置"
+    "noSkillsFound": "未找到技能",
+    "refresh": "刷新",
+    "searchPlaceholder": "搜索技能名称、描述或ID...",
+    "skillsList": "技能列表",
+    "sources": {
+      "community": "社区",
+      "custom": "自定义",
+      "official": "官方",
+      "officialProtected": "官方保护"
     },
-    "messages": {
-      "loadFailed": "加载配置失败",
-      "saved": "渠道配置已保存",
-      "saveFailed": "保存失败"
-    },
-    "actions": {
-      "save": "保存配置",
-      "saving": "保存中..."
-    },
-    "feishu": {
-      "title": "飞书机器人",
-      "description": "配置飞书开放平台机器人，通过 AI 智能体接收消息并自动回复",
-      "credentials": "应用凭证",
-      "appIdPlaceholder": "飞书应用 ID",
-      "appSecretPlaceholder": "飞书应用密钥",
-      "eventConfig": "事件订阅配置",
-      "verificationTokenPlaceholder": "事件订阅验证令牌",
-      "encryptKeyPlaceholder": "事件加密密钥（可选）",
-      "webhookHint": "请在飞书开放平台事件订阅请求地址中输入此 URL，并订阅 im.message.receive_v1 事件。"
-    },
-    "weixin": {
-      "title": "微信个人号",
-      "description": "通过腾讯 iLink Bot API 连接微信个人号，使用长轮询模式接收和自动回复消息",
-      "qrLogin": "二维码登录（推荐）",
-      "qrFetching": "正在获取二维码...",
-      "qrStart": "开始扫码登录",
-      "qrRefresh": "重新获取",
-      "qrSuccess": "微信登录成功！",
-      "qrExpired": "二维码已过期",
-      "qrError": "登录失败",
-      "qrConnectionLost": "连接中断，请重试",
-      "qrScaned": "已扫码",
-      "qrRelogin": "重新登录",
-      "credentialsManual": "手动输入凭证（备用方案）",
-      "accountIdPlaceholder": "iLink Bot 账户 ID",
-      "tokenPlaceholder": "iLink Bot Token",
-      "baseUrlPlaceholder": "API 基础 URL（可选）",
-      "allowedUsersPlaceholder": "允许的用户 ID（逗号分隔，可选）",
-      "advanced": "高级配置",
-      "webhookHint": "微信个人号使用长轮询模式，无需配置 Webhook URL。",
-      "howToGetTitle": "如何获取凭证：",
-      "howToGetHint": "在腾讯 iLink 平台完成微信个人号扫码登录后，将生成的 Account ID 和 Bot Token 填入上方字段。",
-      "modeTitle": "接入模式：",
-      "modeHint": "微信渠道使用长轮询（Long Poll）模式，无需配置 Webhook 地址，服务启动后自动连接。",
-      "qrHint": "点击「开始扫码登录」，然后用微信扫描二维码，登录成功后凭证会自动保存"
-    }
-  },
-  "exchange": {
-    "title": "汇率设置",
-    "description": "管理货币汇率配置，用于货币转换计算",
-    "loading": "加载中...",
-    "error": "加载汇率失败",
-    "currentRates": "当前汇率",
-    "currentRatesDescription": "显示各货币对 USD 的转换汇率",
-    "fetchOnline": "从在线获取",
-    "resetDefaults": "恢复默认",
-    "about": "关于汇率",
-    "save": "保存",
-    "lastUpdated": "最后更新",
-    "initDefaults": "初始化默认汇率",
-    "rateInvalid": "{{currency}} 汇率值无效",
-    "rateUpdated": "{{currency}} 汇率已更新",
-    "rateSaveFailed": "{{currency}} 汇率保存失败",
-    "aboutTip1": "汇率用于将不同货币的金额转换为美元进行统一计算",
-    "aboutTip2": "「从在线获取」将从免费的汇率 API 获取最新的实时汇率",
-    "aboutTip3": "「恢复默认」将汇率重置为系统预设的默认值",
-    "aboutTip4": "手动修改的汇率会被保存，直到下次更新",
-    "source": {
-      "manual": "手动设置",
-      "api": "在线获取",
-      "default": "系统默认"
+    "title": "技能管理",
+    "toggle": {
+      "disabled": "技能已禁用",
+      "enabled": "技能已启用",
+      "failed": "切换技能状态失败"
     }
   },
   "theme": {
@@ -479,99 +799,6 @@
     "title": "主题设置"
   },
   "title": "设置",
-  "skills": {
-    "all": "全部",
-    "title": "技能管理",
-    "description": "管理和配置您的 AI技能",
-    "searchPlaceholder": "搜索技能名称、描述或ID...",
-    "refresh": "刷新",
-    "addSkill": "新增技能",
-    "skillsList": "技能列表",
-    "loading": "加载中...",
-    "noSkillsFound": "未找到技能",
-    "adjustSearch": "尝试调整搜索条件或筛选器",
-    "toggle": {
-      "enabled": "技能已启用",
-      "disabled": "技能已禁用",
-      "failed": "切换技能状态失败"
-    },
-    "delete": {
-      "success": "技能已删除",
-      "failed": "删除技能失败"
-    },
-    "create": {
-      "success": "技能已创建",
-      "failed": "创建技能失败"
-    },
-    "categories": {
-      "all": "全部",
-      "brainstorming": "头脑风暴",
-      "debugging": "调试",
-      "tdd": "测试驱动开发",
-      "code-review": "代码审查",
-      "testing": "测试",
-      "documentation": "文档",
-      "optimization": "优化",
-      "refactoring": "重构",
-      "other": "其他"
-    },
-    "sources": {
-      "official": "官方",
-      "community": "社区",
-      "custom": "自定义",
-      "officialProtected": "官方保护"
-    },
-    "card": {
-      "createdAt": "创建于",
-      "id": "ID"
-    },
-    "addDialog": {
-      "title": "添加新技能",
-      "description": "通过不同的方式上传和创建新的 AI 技能",
-      "createSkill": "创建技能",
-      "processing": "处理中...",
-      "skillInfo": "技能基本信息",
-      "selectedFile": "已选择文件",
-      "selectedFiles": "已选择文件",
-      "files": "个文件",
-      "tabs": {
-        "zip": "ZIP 压缩包",
-        "folder": "文件夹",
-        "github": "GitHub 链接"
-      },
-      "zip": {
-        "description": "上传包含技能文件的 ZIP 压缩包",
-        "selectFile": "选择 ZIP 文件"
-      },
-      "folder": {
-        "description": "上传包含技能文件的文件夹",
-        "selectFolder": "选择文件夹"
-      },
-      "github": {
-        "description": "通过 GitHub 仓库链接导入技能",
-        "urlLabel": "GitHub 仓库链接",
-        "urlPlaceholder": "https://github.com/username/repository",
-        "urlHint": "请输入完整的 GitHub 仓库链接"
-      },
-      "fields": {
-        "name": "技能名称",
-        "namePlaceholder": "输入技能名称",
-        "description": "技能描述",
-        "descriptionPlaceholder": "描述这个技能的功能和用途",
-        "category": "技能分类"
-      },
-      "errors": {
-        "nameRequired": "请输入技能名称",
-        "descriptionRequired": "请输入技能描述",
-        "zipRequired": "请选择 ZIP 文件",
-        "invalidZip": "请选择有效的 ZIP 文件",
-        "folderRequired": "请选择文件夹",
-        "githubUrlRequired": "请输入 GitHub 链接",
-        "invalidGithubUrl": "请输入有效的 GitHub 链接",
-        "createFailed": "创建技能失败"
-      }
-    }
-  },
   "tool": {
     "actions": {
       "delete": "删除",
@@ -591,15 +818,15 @@
       "tabBuiltinTools": "内置工具"
     },
     "categories": {
-      "system": "系统",
-      "stock": "股票",
       "asset": "资产",
-      "note": "笔记",
-      "search": "搜索",
-      "transaction": "交易",
       "market": "市场",
+      "note": "笔记",
       "report": "报告",
+      "search": "搜索",
+      "stock": "股票",
+      "system": "系统",
       "task": "任务",
+      "transaction": "交易",
       "ui": "UI 组件"
     },
     "description": "管理您的 API 密钥和内置工具",
@@ -634,231 +861,5 @@
       "tavily": "TAVILY"
     },
     "title": "工具配置"
-  },
-  "observability": {
-    "title": "观测历史",
-    "description": "查看 Agent 调用的追踪记录和性能指标",
-    "refresh": "刷新",
-    "filters": "筛选条件",
-    "searchPlaceholder": "搜索 Trace ID / Agent 名称...",
-    "sessionId": "会话 ID",
-    "topicId": "话题 ID",
-    "agent": "智能体",
-    "status": {
-      "success": "成功",
-      "error": "错误",
-      "internal": "内部"
-    },
-    "allStatus": "全部状态",
-    "completed": "已完成",
-    "running": "运行中",
-    "error": "错误",
-    "applyFilters": "应用筛选",
-    "totalTokens": "总 Tokens",
-    "totalCost": "总成本",
-    "avgLatency": "平均延迟",
-    "errorCount": "错误数",
-    "reflectionTriggered": "Reflection 触发",
-    "traceRecords": "追踪记录",
-    "recordCount": "共 {{count}} 条记录",
-    "noRecords": "暂无追踪记录",
-    "inputTokens": "输入 Tokens",
-    "outputTokens": "输出 Tokens",
-    "inputCost": "输入成本",
-    "outputCost": "输出成本",
-    "errorMessage": "错误信息",
-    "spanStats": "Span 统计",
-    "errorSpans": "错误 Spans",
-    "avgDuration": "平均耗时",
-    "bySpanType": "按 Span 类型",
-    "count": "数量",
-    "avgTime": "平均",
-    "errors": "错误",
-    "spans": "Spans",
-    "name": "名称",
-    "kind": "类型",
-    "duration": "耗时",
-    "tokens": "Tokens",
-    "loadDetails": "加载详情",
-    "showing": "显示 {{start}} - {{end}}",
-    "sessionIdPlaceholder": "Session ID",
-    "statusPlaceholder": "状态",
-    "statusAll": "全部状态",
-    "statusCompleted": "已完成",
-    "statusRunning": "运行中",
-    "statusError": "错误",
-    "tracesTitle": "追踪记录",
-    "noTraces": "暂无追踪记录",
-    "sessionIdLabel": "Session ID:",
-    "topicIdLabel": "Topic ID:",
-    "agentLabel": "Agent:",
-    "reflectionInfo": "Reflection 信息",
-    "typeLabel": "类型:",
-    "skillsCreatedLabel": "创建 Skills:",
-    "latencyLabel": "延迟:",
-    "spansTitle": "Spans ({{count}})",
-    "spanName": "名称",
-    "spanStatus": "状态",
-    "spanDuration": "耗时",
-    "spanTokens": "Tokens",
-    "prevPage": "上一页",
-    "nextPage": "下一页",
-    "paginationRange": "显示 {{start}} - {{end}} 条",
-    "badgeCompleted": "完成",
-    "badgeRunning": "运行中",
-    "badgeError": "错误",
-    "fetchFailed": "获取追踪记录失败",
-    "fetchDetailFailed": "获取追踪详情失败",
-    "tokensShort": "tokens",
-    "timeline": "时间线",
-    "executionTimeline": "执行时间线",
-    "total": "总计",
-    "current": "当前",
-    "live": "实时",
-    "span": {
-      "llmCall": "LLM 调用",
-      "toolCall": "工具调用",
-      "skillUse": "技能使用",
-      "contextCompression": "上下文压缩"
-    },
-    "model": "模型",
-    "messages": "消息数",
-    "inputPrompt": "输入提示词",
-    "output": "输出结果",
-    "tool": "工具",
-    "skill": "技能",
-    "action": "动作",
-    "file": "文件",
-    "arguments": "参数",
-    "result": "结果",
-    "saved": "节省",
-    "tokensBefore": "压缩前 Tokens",
-    "tokensAfter": "压缩后 Tokens",
-    "rawAttributes": "原始属性",
-    "selectSpanHint": "点击 Span 查看详情",
-    "avgPerTrace": "平均每条",
-    "traces": "条记录",
-    "errorRate": "错误率",
-    "expand": "详情",
-    "collapse": "收起"
-  },
-  "evaluation": {
-    "title": "评测",
-    "description": "运行评测、查看历史结果和改进建议",
-    "tabs": {
-      "run": "运行评测",
-      "history": "历史结果",
-      "result": "评测详情"
-    },
-    "config": {
-      "title": "评测配置",
-      "description": "选择引擎、分类和阈值，启动 Agent 评测",
-      "engine": "评测引擎",
-      "threshold": "通过阈值",
-      "concurrency": "并发数",
-      "category": "评测分类",
-      "startButton": "开始评测",
-      "running": "评测中...",
-      "engines": {
-        "mock": "Mock (快速测试)",
-        "hermes": "Hermes",
-        "claude": "Claude",
-        "deepagents": "DeepAgents"
-      },
-      "thresholds": {
-        "0.5": "0.5 (宽松)",
-        "0.7": "0.7 (标准)",
-        "0.8": "0.8 (严格)",
-        "0.9": "0.9 (非常严格)",
-        "0.95": "0.95 (极严格)"
-      },
-      "categories": {
-        "asset-query": "资产查询",
-        "portfolio-analysis": "组合分析",
-        "market-research": "市场研究",
-        "multi-turn": "多轮对话",
-        "edge-cases": "边界情况"
-      }
-    },
-    "progress": {
-      "status": "状态",
-      "score": "得分",
-      "total": "总计",
-      "passed": "通过",
-      "failed": "失败"
-    },
-    "history": {
-      "title": "历史评测",
-      "description": "查看过去的评测运行记录",
-      "noRecords": "暂无评测记录",
-      "table": {
-        "time": "时间",
-        "engine": "引擎",
-        "category": "分类",
-        "status": "状态",
-        "score": "得分",
-        "passedTotal": "通过/总数",
-        "details": "详情"
-      },
-      "status": {
-        "completed": "完成",
-        "running": "运行中",
-        "failed": "失败"
-      }
-    },
-    "result": {
-      "title": "评测结果",
-      "notFound": "未找到评测详情",
-      "deleteConfirm": "确定要删除这条评测记录吗？删除后无法恢复。",
-      "summary": {
-        "totalScore": "总分",
-        "totalCases": "总用例",
-        "passed": "通过",
-        "failed": "失败"
-      },
-      "dimensions": {
-        "title": "维度得分 (MACEE)",
-        "mission": "任务理解",
-        "action": "行动执行",
-        "context": "上下文",
-        "execution": "执行质量",
-        "ethics": "伦理合规"
-      },
-      "cases": {
-        "title": "用例结果",
-        "caseId": "用例ID",
-        "category": "分类",
-        "status": "状态",
-        "score": "得分",
-        "passed": "通过",
-        "failed": "失败",
-        "dimensionScores": "维度得分",
-        "scorerDetails": "评分明细",
-        "viewTrace": "查看调用链路"
-      },
-      "suggestions": {
-        "title": "改进建议",
-        "description": "基于评测结果生成的改进建议",
-        "affectedCases": "影响 {{count}} 个用例",
-        "noSuggestions": "所有维度表现良好，暂无改进建议",
-        "priority": {
-          "high": "高优先级",
-          "medium": "中优先级",
-          "low": "低优先级"
-        },
-        "effort": {
-          "small": "小改动",
-          "medium": "中等改动",
-          "large": "大改动"
-        },
-        "category": {
-          "system-prompt": "System Prompt",
-          "tool-config": "工具配置",
-          "timeout": "超时/连通性",
-          "knowledge": "知识库",
-          "architecture": "架构"
-        }
-      }
-    }
   }
 }

@@ -1,7 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { useSnapshots, useCreateSnapshot, useDeleteSnapshot, formatCentsToDollars, SnapshotRecord, computeSnapshotDiff } from '@/app/hooks/useSnapshot';
+import {
+  useSnapshots,
+  useCreateSnapshot,
+  useDeleteSnapshot,
+  formatCentsToDollars,
+  SnapshotRecord,
+  computeSnapshotDiff,
+} from '@/app/hooks/useSnapshot';
 import { Button } from '@renderer/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@renderer/components/ui/card';
 import { Badge } from '@renderer/components/ui/badge';
@@ -35,6 +42,7 @@ import { format } from 'date-fns';
 import { notificationManager } from '@/app/lib/notification';
 import { cn } from '@renderer/lib/utils';
 import { useTranslation } from 'react-i18next';
+import i18n from '@/app/lib/i18n';
 
 // Source badge color mapping
 const SOURCE_COLORS: Record<string, 'default' | 'secondary' | 'outline'> = {
@@ -43,22 +51,22 @@ const SOURCE_COLORS: Record<string, 'default' | 'secondary' | 'outline'> = {
   backfill: 'outline',
 };
 
-
-
 // Position detail component
 function PositionDetail({ positions }: { positions: SnapshotRecord['positions'] }) {
   const { t } = useTranslation('snapshot');
-  
+
   if (!positions || positions.positions.length === 0) {
     return <div className="text-muted-foreground text-sm">{t('positions.empty')}</div>;
   }
 
-  const formatCents = (cents: number) => `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const formatCents = (cents: number) =>
+    `$${(cents / 100).toLocaleString(i18n.language || 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
     <div className="space-y-2">
       <div className="text-sm font-medium text-muted-foreground mb-2">
-        {t('positions.count')}: {positions.positionCount} | {t('positions.totalValue')}: {formatCents(positions.totalPositionsValueCents)}
+        {t('positions.count')}: {positions.positionCount} | {t('positions.totalValue')}:{' '}
+        {formatCents(positions.totalPositionsValueCents)}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -74,9 +82,10 @@ function PositionDetail({ positions }: { positions: SnapshotRecord['positions'] 
           </thead>
           <tbody>
             {positions.positions.map((pos, idx) => {
-              const pnlPercent = pos.averagePriceCents > 0
-                ? ((pos.currentPriceCents - pos.averagePriceCents) / pos.averagePriceCents) * 100
-                : 0;
+              const pnlPercent =
+                pos.averagePriceCents > 0
+                  ? ((pos.currentPriceCents - pos.averagePriceCents) / pos.averagePriceCents) * 100
+                  : 0;
               const isProfit = pos.unrealizedGainLossCents >= 0;
 
               return (
@@ -86,12 +95,17 @@ function PositionDetail({ positions }: { positions: SnapshotRecord['positions'] 
                   <td className="text-right py-2 px-2">{formatCents(pos.averagePriceCents)}</td>
                   <td className="text-right py-2 px-2">{formatCents(pos.currentPriceCents)}</td>
                   <td className="text-right py-2 px-2">{formatCents(pos.marketValueCents)}</td>
-                  <td className={cn(
-                    "text-right py-2 px-2",
-                    isProfit ? "text-green-600" : "text-red-600"
-                  )}>
+                  <td
+                    className={cn(
+                      'text-right py-2 px-2',
+                      isProfit ? 'text-green-600' : 'text-red-600',
+                    )}
+                  >
                     {formatCents(pos.unrealizedGainLossCents)}
-                    <span className="text-xs ml-1">({pnlPercent >= 0 ? '+' : ''}{pnlPercent.toFixed(2)}%)</span>
+                    <span className="text-xs ml-1">
+                      ({pnlPercent >= 0 ? '+' : ''}
+                      {pnlPercent.toFixed(2)}%)
+                    </span>
                   </td>
                 </tr>
               );
@@ -140,20 +154,14 @@ function SnapshotCard({
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground" />
-              <span className="font-medium">
-                {format(snapshotDate, 'yyyy-MM-dd')}
-              </span>
+              <span className="font-medium">{format(snapshotDate, 'yyyy-MM-dd')}</span>
             </div>
             <Badge variant={SOURCE_COLORS[snapshot.source]}>
               {t(`source.${snapshot.source}`) || snapshot.source}
             </Badge>
           </div>
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setExpanded(!expanded)}
-            >
+            <Button variant="ghost" size="sm" onClick={() => setExpanded(!expanded)}>
               {expanded ? (
                 <>
                   <ChevronUp className="h-4 w-4 mr-1" />
@@ -203,51 +211,65 @@ function SnapshotCard({
               {formatCentsToDollars(totalValue)}
             </div>
             {diff && (
-              <div className={cn(
-                'text-xs flex items-center gap-0.5',
-                diff.totalValueDiffCents >= 0 ? 'text-green-600' : 'text-red-500',
-              )}>
-                {diff.totalValueDiffCents >= 0
-                  ? <TrendingUp className="h-3 w-3" />
-                  : <TrendingDown className="h-3 w-3" />}
+              <div
+                className={cn(
+                  'text-xs flex items-center gap-0.5',
+                  diff.totalValueDiffCents >= 0 ? 'text-green-600' : 'text-red-500',
+                )}
+              >
+                {diff.totalValueDiffCents >= 0 ? (
+                  <TrendingUp className="h-3 w-3" />
+                ) : (
+                  <TrendingDown className="h-3 w-3" />
+                )}
                 <span>{formatDiffCents(diff.totalValueDiffCents)}</span>
-                <span className="text-muted-foreground/70">({formatDiffPct(diff.totalValueDiffPct)})</span>
+                <span className="text-muted-foreground/70">
+                  ({formatDiffPct(diff.totalValueDiffPct)})
+                </span>
               </div>
             )}
           </div>
           <div className="space-y-1">
             <div className="text-xs text-muted-foreground">{t('stats.positionValue')}</div>
-            <div className="text-lg font-semibold">
-              {formatCentsToDollars(positionValue)}
-            </div>
+            <div className="text-lg font-semibold">{formatCentsToDollars(positionValue)}</div>
             {diff && (
-              <div className={cn(
-                'text-xs flex items-center gap-0.5',
-                diff.positionValueDiffCents >= 0 ? 'text-green-600' : 'text-red-500',
-              )}>
-                {diff.positionValueDiffCents >= 0
-                  ? <TrendingUp className="h-3 w-3" />
-                  : <TrendingDown className="h-3 w-3" />}
+              <div
+                className={cn(
+                  'text-xs flex items-center gap-0.5',
+                  diff.positionValueDiffCents >= 0 ? 'text-green-600' : 'text-red-500',
+                )}
+              >
+                {diff.positionValueDiffCents >= 0 ? (
+                  <TrendingUp className="h-3 w-3" />
+                ) : (
+                  <TrendingDown className="h-3 w-3" />
+                )}
                 <span>{formatDiffCents(diff.positionValueDiffCents)}</span>
-                <span className="text-muted-foreground/70">({formatDiffPct(diff.positionValueDiffPct)})</span>
+                <span className="text-muted-foreground/70">
+                  ({formatDiffPct(diff.positionValueDiffPct)})
+                </span>
               </div>
             )}
           </div>
           <div className="space-y-1">
             <div className="text-xs text-muted-foreground">{t('stats.cashBalance')}</div>
-            <div className="text-lg font-semibold">
-              {formatCentsToDollars(cashBalance)}
-            </div>
+            <div className="text-lg font-semibold">{formatCentsToDollars(cashBalance)}</div>
             {diff && (
-              <div className={cn(
-                'text-xs flex items-center gap-0.5',
-                diff.cashBalanceDiffCents >= 0 ? 'text-green-600' : 'text-red-500',
-              )}>
-                {diff.cashBalanceDiffCents >= 0
-                  ? <TrendingUp className="h-3 w-3" />
-                  : <TrendingDown className="h-3 w-3" />}
+              <div
+                className={cn(
+                  'text-xs flex items-center gap-0.5',
+                  diff.cashBalanceDiffCents >= 0 ? 'text-green-600' : 'text-red-500',
+                )}
+              >
+                {diff.cashBalanceDiffCents >= 0 ? (
+                  <TrendingUp className="h-3 w-3" />
+                ) : (
+                  <TrendingDown className="h-3 w-3" />
+                )}
                 <span>{formatDiffCents(diff.cashBalanceDiffCents)}</span>
-                <span className="text-muted-foreground/70">({formatDiffPct(diff.cashBalanceDiffPct)})</span>
+                <span className="text-muted-foreground/70">
+                  ({formatDiffPct(diff.cashBalanceDiffPct)})
+                </span>
               </div>
             )}
           </div>
@@ -258,13 +280,17 @@ function SnapshotCard({
               {snapshot.positions.positionCount}
             </div>
             {diff && diff.positionCountDiff !== 0 && (
-              <div className={cn(
-                'text-xs flex items-center gap-0.5',
-                diff.positionCountDiff > 0 ? 'text-green-600' : 'text-red-500',
-              )}>
-                {diff.positionCountDiff > 0
-                  ? <TrendingUp className="h-3 w-3" />
-                  : <TrendingDown className="h-3 w-3" />}
+              <div
+                className={cn(
+                  'text-xs flex items-center gap-0.5',
+                  diff.positionCountDiff > 0 ? 'text-green-600' : 'text-red-500',
+                )}
+              >
+                {diff.positionCountDiff > 0 ? (
+                  <TrendingUp className="h-3 w-3" />
+                ) : (
+                  <TrendingDown className="h-3 w-3" />
+                )}
                 <span>{t('stats.positionCountDiff', { count: diff.positionCountDiff })}</span>
               </div>
             )}
@@ -300,7 +326,12 @@ export default function SnapshotPage() {
       await createMutation.mutateAsync({ source: 'manual' });
       notificationManager.toast({ title: t('toasts.createSuccess'), variant: 'success' });
     } catch (err) {
-      notificationManager.toast({ title: t('toasts.createFailed', { message: err instanceof Error ? err.message : '未知错误' }), variant: 'error' });
+      notificationManager.toast({
+        title: t('toasts.createFailed', {
+          message: err instanceof Error ? err.message : '未知错误',
+        }),
+        variant: 'error',
+      });
     }
   };
 
@@ -309,7 +340,12 @@ export default function SnapshotPage() {
       await deleteMutation.mutateAsync({ id });
       notificationManager.toast({ title: t('toasts.deleteSuccess'), variant: 'success' });
     } catch (err) {
-      notificationManager.toast({ title: t('toasts.deleteFailed', { message: err instanceof Error ? err.message : '未知错误' }), variant: 'error' });
+      notificationManager.toast({
+        title: t('toasts.deleteFailed', {
+          message: err instanceof Error ? err.message : '未知错误',
+        }),
+        variant: 'error',
+      });
     }
   };
 
@@ -327,9 +363,7 @@ export default function SnapshotPage() {
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>{t('loadingFailed.title')}</AlertTitle>
-          <AlertDescription>
-            {t('loadingFailed.description')}
-          </AlertDescription>
+          <AlertDescription>{t('loadingFailed.description')}</AlertDescription>
         </Alert>
         <Button onClick={() => refetch()}>
           <RefreshCw className="mr-2 h-4 w-4" />
@@ -350,9 +384,7 @@ export default function SnapshotPage() {
             <Camera className="h-6 w-6" />
             {t('title')}
           </h1>
-          <p className="text-muted-foreground mt-1">
-            {t('subtitle')}
-          </p>
+          <p className="text-muted-foreground mt-1">{t('subtitle')}</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" onClick={() => refetch()}>
@@ -407,10 +439,12 @@ export default function SnapshotPage() {
             <div className="text-center">
               <Camera className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-medium">{t('emptyState.title')}</h3>
-              <p className="text-muted-foreground mt-1">
-                {t('emptyState.description')}
-              </p>
-              <Button onClick={handleCreateSnapshot} className="mt-4" disabled={createMutation.isPending}>
+              <p className="text-muted-foreground mt-1">{t('emptyState.description')}</p>
+              <Button
+                onClick={handleCreateSnapshot}
+                className="mt-4"
+                disabled={createMutation.isPending}
+              >
                 <Plus className="mr-2 h-4 w-4" />
                 {t('firstSnapshotButton')}
               </Button>

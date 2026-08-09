@@ -1,0 +1,39 @@
+{
+  "agentEvents": {
+    "completed": "Completed",
+    "completedWithCount": "Completed ({{count}} steps)",
+    "running": "Running...",
+    "status": "Status update",
+    "toolCall": "Tool call"
+  },
+  "sidebar": {
+    "documents": {
+      "addMarketInfo": "Добавить Market Info",
+      "assetData": "Asset Data",
+      "investmentNotes": "Notes",
+      "marketInfo": "Market Info",
+      "portfolioSnapshot": "Snapshot",
+      "search": "Поиск"
+    },
+    "navMain": {
+      "accountInfo": "Аккаунт",
+      "aiAdvisor": "AI Advisor",
+      "aiInsights": "AI Insights",
+      "aiReports": "AI Reports",
+      "deepAnalysis": "Deep Analysis",
+      "positionManagement": "Holdings",
+      "scheduledJobs": "Scheduled Jobs",
+      "taskManagement": "Tasks",
+      "tradeRecords": "Activities"
+    },
+    "settings": {
+      "notification": "Notification",
+      "settings": "Настройки"
+    }
+  },
+  "thinking": {
+    "completed": "Deep thinking completed",
+    "completedWithDuration": "Deep thinking completed ({{duration}} seconds)",
+    "inProgress": "Deep thinking..."
+  }
+}

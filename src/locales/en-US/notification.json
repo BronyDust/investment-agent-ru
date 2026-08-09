@@ -1,78 +1,78 @@
 {
-  "title": "Notification Center",
-  "noUnread": "No unread notifications",
-  "unreadCount": "{{count}} unread notifications",
-  "refresh": "Refresh",
-  "markAllRead": "Mark All Read",
-  "filter": {
-    "title": "Filters",
-    "status": "Status",
-    "all": "All",
-    "unread": "Unread",
-    "read": "Read",
-    "type": "Type",
-    "allTypes": "All Types",
-    "priority": "Priority",
-    "allPriority": "All"
-  },
-  "type": {
-    "price_alert": "Price Alert",
-    "trade_executed": "Trade Executed",
-    "report_completed": "Report Completed",
-    "analysis_completed": "Analysis Completed",
-    "data_refreshed": "Data Refreshed",
-    "system_announcement": "System Announcement"
-  },
-  "priority": {
-    "low": "Low",
-    "medium": "Medium",
-    "high": "High",
-    "urgent": "Urgent"
-  },
   "actions": {
-    "selectAll": "Select All",
-    "totalNotifications": "{{count}} notifications",
-    "selected": "{{count}} selected",
-    "markRead": "Mark Read",
     "archive": "Archive",
+    "confirmDelete": "Are you sure you want to delete {{count}} selected notifications?",
     "delete": "Delete",
-    "confirmDelete": "Are you sure you want to delete {{count}} selected notifications?"
+    "markRead": "Mark Read",
+    "selectAll": "Select All",
+    "selected": "{{count}} selected",
+    "totalNotifications": "{{count}} notifications"
   },
-  "messages": {
-    "loadFailed": "Failed to load notifications",
-    "markReadSuccess": "Marked as read",
-    "batchMarkReadSuccess": "Marked {{count}} notifications as read",
-    "archiveSuccess": "Archived {{count}} notifications",
-    "deleteSuccess": "Deleted {{count}} notifications",
-    "markAllReadSuccess": "All notifications marked as read",
-    "operationFailed": "Operation failed",
-    "batchFailed": "Batch operation failed",
-    "archiveFailed": "Batch archive failed",
-    "deleteFailed": "Batch delete failed"
+  "descriptions": {
+    "analysis_completed": "Alert when analysis is done",
+    "data_refreshed": "Alert when market data is updated",
+    "price_alert": "Alert when price reaches threshold",
+    "report_completed": "Alert when report is generated",
+    "system_announcement": "System maintenance and feature updates",
+    "trade_executed": "Alert after trade execution"
+  },
+  "detail": {
+    "goToLink": "Go to Details"
   },
   "empty": {
     "title": "No notifications"
   },
-  "time": {
-    "justNow": "Just now",
-    "minutesAgo": "{{count}} minutes ago",
-    "hoursAgo": "{{count}} hours ago",
-    "daysAgo": "{{count}} days ago"
+  "filter": {
+    "all": "All",
+    "allPriority": "All",
+    "allTypes": "All Types",
+    "priority": "Priority",
+    "read": "Read",
+    "status": "Status",
+    "title": "Filters",
+    "type": "Type",
+    "unread": "Unread"
   },
+  "markAllRead": "Mark All Read",
+  "messages": {
+    "archiveFailed": "Batch archive failed",
+    "archiveSuccess": "Archived {{count}} notifications",
+    "batchFailed": "Batch operation failed",
+    "batchMarkReadSuccess": "Marked {{count}} notifications as read",
+    "deleteFailed": "Batch delete failed",
+    "deleteSuccess": "Deleted {{count}} notifications",
+    "loadFailed": "Failed to load notifications",
+    "markAllReadSuccess": "All notifications marked as read",
+    "markReadSuccess": "Marked as read",
+    "operationFailed": "Operation failed"
+  },
+  "noUnread": "No unread notifications",
   "pagination": {
+    "next": "Next",
     "page": "Page {{current}} of {{total}}, {{count}} total",
-    "prev": "Previous",
-    "next": "Next"
+    "prev": "Previous"
   },
-  "descriptions": {
-    "price_alert": "Alert when price reaches threshold",
-    "trade_executed": "Alert after trade execution",
-    "report_completed": "Alert when report is generated",
-    "analysis_completed": "Alert when analysis is done",
-    "data_refreshed": "Alert when market data is updated",
-    "system_announcement": "System maintenance and feature updates"
+  "priority": {
+    "high": "High",
+    "low": "Low",
+    "medium": "Medium",
+    "urgent": "Urgent"
   },
-  "detail": {
-    "goToLink": "Go to Details"
-  }
+  "refresh": "Refresh",
+  "time": {
+    "daysAgo": "{{count}} days ago",
+    "hoursAgo": "{{count}} hours ago",
+    "justNow": "Just now",
+    "minutesAgo": "{{count}} minutes ago"
+  },
+  "title": "Notification Center",
+  "type": {
+    "analysis_completed": "Analysis Completed",
+    "data_refreshed": "Data Refreshed",
+    "price_alert": "Price Alert",
+    "report_completed": "Report Completed",
+    "system_announcement": "System Announcement",
+    "trade_executed": "Trade Executed"
+  },
+  "unreadCount": "{{count}} unread notifications"
 }

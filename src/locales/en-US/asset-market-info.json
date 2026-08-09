@@ -9,62 +9,62 @@
   },
   "detail": {
     "backToList": "Back to List",
-    "edit": "Edit",
+    "contentMode": "Content Mode",
+    "contentModeAI": "AI Summary",
+    "contentModeOriginal": "Original",
     "delete": "Delete",
     "deleteConfirm": {
-      "title": "Confirm Delete",
-      "description": "Are you sure you want to delete this market info? This action cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Delete",
-      "deleting": "Deleting..."
+      "deleting": "Deleting...",
+      "description": "Are you sure you want to delete this market info? This action cannot be undone.",
+      "title": "Confirm Delete"
     },
+    "edit": "Edit",
+    "importanceLabel": "Importance",
     "noData": {
       "description": "The specified market information was not found.",
       "title": "No Data"
     },
     "publishedAt": "Published At",
-    "updatedAt": "Updated At",
-    "contentMode": "Content Mode",
-    "contentModeAI": "AI Summary",
-    "contentModeOriginal": "Original",
     "sections": {
-      "relatedAssets": "Related Assets",
-      "summary": "Summary",
-      "marketImpact": "Market Impact",
-      "keyTopics": "Key Topics",
       "keyDataPoints": "Key Data Points",
+      "keyTopics": "Key Topics",
+      "marketImpact": "Market Impact",
       "originalContent": "Original Content",
+      "relatedAssets": "Related Assets",
       "source": "Source",
       "sourceName": "Source Name",
-      "sourceUrl": "Source URL"
+      "sourceUrl": "Source URL",
+      "summary": "Summary"
     },
     "sentiment": "Sentiment",
-    "importanceLabel": "Importance"
+    "updatedAt": "Updated At"
   },
   "edit": {
-    "title": "Edit Market Info",
-    "fields": {
-      "title": "Title",
-      "sentiment": "Sentiment",
-      "sentimentPlaceholder": "Select sentiment",
-      "importance": "Importance (1-10)",
-      "summary": "Summary",
-      "marketImpact": "Market Impact",
-      "keyTopics": "Key Topics",
-      "keyDataPoints": "Key Data Points",
-      "sourceName": "Source Name",
-      "sourceUrl": "Source URL"
-    },
     "buttons": {
       "cancel": "Cancel",
       "save": "Save",
       "saving": "Saving..."
-    }
+    },
+    "fields": {
+      "importance": "Importance (1-10)",
+      "keyDataPoints": "Key Data Points",
+      "keyTopics": "Key Topics",
+      "marketImpact": "Market Impact",
+      "sentiment": "Sentiment",
+      "sentimentPlaceholder": "Select sentiment",
+      "sourceName": "Source Name",
+      "sourceUrl": "Source URL",
+      "summary": "Summary",
+      "title": "Title"
+    },
+    "title": "Edit Market Info"
   },
   "error": {
-    "fetchFailed": "Failed to fetch data",
-    "fetchDetailFailed": "Failed to fetch market info detail",
     "deleteFailed": "Delete failed",
+    "fetchDetailFailed": "Failed to fetch market info detail",
+    "fetchFailed": "Failed to fetch data",
     "reload": "Reload",
     "saveFailed": "Save failed",
     "title": "Error",

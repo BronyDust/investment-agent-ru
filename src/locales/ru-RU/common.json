@@ -1,0 +1,122 @@
+{
+  "Ok": "Ok",
+  "add": "Добавить",
+  "back": "Назад",
+  "cancel": "Отмена",
+  "close": "Закрыть",
+  "common": {
+    "appName": "Инвестиционный Ассистент"
+  },
+  "confirm": "Подтвердить",
+  "copied": "Скопировано",
+  "copy": "Copy",
+  "delete": "Удалить",
+  "deleteConfirm": "Удалить?",
+  "documents": {
+    "knowledgeBase": "База знаний"
+  },
+  "download": "Скачать",
+  "edit": "Редактировать",
+  "error": "Операция не выполнена",
+  "globalSearch": {
+    "assets": "Assets",
+    "noResults": "No assets found.",
+    "placeholder": "Поиск assets...",
+    "searchHint": "Поиск"
+  },
+  "greeting": {
+    "afternoon": "Добрый день",
+    "morning": "Доброе утро",
+    "night": "Добрый вечер",
+    "noon": "Добрый день"
+  },
+  "guide": {
+    "defaultMessage": "I am your AI assistant. How can I help you today? <br /> Click <plus /> to start a new session with {{appName}}"
+  },
+  "header": {
+    "accountAnalysis": "Анализ аккаунта",
+    "accountSetting": "Настройки аккаунта",
+    "assetMarketInfo": "Информация о рынке актива",
+    "assetTrend": "Тренды актива",
+    "createTradingAccount": "Создать торговый аккаунт",
+    "documents": "Документы",
+    "investmentNotes": "Инвестиционные заметки",
+    "investmentReport": "Инвестиционный отчёт",
+    "systemSetting": "Настройки"
+  },
+  "language": {
+    "en-US": "English (US)",
+    "ru-RU": "Русский",
+    "zh-CN": "简体中文"
+  },
+  "loading": "Загрузка...",
+  "mainTitle": "Ваш ИИ-ассистент для инвестиций",
+  "next": "Далее",
+  "noData": "Нет данных",
+  "previous": "Назад",
+  "refresh": {
+    "error": {
+      "format": "Price update failed, data format error",
+      "network": "Price refresh failed, please check network connection"
+    },
+    "partialSuccess": "Price update completed: {{updated}} successful, {{failed}} failed",
+    "refreshBalance": "Обновить Balance",
+    "refreshing": "Refreshing...",
+    "success": "Price update completed: Successfully updated {{count}} position prices",
+    "title": "Обновить Position Prices"
+  },
+  "reset": "Сбросить",
+  "retry": "Повторить",
+  "save": "Сохранить",
+  "saveFailed": "Ошибка сохранения",
+  "saveSuccess": "Сохранено",
+  "search": "Поиск",
+  "settings": "Настройки",
+  "share": "Поделиться",
+  "submit": "Отправить",
+  "success": "Успешно",
+  "timezone": "Часовой пояс",
+  "topic": {
+    "actions": {
+      "autoRename": "Smart Rename",
+      "confirmRemoveAll": "You are about to delete all topics. This action cannot be undone. Please proceed with caution.",
+      "confirmRemoveTopic": "You are about to delete this topic. This action cannot be undone. Please proceed with caution.",
+      "confirmRemoveUnstarred": "You are about to delete unstarred topics. This action cannot be undone. Please proceed with caution.",
+      "duplicate": "Create Copy",
+      "export": "Export Topics",
+      "removeAll": "Удалить Все Topics",
+      "removeUnstarred": "Удалить Unstarred Topics"
+    },
+    "defaultTitle": "Default Topic",
+    "duplicateLoading": "Copying topic...",
+    "duplicateSuccess": "Topic copied successfully",
+    "favorite": "Favorite",
+    "groupMode": {
+      "ascMessages": "Sort by Message Count Ascending",
+      "byTime": "Group by Time",
+      "descMessages": "Sort by Message Count Descending",
+      "flat": "No Grouping"
+    },
+    "groupTitle": {
+      "byTime": {
+        "month": "This Month",
+        "today": "Today",
+        "week": "This Week",
+        "yesterday": "Yesterday"
+      }
+    },
+    "guide": {
+      "desc": "Click the send button on the left to save the current conversation as a historical topic and start a new session",
+      "title": "Topic List"
+    },
+    "searchPlaceholder": "Поиск topics...",
+    "searchResultEmpty": "No search results",
+    "temp": "Temp",
+    "title": "Topics"
+  },
+  "user": {
+    "accountSettings": "Аккаунт Настройки",
+    "addAccount": "Добавить Аккаунт",
+    "switchAccount": "Switch Аккаунт"
+  }
+}

@@ -15,6 +15,12 @@
     "descriptionPlaceholder": "请输入交易描述",
     "etf": "ETF",
     "fund": "基金",
+    "fundCode": "基金代码",
+    "fundCodePlaceholder": "请输入基金代码，如 110011",
+    "fundPrice": "单位净值",
+    "fundPricePlaceholder": "请输入单位净值 ({{symbol}})",
+    "fundQuantity": "份额",
+    "fundQuantityPlaceholder": "请输入基金份额",
     "marketType": "市场类型",
     "price": "价格",
     "pricePlaceholder": "请输入价格 ({{symbol}})",
@@ -24,12 +30,6 @@
     "submitting": "添加中...",
     "symbol": "股票代码",
     "symbolPlaceholder": "请输入股票代码，如 AAPL",
-    "fundCode": "基金代码",
-    "fundCodePlaceholder": "请输入基金代码，如 110011",
-    "fundQuantity": "份额",
-    "fundQuantityPlaceholder": "请输入基金份额",
-    "fundPrice": "单位净值",
-    "fundPricePlaceholder": "请输入单位净值 ({{symbol}})",
     "time": "交易时间",
     "timePlaceholder": "请选择交易时间",
     "title": "添加交易记录",
@@ -45,7 +45,6 @@
   "history": {
     "addButton": "添加",
     "editButton": "编辑",
-    "reverseButton": "撤销",
     "error": "加载交易记录时出错",
     "filter": {
       "all": "全部类型",
@@ -62,6 +61,15 @@
     },
     "noRecords": "暂无交易记录",
     "reload": "重新加载",
+    "reverseButton": "撤销",
+    "reverseConfirm": {
+      "cancel": "取消",
+      "confirm": "确认撤销",
+      "description": "撤销该交易记录将同时回滚相关的持仓和余额变化，此操作不可恢复。确定要继续吗？",
+      "error": "撤销失败：{{message}}",
+      "success": "交易记录已成功撤销",
+      "title": "确认撤销交易"
+    },
     "searchPlaceholder": "搜索交易...",
     "table": {
       "action": "操作",
@@ -74,15 +82,7 @@
       "time": "时间",
       "type": "类型"
     },
-    "title": "交易历史",
-    "reverseConfirm": {
-      "title": "确认撤销交易",
-      "description": "撤销该交易记录将同时回滚相关的持仓和余额变化，此操作不可恢复。确定要继续吗？",
-      "confirm": "确认撤销",
-      "cancel": "取消",
-      "success": "交易记录已成功撤销",
-      "error": "撤销失败：{{message}}"
-    }
+    "title": "交易历史"
   },
   "title": "交易"
 }

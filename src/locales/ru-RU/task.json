@@ -1,0 +1,103 @@
+{
+  "actions": {
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "confirm": "Подтвердить",
+    "create": "New Task",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "save": "Сохранить",
+    "saving": "Сохранение..."
+  },
+  "board": {
+    "emptyColumn": "No tasks",
+    "invalidMove": "Cannot move to this status"
+  },
+  "description": "Manage your investment tasks and reminders",
+  "editor": {
+    "createTitle": "New Task",
+    "editTitle": "Редактировать Task",
+    "viewTitle": "Task Details"
+  },
+  "empty": {
+    "description": "Click the \"New Task\" button to create your first investment task",
+    "title": "No tasks yet"
+  },
+  "fields": {
+    "completedAt": "Completed At",
+    "createdAt": "Created At",
+    "description": "Description",
+    "descriptionPlaceholder": "Enter task description (optional)",
+    "dueDate": "Due Date",
+    "executionNotes": "Execution Notes",
+    "executionNotesPlaceholder": "Enter execution notes",
+    "linkedSymbols": "Linked Symbols",
+    "linkedSymbolsPlaceholder": "Enter symbols separated by commas (e.g. AAPL,MSFT)",
+    "priority": "Priority",
+    "status": "Status",
+    "title": "Title",
+    "titlePlaceholder": "Enter task title",
+    "triggerCondition": "Trigger Condition",
+    "triggerDirection": "Trigger Direction",
+    "triggerPrice": "Trigger Price",
+    "triggerPricePlaceholder": "Enter trigger price",
+    "type": "Task Type",
+    "updatedAt": "Updated At"
+  },
+  "filters": {
+    "allPriorities": "Все Priorities",
+    "allStatuses": "Все Statuses",
+    "allTypes": "Все Types",
+    "searchPlaceholder": "Поиск tasks..."
+  },
+  "list": {
+    "empty": "No tasks",
+    "loading": "Загрузка..."
+  },
+  "messages": {
+    "createError": "Ошибка to create task",
+    "createSuccess": "Task created successfully",
+    "deleteConfirm": "Are you sure you want to delete this task?",
+    "deleteError": "Ошибка to delete task",
+    "deleteSuccess": "Task deleted successfully",
+    "fetchError": "Ошибка to fetch tasks",
+    "networkError": "Ошибка сети",
+    "titleRequired": "Title is required",
+    "updateError": "Ошибка to update task",
+    "updateSuccess": "Task updated successfully"
+  },
+  "moveTo": "Move to",
+  "priority": {
+    "high": "High",
+    "low": "Low",
+    "medium": "Medium",
+    "urgent": "Urgent"
+  },
+  "sourceType": {
+    "agent_chat": "AI Chat",
+    "analysis_report": "Analysis Report",
+    "manual": "Manual"
+  },
+  "status": {
+    "cancelled": "Cancelled",
+    "completed": "Completed",
+    "expired": "Expired",
+    "in_progress": "In Progress",
+    "pending": "Pending"
+  },
+  "tabs": {
+    "board": "Board View",
+    "list": "List View"
+  },
+  "title": "Task Management",
+  "triggerDirection": {
+    "above": "Above",
+    "below": "Below"
+  },
+  "type": {
+    "date_driven": "Date Driven",
+    "monitoring": "Monitoring",
+    "one_time": "One-time",
+    "price_trigger": "Price Trigger"
+  }
+}

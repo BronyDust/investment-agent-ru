@@ -8,6 +8,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { getProjectRoot } from '@server/base/env';
 import logger from '@server/base/logger';
+import { getUserLocale } from '@server/lib/userLocale';
 import type { WeeklyReportData, WeeklyPerformance } from '@/server/service/reportService';
 import type { EnrichedPosition, DataSourceSummary } from '@/types/report';
 
@@ -107,10 +108,7 @@ export class ReportWorkspaceManager {
   /**
    * Write positions.json file
    */
-  private async writePositionsFile(
-    workDir: string,
-    positions?: EnrichedPosition[],
-  ): Promise<void> {
+  private async writePositionsFile(workDir: string, positions?: EnrichedPosition[]): Promise<void> {
     const content = JSON.stringify(positions ?? [], null, 2);
     await fs.writeFile(path.join(workDir, 'positions.json'), content, 'utf-8');
   }
@@ -230,7 +228,10 @@ ${dataSourceSection}
       const unrealizedPnL = formatCents(pos.unrealizedGainLossCents);
       const pnlPercent =
         pos.averagePriceCents > 0
-          ? (((pos.currentPriceCents - pos.averagePriceCents) / pos.averagePriceCents) * 100).toFixed(2)
+          ? (
+              ((pos.currentPriceCents - pos.averagePriceCents) / pos.averagePriceCents) *
+              100
+            ).toFixed(2)
           : '0.00';
       const updateTime = formatStaleness(pos.dataStaleness);
       const isStale = pos.dataStaleness > 60 * 60 * 1000;
@@ -253,12 +254,13 @@ ${dataSourceSection}
       return `${hours}小时`;
     };
 
+    const userLocale = getUserLocale();
     const header = '| 数据类型 | 数据源 | 更新时间 | 陈旧度 | 状态 |';
     const separator = '|----------|--------|----------|--------|------|';
 
     const rows = summary.sources.map((source) => {
       const lastUpdate = source.lastUpdate
-        ? new Date(source.lastUpdate).toLocaleString('zh-CN')
+        ? new Date(source.lastUpdate).toLocaleString(userLocale)
         : '未知';
       const staleness = formatStaleness(source.staleness);
       const status = source.isStale ? '⚠️ 陈旧' : '✅ 新鲜';

@@ -1,4 +1,11 @@
 {
+  "agentEvents": {
+    "completed": "Completed",
+    "completedWithCount": "Completed ({{count}} steps)",
+    "running": "Running...",
+    "status": "Status update",
+    "toolCall": "Tool call"
+  },
   "sidebar": {
     "documents": {
       "addMarketInfo": "Add Market Info",
@@ -15,25 +22,18 @@
       "aiReports": "AI Reports",
       "deepAnalysis": "Deep Analysis",
       "positionManagement": "Holdings",
-      "taskManagement": "Tasks",
       "scheduledJobs": "Scheduled Jobs",
+      "taskManagement": "Tasks",
       "tradeRecords": "Activities"
     },
     "settings": {
-      "settings": "Settings",
-      "notification": "Notification"
+      "notification": "Notification",
+      "settings": "Settings"
     }
   },
   "thinking": {
     "completed": "Deep thinking completed",
     "completedWithDuration": "Deep thinking completed ({{duration}} seconds)",
     "inProgress": "Deep thinking..."
-  },
-  "agentEvents": {
-    "running": "Running...",
-    "completed": "Completed",
-    "completedWithCount": "Completed ({{count}} steps)",
-    "toolCall": "Tool call",
-    "status": "Status update"
   }
 }

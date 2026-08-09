@@ -1,0 +1,34 @@
+{
+  "actions": {
+    "addWidget": "Добавить Widget",
+    "customize": "Customize Dashboard",
+    "refresh": "Обновить Data"
+  },
+  "artifacts": {
+    "svg": {
+      "copyAsImage": "Copy as Image",
+      "copyFail": "Ошибка to copy: {{error}}",
+      "copySuccess": "Скопировано to clipboard",
+      "download": {
+        "png": "Скачать PNG",
+        "svg": "Скачать SVG"
+      }
+    }
+  },
+  "dashboard": {
+    "holdings": "Holdings",
+    "performance": "Performance",
+    "summary": "Summary",
+    "title": "Dashboard",
+    "transactions": "Transactions"
+  },
+  "messageDetail": "Message Detail",
+  "title": "Portal",
+  "widgets": {
+    "marketOverview": "Market Overview",
+    "portfolioValue": "Портфель Value",
+    "recentActivity": "Recent Activity",
+    "topGainers": "Top Gainers",
+    "topLosers": "Top Losers"
+  }
+}

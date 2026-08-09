@@ -10,6 +10,8 @@ export interface ToolNameMapping {
   displayName: string;
   /** 显示名称(英文) */
   displayNameEn: string;
+  /** 显示名称(俄语) */
+  displayNameRu?: string;
   /** 图标 emoji(可选) */
   icon?: string;
   /** 工具类别 */
@@ -25,78 +27,87 @@ const TOOL_NAME_MAPPINGS: ToolNameMapping[] = [
     id: 'mcp__ig-tools__dbQueryTool',
     displayName: '数据库查询',
     displayNameEn: 'Database Query',
+    displayNameRu: 'Запрос к БД',
     icon: '',
     category: 'database',
   },
-  
+
   // 笔记查询工具
   {
     id: 'mcp__ig-tools__noteQueryTool',
     displayName: '笔记查询',
     displayNameEn: 'Note Query',
+    displayNameRu: 'Запрос заметок',
     icon: '',
     category: 'database',
   },
-  
+
   // 股票价格查询
   {
     id: 'mcp__ig-tools__stockGetPriceTool',
     displayName: '股票价格查询',
     displayNameEn: 'Stock Price',
+    displayNameRu: 'Цена акции',
     icon: '',
     category: 'market',
   },
-  
-  // 市场信息召回 
+
+  // 市场信息召回
   {
     id: 'mcp__ig-tools__stockRecallMarketInfoTool',
     displayName: '市场信息查询',
     displayNameEn: 'Market Info',
+    displayNameRu: 'Рыночная информация',
     icon: '',
     category: 'market',
   },
-  
+
   // 公司信息召回
   {
     id: 'mcp__ig-tools__stockRecallCompanyInfoTool',
     displayName: '公司信息查询',
     displayNameEn: 'Company Info',
+    displayNameRu: 'Информация о компании',
     icon: '',
     category: 'market',
   },
-  
+
   // 股票新闻搜索
   {
     id: 'mcp__ig-tools__stockSearchNewsTool',
     displayName: '股票新闻搜索',
     displayNameEn: 'Stock News',
+    displayNameRu: 'Новости акций',
     icon: '',
     category: 'search',
   },
-  
+
   // Tavily 搜索
   {
     id: 'mcp__ig-tools__TravilySearchTool',
     displayName: '网络搜索',
     displayNameEn: 'Web Search',
+    displayNameRu: 'Веб-поиск',
     icon: '',
     category: 'search',
   },
-  
+
   // 天气查询示例
   {
     id: 'mcp__ig-tools__get_weather',
     displayName: '天气查询',
     displayNameEn: 'Weather',
+    displayNameRu: 'Погода',
     icon: '',
     category: 'system',
   },
-  
+
   // 资产信息搜索
   {
     id: 'mcp__ig-tools__search_asset_info',
     displayName: '资产信息搜索',
     displayNameEn: 'Asset Search',
+    displayNameRu: 'Поиск актива',
     icon: '',
     category: 'market',
   },
@@ -119,22 +130,27 @@ TOOL_NAME_MAPPINGS.forEach((mapping) => {
  */
 export function getToolDisplayName(
   toolId: string,
-  locale: 'zh-CN' | 'en-US' = 'zh-CN',
+  locale: 'zh-CN' | 'en-US' | 'ru-RU' = 'zh-CN',
   includeIcon: boolean = false,
 ): string {
   const mapping = toolNameMapCache.get(toolId);
-  
+
   if (!mapping) {
     // 如果没有映射,尝试从 ID 中提取可读名称
     return formatToolIdFallback(toolId);
   }
-  
-  const name = locale === 'zh-CN' ? mapping.displayName : mapping.displayNameEn;
-  
+
+  const name =
+    locale === 'zh-CN'
+      ? mapping.displayName
+      : locale === 'ru-RU'
+        ? mapping.displayNameRu || mapping.displayNameEn
+        : mapping.displayNameEn;
+
   if (includeIcon && mapping.icon) {
     return `${mapping.icon} ${name}`;
   }
-  
+
   return name;
 }
 
@@ -154,12 +170,10 @@ export function getToolMapping(toolId: string): ToolNameMapping | null {
 function formatToolIdFallback(toolId: string): string {
   // 移除前缀
   const withoutPrefix = toolId.replace(/^mcp__ig-tools__/, '');
-  
+
   // 转换驼峰为空格分隔
-  const spaced = withoutPrefix
-    .replace(/([A-Z])/g, ' $1')
-    .trim();
-  
+  const spaced = withoutPrefix.replace(/([A-Z])/g, ' $1').trim();
+
   // 首字母大写
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
@@ -172,14 +186,14 @@ function formatToolIdFallback(toolId: string): string {
  */
 export function batchGetToolDisplayNames(
   toolIds: string[],
-  locale: 'zh-CN' | 'en-US' = 'zh-CN',
+  locale: 'zh-CN' | 'en-US' | 'ru-RU' = 'zh-CN',
 ): Record<string, string> {
   const result: Record<string, string> = {};
-  
+
   toolIds.forEach((toolId) => {
     result[toolId] = getToolDisplayName(toolId, locale);
   });
-  
+
   return result;
 }
 

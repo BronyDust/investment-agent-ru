@@ -1,0 +1,13 @@
+{
+  "diversification": {
+    "totalValue": "Total value: ${{value}}",
+    "cash": "Cash: ${{value}}"
+  },
+  "scenario": {
+    "totalValue": "Current portfolio total value: ${{value}}"
+  },
+  "strategy": {
+    "totalValue": "Total value: ${{value}}",
+    "cash": "Cash: ${{value}}"
+  }
+}

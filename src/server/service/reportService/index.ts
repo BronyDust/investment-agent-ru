@@ -8,7 +8,10 @@ import authService from '../authService';
 import portfolioSnapshotService from '../portfolioSnapshotService';
 import { transactionRepository, type CashFlow } from '../../repository/transactionRepository';
 import { accountRepository } from '../../repository/accountRepository';
-import { analysisReportRepository, type AnalysisReportEntity } from '../../repository/analysisReportRepository';
+import {
+  analysisReportRepository,
+  type AnalysisReportEntity,
+} from '../../repository/analysisReportRepository';
 import { unifiedPriceService, type QuoteResponse } from '../unifiedPriceService';
 import { AssetMarketInfoType } from '@/types/marketInfo';
 import { NoteType } from '../noteService';
@@ -25,6 +28,7 @@ import { nanoid } from 'nanoid';
 import { reportWorkspaceManager } from '@/server/service/reportService/reportWorkspace';
 import { claudeService } from '../claudeService';
 import type { ApiProvider } from '@/types';
+import { getUserLocale } from '@server/lib/userLocale';
 // LangChain imports for fallback implementation
 import { chatModelOpenAI } from '@server/core/agents/langchain/provider/chatModel';
 import { SystemMessage, HumanMessage } from 'langchain';
@@ -204,7 +208,10 @@ export class ReportService {
       const accountIdNum = parseInt(accountId);
 
       // Get start and end snapshots
-      const startSnapshot = await portfolioSnapshotService.getNearestSnapshot(accountIdNum, startDate);
+      const startSnapshot = await portfolioSnapshotService.getNearestSnapshot(
+        accountIdNum,
+        startDate,
+      );
       const endSnapshot = await portfolioSnapshotService.getNearestSnapshot(accountIdNum, endDate);
 
       // If no snapshots available, calculate from current positions
@@ -222,9 +229,8 @@ export class ReportService {
 
       // Calculate simple return
       const changeAmountCents = endValueCents - startValueCents;
-      const changePercentage = startValueCents > 0
-        ? (changeAmountCents / startValueCents) * 100
-        : 0;
+      const changePercentage =
+        startValueCents > 0 ? (changeAmountCents / startValueCents) * 100 : 0;
 
       // Calculate Time-Weighted Return (TWR) if there are cash flows
       let timeWeightedReturn: number | undefined;
@@ -248,9 +254,7 @@ export class ReportService {
 
       // Get benchmark return
       const benchmarkReturn = await this.getBenchmarkReturn(startDate, endDate, benchmarkSymbol);
-      const excessReturn = benchmarkReturn !== null
-        ? changePercentage - benchmarkReturn
-        : null;
+      const excessReturn = benchmarkReturn !== null ? changePercentage - benchmarkReturn : null;
 
       return {
         startValueCents,
@@ -265,7 +269,9 @@ export class ReportService {
         netCashFlowCents: cashFlowSummary.totalDepositCents - cashFlowSummary.totalWithdrawalCents,
       };
     } catch (error) {
-      logger.error(`[ReportService] Failed to calculate performance for account ${accountId}: ${error}`);
+      logger.error(
+        `[ReportService] Failed to calculate performance for account ${accountId}: ${error}`,
+      );
       return this.getZeroPerformance();
     }
   }
@@ -324,17 +330,18 @@ export class ReportService {
 
       for (const cf of sortedCashFlows) {
         // Get snapshot value before cash flow
-        const snapshotBeforeCF = await portfolioSnapshotService.getNearestSnapshot(accountId, cf.date);
+        const snapshotBeforeCF = await portfolioSnapshotService.getNearestSnapshot(
+          accountId,
+          cf.date,
+        );
 
         // Value at cash flow time (approximate)
         const valueAtCF = snapshotBeforeCF?.totalValueCents ?? previousValue;
 
         // Calculate sub-period return
-        const subPeriodReturn = previousValue > 0
-          ? (valueAtCF - previousValue) / previousValue
-          : 0;
+        const subPeriodReturn = previousValue > 0 ? (valueAtCF - previousValue) / previousValue : 0;
 
-        twrProduct *= (1 + subPeriodReturn);
+        twrProduct *= 1 + subPeriodReturn;
 
         // Adjust for cash flow
         if (cf.type === 'deposit') {
@@ -347,10 +354,8 @@ export class ReportService {
       }
 
       // Final sub-period return (from last cash flow to end)
-      const finalReturn = previousValue > 0
-        ? (endValue - previousValue) / previousValue
-        : 0;
-      twrProduct *= (1 + finalReturn);
+      const finalReturn = previousValue > 0 ? (endValue - previousValue) / previousValue : 0;
+      twrProduct *= 1 + finalReturn;
 
       // TWR = Product of (1 + R_i) - 1
       const twr = (twrProduct - 1) * 100;
@@ -430,7 +435,7 @@ export class ReportService {
       // Build quote requests from positions
       const quoteRequests = positions.map((pos) => ({
         symbol: pos.symbol,
-        market: pos.market || 'US' as const,
+        market: pos.market || ('US' as const),
       }));
 
       // Batch fetch quotes using unifiedPriceService
@@ -560,9 +565,10 @@ export class ReportService {
       .map((p) => p.lastQuoteUpdate)
       .filter((t): t is Date => t !== null);
 
-    const latestPositionUpdate = positionTimestamps.length > 0
-      ? new Date(Math.max(...positionTimestamps.map((t) => new Date(t).getTime())))
-      : null;
+    const latestPositionUpdate =
+      positionTimestamps.length > 0
+        ? new Date(Math.max(...positionTimestamps.map((t) => new Date(t).getTime())))
+        : null;
 
     dataSources.push({
       type: 'position',
@@ -574,9 +580,10 @@ export class ReportService {
 
     // Transaction data source
     const transactionTimestamps = transactions.map((t) => t.createdAt).filter(Boolean);
-    const latestTransactionUpdate = transactionTimestamps.length > 0
-      ? new Date(Math.max(...transactionTimestamps.map((t) => new Date(t).getTime())))
-      : null;
+    const latestTransactionUpdate =
+      transactionTimestamps.length > 0
+        ? new Date(Math.max(...transactionTimestamps.map((t) => new Date(t).getTime())))
+        : null;
 
     dataSources.push({
       type: 'transaction',
@@ -588,9 +595,10 @@ export class ReportService {
 
     // Notes data source
     const noteTimestamps = notes.map((n) => n.createdAt);
-    const latestNoteUpdate = noteTimestamps.length > 0
-      ? new Date(Math.max(...noteTimestamps.map((t) => new Date(t).getTime())))
-      : null;
+    const latestNoteUpdate =
+      noteTimestamps.length > 0
+        ? new Date(Math.max(...noteTimestamps.map((t) => new Date(t).getTime())))
+        : null;
 
     dataSources.push({
       type: 'note',
@@ -602,9 +610,10 @@ export class ReportService {
 
     // Market events data source
     const eventTimestamps = marketEvents.map((e) => e.createdAt).filter(Boolean);
-    const latestEventUpdate = eventTimestamps.length > 0
-      ? new Date(Math.max(...eventTimestamps.map((t) => new Date(t).getTime())))
-      : null;
+    const latestEventUpdate =
+      eventTimestamps.length > 0
+        ? new Date(Math.max(...eventTimestamps.map((t) => new Date(t).getTime())))
+        : null;
 
     dataSources.push({
       type: 'search',
@@ -670,7 +679,10 @@ export class ReportService {
       ).catch(async (error) => {
         logger.error('[ReportService] 报告生成失败', { reportId: reportRecord.id, error });
         // 更新报告状态为失败
-        await analysisReportRepository.markFailed(reportRecord.id, `报告生成失败: ${error.message}`);
+        await analysisReportRepository.markFailed(
+          reportRecord.id,
+          `报告生成失败: ${error.message}`,
+        );
       });
 
       logger.info('[ReportService] 报告生成请求已接受', { reportId: reportRecord.id });
@@ -718,7 +730,9 @@ export class ReportService {
 
       const summaryObj = reportData.dataSourceSummary
         ? { ...reportData.dataSourceSummary, ...(scheduledJobId ? { scheduledJobId } : {}) }
-        : scheduledJobId ? { scheduledJobId } : undefined;
+        : scheduledJobId
+          ? { scheduledJobId }
+          : undefined;
 
       // 更新报告内容和状态（标记为完成）
       await analysisReportRepository.updateContent(
@@ -913,10 +927,10 @@ export class ReportService {
 
       // 5. Execute Claude Agent SDK via streamClaude
       const abortController = new AbortController();
-      
+
       // Import streamClaude dynamically to avoid circular dependencies
       const { streamClaude } = await import('@/server/core/agents/claude/claudeClient');
-      
+
       const stream = streamClaude({
         prompt,
         sessionId,
@@ -938,7 +952,7 @@ export class ReportService {
       const reader = stream.getReader();
       let finalResult = '';
       let executionError: string | null = null;
-      
+
       try {
         while (true) {
           const { done, value } = await reader.read();
@@ -950,7 +964,7 @@ export class ReportService {
             if (line.startsWith('data: ')) {
               try {
                 const event = JSON.parse(line.slice(6));
-                
+
                 if (event.type === 'text') {
                   // Accumulate text content
                   finalResult += event.data;
@@ -1156,14 +1170,18 @@ ${dataSourceSection}
     const header = '| 股票 | 数量 | 成本价 | 现价 | 市值 | 盈亏 | 盈亏% | 更新时间 |';
     const separator = '|------|------|--------|------|------|------|-------|----------|';
 
-    const rows = positions.map(pos => {
+    const rows = positions.map((pos) => {
       const costPrice = formatCents(pos.averagePriceCents);
       const currentPrice = formatCents(pos.currentPriceCents);
       const marketValue = formatCents(pos.marketValueCents);
       const unrealizedPnL = formatCents(pos.unrealizedGainLossCents);
-      const pnlPercent = pos.averagePriceCents > 0
-        ? (((pos.currentPriceCents - pos.averagePriceCents) / pos.averagePriceCents) * 100).toFixed(2)
-        : '0.00';
+      const pnlPercent =
+        pos.averagePriceCents > 0
+          ? (
+              ((pos.currentPriceCents - pos.averagePriceCents) / pos.averagePriceCents) *
+              100
+            ).toFixed(2)
+          : '0.00';
       const updateTime = formatStaleness(pos.dataStaleness);
       const isStale = pos.dataStaleness > 60 * 60 * 1000;
 
@@ -1185,12 +1203,13 @@ ${dataSourceSection}
       return `${hours}小时`;
     };
 
+    const userLocale = getUserLocale();
     const header = '| 数据类型 | 数据源 | 更新时间 | 陈旧度 | 状态 |';
     const separator = '|----------|--------|----------|--------|------|';
 
-    const rows = summary.sources.map(source => {
+    const rows = summary.sources.map((source) => {
       const lastUpdate = source.lastUpdate
-        ? new Date(source.lastUpdate).toLocaleString('zh-CN')
+        ? new Date(source.lastUpdate).toLocaleString(userLocale)
         : '未知';
       const staleness = formatStaleness(source.staleness);
       const status = source.isStale ? '⚠️ 陈旧' : '✅ 新鲜';
@@ -1264,11 +1283,12 @@ ${rows.join('\n')}
    * @returns 报告标题
    */
   private generateReportTitle(type: ReportType, startDate: Date, endDate: Date): string {
-    const startFormatted = startDate.toLocaleDateString('zh-CN', {
+    const userLocale = getUserLocale();
+    const startFormatted = startDate.toLocaleDateString(userLocale, {
       month: 'short',
       day: 'numeric',
     });
-    const endFormatted = endDate.toLocaleDateString('zh-CN', {
+    const endFormatted = endDate.toLocaleDateString(userLocale, {
       month: 'short',
       day: 'numeric',
     });
@@ -1313,7 +1333,10 @@ ${rows.join('\n')}
           limit,
           offset,
         );
-        totalCount = await analysisReportRepository.countByAccountIdAndType(parseInt(accountId), type);
+        totalCount = await analysisReportRepository.countByAccountIdAndType(
+          parseInt(accountId),
+          type,
+        );
       } else {
         reportRows = await analysisReportRepository.findByAccountId(
           parseInt(accountId),
@@ -1329,7 +1352,9 @@ ${rows.join('\n')}
           try {
             const parsed = JSON.parse(report.dataSourceSummary);
             if (parsed?.scheduledJobId) scheduledJobId = parsed.scheduledJobId;
-          } catch { /* ignore */ }
+          } catch {
+            /* ignore */
+          }
         }
         return {
           id: report.id.toString(),
@@ -1476,7 +1501,9 @@ ${rows.join('\n')}
         lastEditedAt: updatedReport.lastEditedAt ? new Date(updatedReport.lastEditedAt) : null,
         editCount: updatedReport.editCount ?? 0,
         createdAt: new Date(updatedReport.createdAt),
-        updatedAt: updatedReport.updatedAt ? new Date(updatedReport.updatedAt) : new Date(updatedReport.createdAt),
+        updatedAt: updatedReport.updatedAt
+          ? new Date(updatedReport.updatedAt)
+          : new Date(updatedReport.createdAt),
       };
     } catch (error) {
       logger.error('[ReportService] 更新报告失败', { reportId, accountId, error });

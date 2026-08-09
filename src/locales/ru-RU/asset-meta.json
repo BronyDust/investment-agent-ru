@@ -1,0 +1,251 @@
+{
+  "actions": {
+    "add": "Добавить New Asset",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "refresh": "Обновить",
+    "save": "Сохранить",
+    "view": "View"
+  },
+  "assetTypeLabels": {
+    "crypto": "Crypto",
+    "etf": "ETF",
+    "fund": "Fund",
+    "stock": "Stock"
+  },
+  "basicInfo": {
+    "buttons": {
+      "cancel": "Отмена",
+      "save": "Сохранить",
+      "saving": "Сохранение..."
+    },
+    "description": "View and edit asset basic information",
+    "fields": {
+      "assetType": "Asset Type",
+      "chineseName": "Chinese Name",
+      "currency": "Currency",
+      "fullName": "Full Name",
+      "logoPreview": "Preview",
+      "market": "Market",
+      "source": "Data Source",
+      "symbol": "Stock Symbol"
+    },
+    "messages": {
+      "symbolReadOnly": "Stock symbol cannot be modified"
+    },
+    "placeholders": {
+      "chineseName": "Please enter Chinese name",
+      "fullName": "Please enter full name",
+      "logoUrl": "https://example.com/logo.png"
+    },
+    "title": "Asset Basic Information"
+  },
+  "companyInfo": {
+    "addTitle": "Добавить Company Info",
+    "buttons": {
+      "cancel": "Отмена",
+      "save": "Сохранить",
+      "saving": "Сохранение..."
+    },
+    "description": "Please enter the title and content of the company info",
+    "editTitle": "Редактировать Company Info",
+    "error": "Ошибка",
+    "fields": {
+      "content": "Content",
+      "title": "Title"
+    },
+    "fundAddTitle": "Добавить Fund Info",
+    "fundDescription": "Please enter the title and content of the fund info",
+    "fundEditTitle": "Редактировать Fund Info",
+    "placeholders": {
+      "content": "Please enter content",
+      "title": "Please enter title"
+    },
+    "validation": {
+      "titleAndContentRequired": "Title and content cannot be empty"
+    }
+  },
+  "delete": {
+    "confirm": "Are you sure you want to delete this record?",
+    "failed": "Удалить failed",
+    "success": "Удалить successful"
+  },
+  "detail": {
+    "actions": {
+      "addCompanyInfo": "Добавить Company Info",
+      "addFundInfo": "Добавить Fund Info",
+      "addInvestmentMemo": "Добавить Investment Memo",
+      "addMarketInfo": "Добавить Market Info",
+      "editBasicInfo": "Редактировать Basic Info"
+    },
+    "company": {
+      "actions": {
+        "delete": "Удалить",
+        "edit": "Редактировать",
+        "viewDetail": "View Details"
+      },
+      "noData": {
+        "description": "There is currently no available company information.",
+        "fundDescription": "There is currently no available fund overview information.",
+        "title": "Нет данных"
+      }
+    },
+    "delete": {
+      "confirm": "Are you sure you want to delete this record?",
+      "dialog": {
+        "cancel": "Отмена",
+        "confirm": "Подтвердить Удалить",
+        "deleting": "Deleting...",
+        "description": "Are you sure you want to delete this information? This operation cannot be undone.",
+        "title": "Подтвердить Удалить"
+      },
+      "failed": "Удалить failed",
+      "success": "Удалить successful"
+    },
+    "history": {
+      "actions": {
+        "deleteDetail": "Удалить Details",
+        "viewDetail": "View Details"
+      },
+      "contentMode": {
+        "aiSummary": "AI Summary",
+        "original": "Original"
+      },
+      "noData": {
+        "description": "There is currently no available asset market information history records.",
+        "title": "Нет данных"
+      },
+      "pagination": {
+        "next": "Далее",
+        "pageInfo": "Page {{page}} of {{totalPages}}",
+        "previous": "Назад"
+      }
+    },
+    "latest": {
+      "assetCode": "Asset Code",
+      "contentMode": {
+        "aiSummary": "AI Summary",
+        "original": "Original"
+      },
+      "contentSummary": "Content Summary",
+      "importanceScore": "Importance Score",
+      "keyDataPoints": "Key Data Points",
+      "keyTopics": "Key Topics",
+      "marketImpact": "Market Impact",
+      "noData": {
+        "description": "Market information for this asset was not found.",
+        "title": "Data not found"
+      },
+      "originalContent": "Original Content",
+      "sentiment": "Investment Sentiment",
+      "sourceInfo": "Source Information",
+      "updateTime": "Обновление Time",
+      "viewOriginal": "View Original"
+    },
+    "tabs": {
+      "basicInfo": "Basic Info",
+      "company": "Company Info",
+      "fundOverview": "Fund Overview",
+      "history": "Market Info History",
+      "investmentMemo": "Investment Memo",
+      "latest": "Latest Market Info"
+    },
+    "title": "{{name}} Asset Information Details"
+  },
+  "error": {
+    "reload": "Reload",
+    "title": "Ошибка",
+    "unknown": "Unknown error"
+  },
+  "errors": {
+    "fetchCompanyInfoFailed": "Ошибка to fetch company info",
+    "fetchDataFailed": "Ошибка to fetch data",
+    "fetchPriceFailed": "Ошибка fetching price",
+    "unknown": "Unknown error"
+  },
+  "form": {
+    "addTitle": "Добавить Asset Metadata",
+    "assetTypes": {
+      "crypto": "Cryptocurrency",
+      "etf": "ETF",
+      "fund": "Fund",
+      "stock": "Stock"
+    },
+    "buttons": {
+      "refreshPrice": "Обновить Price"
+    },
+    "editTitle": "Редактировать Asset Metadata",
+    "fields": {
+      "assetType": "Asset Type *",
+      "chineseName": "Chinese Name",
+      "currency": "Currency *",
+      "fullName": "Full Name",
+      "investmentMemo": "Investment Memo",
+      "logoUrl": "Logo URL",
+      "market": "Market *",
+      "priceCents": "Price (Cents) *",
+      "source": "Data Source *",
+      "symbol": "Stock Symbol *"
+    },
+    "markets": {
+      "CN": "A Поделиться",
+      "HK": "HK Stock",
+      "US": "US Stock"
+    },
+    "placeholders": {
+      "investmentMemo": "Please enter investment memo content...",
+      "logoUrl": "https://example.com/logo.png"
+    }
+  },
+  "investmentMemo": {
+    "addDescription": "Please enter supplementary notes about this asset",
+    "addTitle": "Добавить Notes",
+    "buttons": {
+      "cancel": "Отмена",
+      "save": "Сохранить",
+      "saving": "Сохранение..."
+    },
+    "description": "Investment analysis and notes about this asset",
+    "editDescription": "Please enter investment analysis and notes about this asset",
+    "editTitle": "Редактировать Investment Memo",
+    "emptyDescription": "There is currently no investment memo information.",
+    "emptyTitle": "Нет данных",
+    "placeholder": "Please enter investment memo...",
+    "title": "Investment Memo"
+  },
+  "loading": "Загрузка...",
+  "navigation": {
+    "back": "Назад"
+  },
+  "save": {
+    "failed": "Сохранить failed",
+    "success": "Сохранить successful"
+  },
+  "search": {
+    "placeholder": "Поиск stock symbol, Chinese name or investment notes..."
+  },
+  "sentiment": {
+    "negative": "Negative",
+    "neutral": "Neutral",
+    "positive": "Positive"
+  },
+  "table": {
+    "empty": "Нет данных",
+    "headers": {
+      "actions": "Actions",
+      "assetType": "Asset Type",
+      "currency": "Currency",
+      "market": "Market",
+      "price": "Price (USD)",
+      "source": "Data Source",
+      "symbol": "Stock Symbol",
+      "updatedAt": "Updated At"
+    }
+  },
+  "tabs": {
+    "all": "Все",
+    "fundAndEtf": "Fund & ETF"
+  },
+  "title": "Asset Metadata Management"
+}

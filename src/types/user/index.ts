@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { TopicDisplayMode } from '../topic';
 import { UserSettings } from '../user/settings';
 
-export type SupportedLanguage = 'zh-CN' | 'en-US';
+export type SupportedLanguage = 'zh-CN' | 'en-US' | 'ru-RU';
 
 export interface LobeUser {
   avatar?: string;

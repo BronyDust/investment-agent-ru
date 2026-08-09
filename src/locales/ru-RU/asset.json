@@ -1,0 +1,148 @@
+{
+  "allocationChart": {
+    "allocationRatio": "Allocation Ratio",
+    "benchmarkAllocation": "Benchmark Allocation",
+    "category": "Category",
+    "currentAllocation": "Current Allocation",
+    "description": "Distribution of asset classes in your portfolio",
+    "noData": "Нет данных available",
+    "title": "Asset Allocation"
+  },
+  "asset": {
+    "allocationChart": {
+      "noData": ""
+    }
+  },
+  "common": {
+    "hideAmount": "Hide Amount",
+    "showAmount": "Show Amount"
+  },
+  "concentrationChart": {
+    "asset": "Asset",
+    "description": "Distribution of assets in your portfolio",
+    "noData": "Нет данных available",
+    "percentage": "Percentage",
+    "title": "Asset Concentration",
+    "unknown": "Unknown"
+  },
+  "dashboard": {
+    "allocationRatio": "Asset Allocation Ratio",
+    "assetAllocation": "Asset Allocation Analysis",
+    "assetAllocationDesc": "Detailed asset distribution and proportion",
+    "assetBreakdown": "Asset Breakdown",
+    "cashBalance": "Денежные средства Balance",
+    "cashBalanceLabel": "Денежные средства Balance",
+    "cashRatio": "Денежные средства Ratio",
+    "fundAssets": "Fund Assets",
+    "marketValue": "Market Value",
+    "noAccountData": "No Аккаунт Data",
+    "noAccountDataDesc": "No account information",
+    "noCashData": "No Денежные средства Data",
+    "noCashDataDesc": "Unable to fetch cash data",
+    "noData": "Load Ошибка",
+    "noDataDesc": "Unable to fetch account information",
+    "noGainData": "No Gain Data",
+    "noGainDataDesc": "Unable to fetch gain data",
+    "noPositionData": "No Position Data",
+    "noPositionDataDesc": "Unable to fetch position data",
+    "performanceSummary": "Performance Summary",
+    "stockAssets": "Stock Assets",
+    "stockGain": "Stock Position Gain",
+    "stockGainLabel": "Stock Position Gain",
+    "stockMarketValue": "Stock Market Value",
+    "stockMarketValueLabel": "Stock Market Value",
+    "stockRatio": "Stock Ratio",
+    "stockReturnRate": "Stock Return Rate",
+    "totalAssets": "Total Assets",
+    "totalBalance": "Total Balance",
+    "totalInvestment": "Total Investment",
+    "unrealizedPnL": "Unrealized P&L"
+  },
+  "editCashBalanceDialog": {
+    "balanceUpdated": "Денежные средства balance updated",
+    "cancel": "Отмена",
+    "description": "Enter the new cash balance. Current balance:",
+    "invalidAmount": "Please enter a valid amount",
+    "newBalanceLabel": "New Balance",
+    "title": "Редактировать Денежные средства Balance",
+    "updateBalance": "Обновление Balance",
+    "updateFailed": "Ошибка to update cash balance",
+    "updating": "Updating..."
+  },
+  "error": {
+    "fetchFailed": "Ошибка to fetch data",
+    "title": "Ошибка",
+    "unknown": "Unknown error"
+  },
+  "loading": "Загрузка...",
+  "priceRefresh": {
+    "failed": "Price update failed, please try again later",
+    "networkError": "Price refresh failed, please check your network connection",
+    "partialSuccess": "Price update completed: {{succeeded}} succeeded, {{failed}} failed",
+    "success": "Price update completed: {{count}} positions updated"
+  },
+  "revenue": {
+    "annualReturnRate": "Annual Return Rate",
+    "description": "Your investment performance",
+    "maxDrawdown": "Maximum Drawdown",
+    "title": "Performance Metrics",
+    "totalReturnRate": "Total Return Rate",
+    "volatility": "Volatility"
+  },
+  "revenueAnalytics": {
+    "accountAssetTrend": "Аккаунт total asset trend",
+    "annualizedPerformance": "Annualized Performance",
+    "annualizedReturnRate": "Annualized Return Rate",
+    "benchmarkReturn": "Benchmark Return",
+    "cannotFetchRevenue": "Cannot fetch revenue data",
+    "contribution": "Contribution",
+    "contributionToTotalReturn": "Contribution of each position to total return",
+    "cumulativePerformance": "Cumulative performance relative to initial",
+    "cumulativeReturnRate": "Cumulative Return Rate",
+    "currentTotalAssets": "Current Total Assets",
+    "date": "Date",
+    "detailedMetrics": "Detailed Metrics",
+    "detailedReturnMetrics": "Detailed return metrics for your portfolio",
+    "excessReturn": "Excess Return",
+    "holdingDays": "Held for {{days}} days",
+    "initial": "Initial",
+    "loadFailed": "Load Ошибка",
+    "maxDrawdown": "Max Drawdown",
+    "noChartData": "No chart data available",
+    "noData": "Нет данных",
+    "noSnapshotData": "No snapshot data, please create a snapshot first",
+    "period1M": "1 Month",
+    "period1W": "1 Week",
+    "period1Y": "1 Year",
+    "period3M": "3 Months",
+    "period6M": "6 Months",
+    "periodAll": "Все Time",
+    "periodYTD": "Year to Date",
+    "pleaseRetry": "Попробуйте снова later",
+    "positionCount": "Position Count",
+    "positionReturnDetails": "Position Return Details",
+    "refreshData": "Обновить Data",
+    "retry": "Повторить",
+    "returnAmount": "Return Amount",
+    "riskAdjustedReturn": "Risk Adjusted Return",
+    "shares": "{{quantity}} shares",
+    "sharpeRatio": "Sharpe Ratio",
+    "timeRange": "Time Range",
+    "totalAssetChange": "Total Asset Change",
+    "totalAssets": "Total Assets",
+    "totalReturnRate": "Total Return Rate",
+    "volatility": "Volatility"
+  },
+  "structure": {
+    "loadRiskError": "Ошибка loading risk data",
+    "retryLater": "Попробуйте снова later",
+    "riskInsights": "Risk Insights",
+    "riskInsightsDesc": "Real-time risk insights and portfolio analysis"
+  },
+  "tabs": {
+    "dashboard": "Аккаунт Info",
+    "position": "Asset Structure",
+    "revenue": "Performance"
+  },
+  "title": "Asset Management"
+}

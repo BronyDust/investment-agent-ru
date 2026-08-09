@@ -1,0 +1,107 @@
+{
+  "actionPlan": {
+    "description": "Turn insights into next steps, separating actions to handle now from items to keep watching.",
+    "noData": "No action plan",
+    "priority": {
+      "now": "Act Now",
+      "watch": "Watch"
+    },
+    "title": "Action Plan"
+  },
+  "aiInsights": {
+    "description": "Lightweight risk, opportunity, and anomaly prompts that answer what deserves attention now.",
+    "generate": "Generate AI Insights",
+    "noData": "No AI insights",
+    "noDataHint": "Generate manually now, or create a scheduled job to save insights automatically.",
+    "title": "Today's AI Insights"
+  },
+  "alert": {
+    "dismiss": "Dismiss",
+    "title": "Risk Alert"
+  },
+  "badge": {
+    "confidence": "Confidence"
+  },
+  "common": {
+    "refresh": "Обновить"
+  },
+  "dashboard": {
+    "riskAlert": "Risk Alert",
+    "title": "Insight Dashboard",
+    "todayDescription": "Start with fresh insights, then review action items, and finally check whether the portfolio structure needs diversification.",
+    "todayTitle": "Today's Insights"
+  },
+  "diversification": {
+    "description": "Check portfolio structure through concentration, correlation, and liquidity. Candidate assets are references for diversification direction.",
+    "noData": "No diversification recommendation",
+    "title": "Портфель Checkup: Diversification"
+  },
+  "history": {
+    "confidence": "Confidence",
+    "description": "View all generated AI insight records",
+    "filters": {
+      "all": "Все",
+      "manual": "Manual",
+      "opportunity": "Opportunity",
+      "risk": "Risk",
+      "scheduled": "Scheduled",
+      "source": "Source",
+      "suggestion": "Suggestion",
+      "type": "Type"
+    },
+    "loadMore": "Load More",
+    "noData": "No insight history",
+    "noDataHint": "Manually generated and scheduled insights will be saved here automatically",
+    "source": {
+      "manual": "Manual",
+      "scheduled": "Scheduled"
+    },
+    "title": "Insight History",
+    "total": "{{count}} total",
+    "type": {
+      "opportunity": "Opportunity",
+      "risk": "Risk",
+      "suggestion": "Suggestion"
+    }
+  },
+  "loading": {
+    "analyzing": "Analyzing...",
+    "refreshing": "Refreshing..."
+  },
+  "metadata": {
+    "confidenceBasis": "Confidence Basis",
+    "dataTime": "Data Time",
+    "relatedAssets": "Related Assets"
+  },
+  "opportunityFinder": {
+    "loadingDescription": "Intelligent insights based on data analysis",
+    "loadingTitle": "Opportunity Finder"
+  },
+  "portfolioCheck": {
+    "badge": "Structure Check",
+    "explanation": "This section checks whether the portfolio structure is healthy, not a single market event. Review correlation, concentration, and liquidity before adjusting allocation.",
+    "title": "Портфель Checkup: Diversification"
+  },
+  "strategy": {
+    "description": "Personalized strategy advice based on your portfolio",
+    "noData": "No strategy advice",
+    "title": "Strategy Advice"
+  },
+  "strategyAdvice": {
+    "cardDescription": "Personalized strategy advice based on your portfolio",
+    "cardTitle": "Strategy Advice"
+  },
+  "table": {
+    "asset": "Asset",
+    "correlation": "Correlation",
+    "liquidity": "Liquidity",
+    "reason": "Reason",
+    "suggestedAmount": "Suggested Amount"
+  },
+  "tabs": {
+    "dashboard": "Live Insights",
+    "history": "History",
+    "today": "Today"
+  },
+  "title": "Insight"
+}

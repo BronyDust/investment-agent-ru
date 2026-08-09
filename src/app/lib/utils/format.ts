@@ -63,12 +63,12 @@ export const formatTime = (timeInSeconds: number): string => {
   }
 };
 
-export const formatShortenNumber = (num: any) => {
+export const formatShortenNumber = (num: any, locale: string = 'en-US') => {
   if (!num && num !== 0) return '--';
   if (!isNumber(num)) return num;
 
   // 使用Intl.NumberFormat来添加千分号
-  const formattedWithComma = new Intl.NumberFormat('en-US').format(num);
+  const formattedWithComma = new Intl.NumberFormat(locale).format(num);
 
   // 格式化为 K 或 M
   if (num >= 1_000_000) {
@@ -82,10 +82,10 @@ export const formatShortenNumber = (num: any) => {
   }
 };
 
-export const formatNumber = (num: any, fractionDigits?: number) => {
+export const formatNumber = (num: any, fractionDigits?: number, locale: string = 'en-US') => {
   if (!num && num !== 0) return '--';
 
-  if (!fractionDigits) return new Intl.NumberFormat('en-US').format(num);
+  if (!fractionDigits) return new Intl.NumberFormat(locale).format(num);
   const [a, b] = num.toFixed(fractionDigits).split('.');
   return `${numeral(a).format('0,0')}.${b}`;
 };

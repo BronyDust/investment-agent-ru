@@ -1,0 +1,78 @@
+{
+  "actions": {
+    "archive": "Archive",
+    "confirmDelete": "Are you sure you want to delete {{count}} selected notifications?",
+    "delete": "Удалить",
+    "markRead": "Mark Read",
+    "selectAll": "Select Все",
+    "selected": "{{count}} selected",
+    "totalNotifications": "{{count}} notifications"
+  },
+  "descriptions": {
+    "analysis_completed": "Alert when analysis is done",
+    "data_refreshed": "Alert when market data is updated",
+    "price_alert": "Alert when price reaches threshold",
+    "report_completed": "Alert when report is generated",
+    "system_announcement": "System maintenance and feature updates",
+    "trade_executed": "Alert after trade execution"
+  },
+  "detail": {
+    "goToLink": "Go to Details"
+  },
+  "empty": {
+    "title": "No notifications"
+  },
+  "filter": {
+    "all": "Все",
+    "allPriority": "Все",
+    "allTypes": "Все Types",
+    "priority": "Priority",
+    "read": "Read",
+    "status": "Status",
+    "title": "Filters",
+    "type": "Type",
+    "unread": "Unread"
+  },
+  "markAllRead": "Mark Все Read",
+  "messages": {
+    "archiveFailed": "Batch archive failed",
+    "archiveSuccess": "Archived {{count}} notifications",
+    "batchFailed": "Batch operation failed",
+    "batchMarkReadSuccess": "Marked {{count}} notifications as read",
+    "deleteFailed": "Batch delete failed",
+    "deleteSuccess": "Deleted {{count}} notifications",
+    "loadFailed": "Ошибка to load notifications",
+    "markAllReadSuccess": "Все notifications marked as read",
+    "markReadSuccess": "Marked as read",
+    "operationFailed": "Операция не выполнена"
+  },
+  "noUnread": "No unread notifications",
+  "pagination": {
+    "next": "Далее",
+    "page": "Page {{current}} of {{total}}, {{count}} total",
+    "prev": "Назад"
+  },
+  "priority": {
+    "high": "High",
+    "low": "Low",
+    "medium": "Medium",
+    "urgent": "Urgent"
+  },
+  "refresh": "Обновить",
+  "time": {
+    "daysAgo": "{{count}} days ago",
+    "hoursAgo": "{{count}} hours ago",
+    "justNow": "Just now",
+    "minutesAgo": "{{count}} minutes ago"
+  },
+  "title": "Notification Center",
+  "type": {
+    "analysis_completed": "Analysis Completed",
+    "data_refreshed": "Data Refreshed",
+    "price_alert": "Price Alert",
+    "report_completed": "Report Completed",
+    "system_announcement": "System Announcement",
+    "trade_executed": "Trade Executed"
+  },
+  "unreadCount": "{{count}} unread notifications"
+}

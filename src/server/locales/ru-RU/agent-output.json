@@ -1,0 +1,13 @@
+{
+  "diversification": {
+    "totalValue": "Общая стоимость: ${{value}}",
+    "cash": "Денежные средства: ${{value}}"
+  },
+  "scenario": {
+    "totalValue": "Текущая общая стоимость портфеля: ${{value}}"
+  },
+  "strategy": {
+    "totalValue": "Общая стоимость: ${{value}}",
+    "cash": "Денежные средства: ${{value}}"
+  }
+}

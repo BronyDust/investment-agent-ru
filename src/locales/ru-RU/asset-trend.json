@@ -1,0 +1,31 @@
+{
+  "backToAsset": "Назад to Assets",
+  "chart": {
+    "cashBalance": "Денежные средства Balance",
+    "date": "Date",
+    "description": "Total Balance and Денежные средства Balance over time",
+    "positionValue": "Position Value",
+    "title": "Тренды актива",
+    "totalBalance": "Total Balance"
+  },
+  "emptyState": {
+    "description": "Create portfolio snapshots first to view trends",
+    "goToSnapshot": "Go to Snapshots",
+    "title": "No Snapshot Data"
+  },
+  "loading": "Загрузка...",
+  "period1Y": "1Y",
+  "period30D": "30D",
+  "period7D": "7D",
+  "period90D": "90D",
+  "periodAll": "Все",
+  "stats": {
+    "cashBalance": "Денежные средства Balance",
+    "currentTotal": "Current Total",
+    "periodChange": "Period Change",
+    "positionValue": "Position Value"
+  },
+  "subtitle": "View asset changes over time",
+  "timeRange": "Time Range",
+  "title": "Тренды актива"
+}

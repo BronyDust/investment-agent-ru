@@ -1,0 +1,62 @@
+{
+  "actions": {
+    "archive": "Archive",
+    "autoRename": "Smart Rename",
+    "confirmRemoveAll": "О программе to delete all topics. Once deleted, they cannot be recovered. Please proceed with caution.",
+    "confirmRemoveTopic": "О программе to delete this topic. Once deleted, it cannot be recovered. Please proceed with caution.",
+    "confirmRemoveUnstarred": "О программе to delete unstarred topics. Once deleted, they cannot be recovered. Please proceed with caution.",
+    "duplicate": "Duplicate",
+    "export": "Export",
+    "newTopic": "New Topic",
+    "removeAll": "Удалить Все Topics",
+    "removeUnstarred": "Удалить Unstarred Topics"
+  },
+  "confirmNewTopic": "Start a new topic?",
+  "confirmSaveTopic": "Сохранить current session as topic?",
+  "create": "Create Topic",
+  "defaultTitle": "Default Topic",
+  "delete": "Удалить Topic",
+  "duplicateLoading": "Duplicating topic...",
+  "duplicateSuccess": "Topic duplicated successfully",
+  "empty": {
+    "description": "Start a new conversation or topic to organize your chats",
+    "title": "No topics yet"
+  },
+  "favorite": "Favorite",
+  "groupMode": {
+    "ascMessages": "Sort by Total Messages Ascending",
+    "byTime": "Group by Time",
+    "descMessages": "Sort by Total Messages Descending",
+    "flat": "No Grouping"
+  },
+  "groupTitle": {
+    "byTime": {
+      "month": "This Month",
+      "today": "Today",
+      "week": "This Week",
+      "yesterday": "Yesterday"
+    }
+  },
+  "guide": {
+    "alt": "Start a new conversation or topic to organize your chats",
+    "desc": "Start a new conversation or topic to organize your chats",
+    "title": "No topics yet"
+  },
+  "newTopicButton": "Start New Topic",
+  "rename": "Rename Topic",
+  "saveTopicButton": "Сохранить Current Session as Topic",
+  "search": "Поиск topics...",
+  "searchPlaceholder": "Поиск topics...",
+  "searchResultEmpty": "No search results found",
+  "status": {
+    "active": "Active",
+    "archived": "Archived"
+  },
+  "temp": "Temporary",
+  "title": "Topics",
+  "tools": {
+    "plugins": {
+      "groupName": "Встроенные Plugins"
+    }
+  }
+}

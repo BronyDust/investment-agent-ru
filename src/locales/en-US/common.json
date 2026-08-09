@@ -18,6 +18,12 @@
   "download": "Download",
   "edit": "Edit",
   "error": "Operation failed",
+  "globalSearch": {
+    "assets": "Assets",
+    "noResults": "No assets found.",
+    "placeholder": "Search assets...",
+    "searchHint": "Search"
+  },
   "greeting": {
     "afternoon": "Good afternoon",
     "morning": "Good morning",
@@ -38,7 +44,11 @@
     "investmentReport": "Investment Report",
     "systemSetting": "Settings"
   },
-  "language": "Language",
+  "language": {
+    "en-US": "English (US)",
+    "ru-RU": "Русский",
+    "zh-CN": "简体中文"
+  },
   "loading": "Loading...",
   "mainTitle": "Your Investment AI Assistant",
   "next": "Next",
@@ -61,12 +71,6 @@
   "saveFailed": "Save Failed",
   "saveSuccess": "Save Success",
   "search": "Search",
-  "globalSearch": {
-    "placeholder": "Search assets...",
-    "noResults": "No assets found.",
-    "assets": "Assets",
-    "searchHint": "Search"
-  },
   "settings": "Settings",
   "share": "Share",
   "submit": "Submit",

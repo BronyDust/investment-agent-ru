@@ -1,0 +1,29 @@
+{
+  "actions": {
+    "cancel": "Отмена Changes",
+    "saveSettings": "Сохранить Notification Настройки",
+    "saving": "Сохранение...",
+    "selectAll": "Select Все Types"
+  },
+  "descriptions": {
+    "analysis_completed": "Get notified when market analysis is complete",
+    "data_refreshed": "Get notified when market data has been updated",
+    "price_alert": "Get notified when stock prices reach your target levels",
+    "report_completed": "Get notified when investment reports are ready",
+    "system_announcement": "Get notified about important system updates and announcements",
+    "trade_executed": "Get notified when your buy/sell orders are executed"
+  },
+  "general": {
+    "enableNotification": "Enable notifications"
+  },
+  "notificationDescription": "Manage notification preferences and configure which notifications you receive",
+  "notifications": "Notification Настройки",
+  "type": {
+    "analysis_completed": "Analysis Completed",
+    "data_refreshed": "Data Refreshed",
+    "price_alert": "Price Alert",
+    "report_completed": "Report Completed",
+    "system_announcement": "System Announcement",
+    "trade_executed": "Trade Executed"
+  }
+}

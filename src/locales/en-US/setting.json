@@ -49,8 +49,8 @@
       "available": "New version available",
       "cancel": "Cancel",
       "checkButton": "Check for Updates",
-      "checking": "Checking...",
       "checkFailed": "Failed to check for updates, please check your network connection and try again",
+      "checking": "Checking...",
       "confirm": "Update Now",
       "confirmContent": "The application will restart to complete the update. Your data has been saved automatically. Do you want to update now?",
       "confirmTitle": "Confirm Update",
@@ -207,6 +207,207 @@
     },
     "title": "Appearance"
   },
+  "channel": {
+    "actions": {
+      "save": "Save Configuration",
+      "saving": "Saving..."
+    },
+    "description": "Configure Agent messaging channels (Feishu, WeChat, etc.)",
+    "feishu": {
+      "appIdPlaceholder": "Feishu App ID",
+      "appSecretPlaceholder": "Feishu App Secret",
+      "credentials": "App Credentials",
+      "description": "Configure Feishu Open Platform bot to receive messages and auto-reply via AI Agent",
+      "encryptKeyPlaceholder": "Event encryption key (optional)",
+      "eventConfig": "Event Subscription Configuration",
+      "title": "Feishu Bot",
+      "verificationTokenPlaceholder": "Event subscription verification token",
+      "webhookHint": "Enter this URL in the Feishu Open Platform event subscription request address and subscribe to the im.message.receive_v1 event."
+    },
+    "loading": "Loading...",
+    "messages": {
+      "loadFailed": "Failed to load configuration",
+      "saveFailed": "Save failed",
+      "saved": "Channel configuration saved"
+    },
+    "status": {
+      "configured": "Configured",
+      "notConfigured": "Not Configured"
+    },
+    "title": "Channel Settings",
+    "weixin": {
+      "accountIdPlaceholder": "iLink Bot Account ID",
+      "advanced": "Advanced Configuration",
+      "allowedUsers": "Allowed Users",
+      "allowedUsersPlaceholder": "Allowed user IDs (comma-separated, optional)",
+      "baseUrlPlaceholder": "API Base URL (optional)",
+      "credentialsManual": "Enter Credentials Manually (Fallback)",
+      "description": "Connect WeChat personal account via Tencent iLink Bot API using long-polling mode to receive and auto-reply messages",
+      "howToGetHint": "Please follow the instructions on the WeChat official website to create an iLink Bot and obtain the necessary credentials.",
+      "howToGetTitle": "How to Get Credentials",
+      "modeHint": "WeChat personal account uses long-polling mode, no need to configure Webhook URL.",
+      "modeTitle": "Mode",
+      "qrConnectionLost": "Connection lost, please retry",
+      "qrError": "Login failed",
+      "qrExpired": "QR code has expired",
+      "qrFetching": "Fetching QR Code...",
+      "qrHint": "Click 'Start QR Code Login', then scan the QR code with WeChat. Credentials will be automatically saved after successful login.",
+      "qrLogin": "QR Code Login (Recommended)",
+      "qrRefresh": "Refresh QR Code",
+      "qrRelogin": "Re-login",
+      "qrScaned": "Scanned",
+      "qrStart": "Start QR Code Login",
+      "qrSuccess": "WeChat login successful!",
+      "title": "WeChat Personal Account",
+      "tokenPlaceholder": "iLink Bot Token",
+      "webhookHint": "WeChat personal account uses long-polling mode, no need to configure Webhook URL."
+    }
+  },
+  "evaluation": {
+    "config": {
+      "categories": {
+        "asset-query": "Asset Query",
+        "edge-cases": "Edge Cases",
+        "market-research": "Market Research",
+        "multi-turn": "Multi-turn Dialogue",
+        "portfolio-analysis": "Portfolio Analysis"
+      },
+      "category": "Evaluation Categories",
+      "concurrency": "Concurrency",
+      "description": "Select engine, categories and threshold to start agent evaluation",
+      "engine": "Evaluation Engine",
+      "engines": {
+        "claude": "Claude",
+        "deepagents": "DeepAgents",
+        "hermes": "Hermes",
+        "mock": "Mock (Quick Test)"
+      },
+      "running": "Evaluating...",
+      "startButton": "Start Evaluation",
+      "threshold": "Pass Threshold",
+      "thresholds": {
+        "0.5": "0.5 (Loose)",
+        "0.7": "0.7 (Standard)",
+        "0.8": "0.8 (Strict)",
+        "0.9": "0.9 (Very Strict)",
+        "0.95": "0.95 (Extremely Strict)"
+      },
+      "title": "Evaluation Config"
+    },
+    "description": "Run evaluations, view history and improvement suggestions",
+    "history": {
+      "description": "View past evaluation run records",
+      "noRecords": "No evaluation records",
+      "status": {
+        "completed": "Completed",
+        "failed": "Failed",
+        "running": "Running"
+      },
+      "table": {
+        "category": "Category",
+        "details": "Details",
+        "engine": "Engine",
+        "passedTotal": "Passed/Total",
+        "score": "Score",
+        "status": "Status",
+        "time": "Time"
+      },
+      "title": "Evaluation History"
+    },
+    "progress": {
+      "failed": "Failed",
+      "passed": "Passed",
+      "score": "Score",
+      "status": "Status",
+      "total": "Total"
+    },
+    "result": {
+      "cases": {
+        "caseId": "Case ID",
+        "category": "Category",
+        "dimensionScores": "Dimension Scores",
+        "failed": "Failed",
+        "passed": "Passed",
+        "score": "Score",
+        "scorerDetails": "Scorer Details",
+        "status": "Status",
+        "title": "Case Results",
+        "viewTrace": "View Trace"
+      },
+      "deleteConfirm": "Are you sure you want to delete this evaluation record? This action cannot be undone.",
+      "dimensions": {
+        "action": "Action Execution",
+        "context": "Context",
+        "ethics": "Ethics Compliance",
+        "execution": "Execution Quality",
+        "mission": "Mission Understanding",
+        "title": "Dimension Scores (MACEE)"
+      },
+      "notFound": "Evaluation details not found",
+      "suggestions": {
+        "affectedCases": "Affects {{count}} case(s)",
+        "category": {
+          "architecture": "Architecture",
+          "knowledge": "Knowledge Base",
+          "system-prompt": "System Prompt",
+          "timeout": "Timeout / Connectivity",
+          "tool-config": "Tool Config"
+        },
+        "description": "Suggestions based on evaluation results",
+        "effort": {
+          "large": "Large Change",
+          "medium": "Medium Change",
+          "small": "Small Change"
+        },
+        "noSuggestions": "All dimensions are performing well, no suggestions",
+        "priority": {
+          "high": "High Priority",
+          "low": "Low Priority",
+          "medium": "Medium Priority"
+        },
+        "title": "Improvement Suggestions"
+      },
+      "summary": {
+        "failed": "Failed",
+        "passed": "Passed",
+        "totalCases": "Total Cases",
+        "totalScore": "Total Score"
+      },
+      "title": "Evaluation Results"
+    },
+    "tabs": {
+      "history": "History",
+      "result": "Evaluation Details",
+      "run": "Run Evaluation"
+    },
+    "title": "Agent Evaluation"
+  },
+  "exchange": {
+    "about": "About Exchange Rates",
+    "aboutTip1": "Exchange rates are used to convert amounts in different currencies to USD for unified calculation",
+    "aboutTip2": "\"Fetch Online\" retrieves the latest real-time exchange rates from a free API",
+    "aboutTip3": "\"Reset to Defaults\" resets the exchange rates to system preset values",
+    "aboutTip4": "Manually modified rates will be saved until the next update",
+    "currentRates": "Current Exchange Rates",
+    "currentRatesDescription": "Display exchange rates for various currencies to USD",
+    "description": "Manage currency exchange rates for currency conversion calculations",
+    "error": "Failed to load exchange rates",
+    "fetchOnline": "Fetch Online",
+    "initDefaults": "Initialize Default Rates",
+    "lastUpdated": "Last Updated",
+    "loading": "Loading...",
+    "rateInvalid": "{{currency}} rate value is invalid",
+    "rateSaveFailed": "Failed to save {{currency}} rate",
+    "rateUpdated": "{{currency}} rate has been updated",
+    "resetDefaults": "Reset to Defaults",
+    "save": "Save",
+    "source": {
+      "api": "Online API",
+      "default": "System Default",
+      "manual": "Manual"
+    },
+    "title": "Exchange Rate Settings"
+  },
   "general": {
     "americaNewYork": "America/New York (GMT-5)",
     "asiaShanghai": "Asia/Shanghai (GMT+8)",
@@ -239,7 +440,47 @@
   },
   "language": {
     "en-US": "English (US)",
+    "ru-RU": "Русский",
     "zh-CN": "简体中文"
+  },
+  "observability": {
+    "action": "Action",
+    "arguments": "Arguments",
+    "avgPerTrace": "Avg per trace",
+    "collapse": "Collapse",
+    "current": "Current",
+    "errorRate": "error rate",
+    "executionTimeline": "Execution Timeline",
+    "expand": "Details",
+    "file": "File",
+    "inputPrompt": "Input Prompt",
+    "live": "Live",
+    "messages": "Messages",
+    "model": "Model",
+    "output": "Output",
+    "rawAttributes": "Raw Attributes",
+    "result": "Result",
+    "saved": "Saved",
+    "selectSpanHint": "Click a span to view details",
+    "skill": "Skill",
+    "span": {
+      "contextCompression": "Context Compression",
+      "llmCall": "LLM Call",
+      "skillUse": "Skill Use",
+      "toolCall": "Tool Call"
+    },
+    "status": {
+      "error": "Error",
+      "internal": "Internal",
+      "success": "Success"
+    },
+    "timeline": "Timeline",
+    "tokensAfter": "Tokens After",
+    "tokensBefore": "Tokens Before",
+    "tokensShort": "tokens",
+    "tool": "Tool",
+    "total": "Total",
+    "traces": "traces"
   },
   "preferences": {
     "behavior": "Behavior Settings",
@@ -362,42 +603,109 @@
   "sidebar": {
     "about": "About",
     "agent": "Agent",
+    "channel": "Channel",
+    "evaluation": "Evaluation",
     "exchange": "Exchange Rate",
     "general": "General",
-    "provider": "Provider",
-    "theme": "Theme",
-    "skills": "Skills",
     "notification": "Notification",
-    "channel": "Channel",
-    "tool": "Tool",
     "observability": "Observability",
-    "evaluation": "Evaluation",
-    "scheduled-jobs": "Scheduled Jobs"
+    "provider": "Provider",
+    "scheduled-jobs": "Scheduled Jobs",
+    "skills": "Skills",
+    "theme": "Theme",
+    "tool": "Tool"
   },
-  "exchange": {
-    "title": "Exchange Rate Settings",
-    "description": "Manage currency exchange rates for currency conversion calculations",
+  "skills": {
+    "addDialog": {
+      "createSkill": "Create Skill",
+      "description": "Upload and create new AI skills through different methods",
+      "errors": {
+        "createFailed": "Failed to create skill",
+        "descriptionRequired": "Please enter skill description",
+        "folderRequired": "Please select a folder",
+        "githubUrlRequired": "Please enter GitHub link",
+        "invalidGithubUrl": "Please enter a valid GitHub link",
+        "invalidZip": "Please select a valid ZIP file",
+        "nameRequired": "Please enter skill name",
+        "zipRequired": "Please select a ZIP file"
+      },
+      "fields": {
+        "category": "Skill Category",
+        "description": "Skill Description",
+        "descriptionPlaceholder": "Describe the function and purpose of this skill",
+        "name": "Skill Name",
+        "namePlaceholder": "Enter skill name"
+      },
+      "files": "files",
+      "folder": {
+        "description": "Upload a folder containing skill files",
+        "selectFolder": "Select Folder"
+      },
+      "github": {
+        "description": "Import skills via GitHub repository link",
+        "urlHint": "Please enter the complete GitHub repository link",
+        "urlLabel": "GitHub Repository Link",
+        "urlPlaceholder": "https://github.com/username/repository"
+      },
+      "processing": "Processing...",
+      "selectedFile": "Selected File",
+      "selectedFiles": "Selected Files",
+      "skillInfo": "Skill Basic Information",
+      "tabs": {
+        "folder": "Folder",
+        "github": "GitHub Link",
+        "zip": "ZIP Archive"
+      },
+      "title": "Add New Skill",
+      "zip": {
+        "description": "Upload a ZIP archive containing skill files",
+        "selectFile": "Select ZIP File"
+      }
+    },
+    "addSkill": "Add Skill",
+    "adjustSearch": "Try adjusting search criteria or filters",
+    "all": "All",
+    "card": {
+      "createdAt": "Created at",
+      "id": "ID"
+    },
+    "categories": {
+      "all": "All",
+      "brainstorming": "Brainstorming",
+      "code-review": "Code Review",
+      "debugging": "Debugging",
+      "documentation": "Documentation",
+      "optimization": "Optimization",
+      "other": "Other",
+      "refactoring": "Refactoring",
+      "tdd": "Test-Driven Development",
+      "testing": "Testing"
+    },
+    "create": {
+      "failed": "Failed to create skill",
+      "success": "Skill created"
+    },
+    "delete": {
+      "failed": "Failed to delete skill",
+      "success": "Skill deleted"
+    },
+    "description": "Manage and configure your AI skills",
     "loading": "Loading...",
-    "error": "Failed to load exchange rates",
-    "currentRates": "Current Exchange Rates",
-    "currentRatesDescription": "Display exchange rates for various currencies to USD",
-    "fetchOnline": "Fetch Online",
-    "resetDefaults": "Reset to Defaults",
-    "about": "About Exchange Rates",
-    "save": "Save",
-    "lastUpdated": "Last Updated",
-    "initDefaults": "Initialize Default Rates",
-    "rateInvalid": "{{currency}} rate value is invalid",
-    "rateUpdated": "{{currency}} rate has been updated",
-    "rateSaveFailed": "Failed to save {{currency}} rate",
-    "aboutTip1": "Exchange rates are used to convert amounts in different currencies to USD for unified calculation",
-    "aboutTip2": "\"Fetch Online\" retrieves the latest real-time exchange rates from a free API",
-    "aboutTip3": "\"Reset to Defaults\" resets the exchange rates to system preset values",
-    "aboutTip4": "Manually modified rates will be saved until the next update",
-    "source": {
-      "manual": "Manual",
-      "api": "Online API",
-      "default": "System Default"
+    "noSkillsFound": "No skills found",
+    "refresh": "Refresh",
+    "searchPlaceholder": "Search skill name, description, or ID...",
+    "skillsList": "Skills List",
+    "sources": {
+      "community": "Community",
+      "custom": "Custom",
+      "official": "Official",
+      "officialProtected": "Official Protected"
+    },
+    "title": "Skills Management",
+    "toggle": {
+      "disabled": "Skill disabled",
+      "enabled": "Skill enabled",
+      "failed": "Failed to toggle skill status"
     }
   },
   "theme": {
@@ -424,99 +732,6 @@
     "title": "Theme Settings"
   },
   "title": "Settings",
-  "skills": {
-    "all": "All",
-    "title": "Skills Management",
-    "description": "Manage and configure your AI skills",
-    "searchPlaceholder": "Search skill name, description, or ID...",
-    "refresh": "Refresh",
-    "addSkill": "Add Skill",
-    "skillsList": "Skills List",
-    "loading": "Loading...",
-    "noSkillsFound": "No skills found",
-    "adjustSearch": "Try adjusting search criteria or filters",
-    "toggle": {
-      "enabled": "Skill enabled",
-      "disabled": "Skill disabled",
-      "failed": "Failed to toggle skill status"
-    },
-    "delete": {
-      "success": "Skill deleted",
-      "failed": "Failed to delete skill"
-    },
-    "create": {
-      "success": "Skill created",
-      "failed": "Failed to create skill"
-    },
-    "categories": {
-      "all": "All",
-      "brainstorming": "Brainstorming",
-      "debugging": "Debugging",
-      "tdd": "Test-Driven Development",
-      "code-review": "Code Review",
-      "testing": "Testing",
-      "documentation": "Documentation",
-      "optimization": "Optimization",
-      "refactoring": "Refactoring",
-      "other": "Other"
-    },
-    "sources": {
-      "official": "Official",
-      "community": "Community",
-      "custom": "Custom",
-      "officialProtected": "Official Protected"
-    },
-    "card": {
-      "createdAt": "Created at",
-      "id": "ID"
-    },
-    "addDialog": {
-      "title": "Add New Skill",
-      "description": "Upload and create new AI skills through different methods",
-      "createSkill": "Create Skill",
-      "processing": "Processing...",
-      "skillInfo": "Skill Basic Information",
-      "selectedFile": "Selected File",
-      "selectedFiles": "Selected Files",
-      "files": "files",
-      "tabs": {
-        "zip": "ZIP Archive",
-        "folder": "Folder",
-        "github": "GitHub Link"
-      },
-      "zip": {
-        "description": "Upload a ZIP archive containing skill files",
-        "selectFile": "Select ZIP File"
-      },
-      "folder": {
-        "description": "Upload a folder containing skill files",
-        "selectFolder": "Select Folder"
-      },
-      "github": {
-        "description": "Import skills via GitHub repository link",
-        "urlLabel": "GitHub Repository Link",
-        "urlPlaceholder": "https://github.com/username/repository",
-        "urlHint": "Please enter the complete GitHub repository link"
-      },
-      "fields": {
-        "name": "Skill Name",
-        "namePlaceholder": "Enter skill name",
-        "description": "Skill Description",
-        "descriptionPlaceholder": "Describe the function and purpose of this skill",
-        "category": "Skill Category"
-      },
-      "errors": {
-        "nameRequired": "Please enter skill name",
-        "descriptionRequired": "Please enter skill description",
-        "zipRequired": "Please select a ZIP file",
-        "invalidZip": "Please select a valid ZIP file",
-        "folderRequired": "Please select a folder",
-        "githubUrlRequired": "Please enter GitHub link",
-        "invalidGithubUrl": "Please enter a valid GitHub link",
-        "createFailed": "Failed to create skill"
-      }
-    }
-  },
   "tool": {
     "actions": {
       "delete": "Delete",
@@ -536,15 +751,15 @@
       "tabBuiltinTools": "Built-in Tools"
     },
     "categories": {
-      "system": "System",
-      "stock": "Stock",
       "asset": "Asset",
-      "note": "Note",
-      "search": "Search",
-      "transaction": "Transaction",
       "market": "Market",
+      "note": "Note",
       "report": "Report",
+      "search": "Search",
+      "stock": "Stock",
+      "system": "System",
       "task": "Task",
+      "transaction": "Transaction",
       "ui": "UI Components"
     },
     "description": "Manage your API keys and built-in tools",
@@ -579,219 +794,5 @@
       "tavily": "TAVILY"
     },
     "title": "Tool Configuration"
-  },
-  "channel": {
-    "title": "Channel Settings",
-    "description": "Configure Agent messaging channels (Feishu, WeChat, etc.)",
-    "loading": "Loading...",
-    "status": {
-      "configured": "Configured",
-      "notConfigured": "Not Configured"
-    },
-    "messages": {
-      "loadFailed": "Failed to load configuration",
-      "saved": "Channel configuration saved",
-      "saveFailed": "Save failed"
-    },
-    "actions": {
-      "save": "Save Configuration",
-      "saving": "Saving..."
-    },
-    "feishu": {
-      "title": "Feishu Bot",
-      "description": "Configure Feishu Open Platform bot to receive messages and auto-reply via AI Agent",
-      "credentials": "App Credentials",
-      "appIdPlaceholder": "Feishu App ID",
-      "appSecretPlaceholder": "Feishu App Secret",
-      "eventConfig": "Event Subscription Configuration",
-      "verificationTokenPlaceholder": "Event subscription verification token",
-      "encryptKeyPlaceholder": "Event encryption key (optional)",
-      "webhookHint": "Enter this URL in the Feishu Open Platform event subscription request address and subscribe to the im.message.receive_v1 event."
-    },
-    "weixin": {
-      "title": "WeChat Personal Account",
-      "description": "Connect WeChat personal account via Tencent iLink Bot API using long-polling mode to receive and auto-reply messages",
-      "qrLogin": "QR Code Login (Recommended)",
-      "qrFetching": "Fetching QR Code...",
-      "qrStart": "Start QR Code Login",
-      "qrRefresh": "Refresh QR Code",
-      "qrSuccess": "WeChat login successful!",
-      "qrExpired": "QR code has expired",
-      "qrError": "Login failed",
-      "qrConnectionLost": "Connection lost, please retry",
-      "qrScaned": "Scanned",
-      "qrRelogin": "Re-login",
-      "credentialsManual": "Enter Credentials Manually (Fallback)",
-      "accountIdPlaceholder": "iLink Bot Account ID",
-      "tokenPlaceholder": "iLink Bot Token",
-      "baseUrlPlaceholder": "API Base URL (optional)",
-      "allowedUsers": "Allowed Users",
-      "allowedUsersPlaceholder": "Allowed user IDs (comma-separated, optional)",
-      "advanced": "Advanced Configuration",
-      "webhookHint": "WeChat personal account uses long-polling mode, no need to configure Webhook URL.",
-      "howToGetTitle": "How to Get Credentials",
-      "howToGetHint": "Please follow the instructions on the WeChat official website to create an iLink Bot and obtain the necessary credentials.",
-      "modeTitle": "Mode",
-      "modeHint": "WeChat personal account uses long-polling mode, no need to configure Webhook URL.",
-      "qrHint": "Click 'Start QR Code Login', then scan the QR code with WeChat. Credentials will be automatically saved after successful login."
-    }
-  },
-  "observability": {
-    "tokensShort": "tokens",
-    "timeline": "Timeline",
-    "executionTimeline": "Execution Timeline",
-    "total": "Total",
-    "current": "Current",
-    "live": "Live",
-    "span": {
-      "llmCall": "LLM Call",
-      "toolCall": "Tool Call",
-      "skillUse": "Skill Use",
-      "contextCompression": "Context Compression"
-    },
-    "model": "Model",
-    "messages": "Messages",
-    "inputPrompt": "Input Prompt",
-    "output": "Output",
-    "tool": "Tool",
-    "skill": "Skill",
-    "action": "Action",
-    "file": "File",
-    "arguments": "Arguments",
-    "result": "Result",
-    "saved": "Saved",
-    "tokensBefore": "Tokens Before",
-    "tokensAfter": "Tokens After",
-    "rawAttributes": "Raw Attributes",
-    "selectSpanHint": "Click a span to view details",
-    "status": {
-      "success": "Success",
-      "error": "Error",
-      "internal": "Internal"
-    },
-    "avgPerTrace": "Avg per trace",
-    "traces": "traces",
-    "errorRate": "error rate",
-    "expand": "Details",
-    "collapse": "Collapse"
-  },
-  "evaluation": {
-    "title": "Agent Evaluation",
-    "description": "Run evaluations, view history and improvement suggestions",
-    "tabs": {
-      "run": "Run Evaluation",
-      "history": "History",
-      "result": "Evaluation Details"
-    },
-    "config": {
-      "title": "Evaluation Config",
-      "description": "Select engine, categories and threshold to start agent evaluation",
-      "engine": "Evaluation Engine",
-      "threshold": "Pass Threshold",
-      "concurrency": "Concurrency",
-      "category": "Evaluation Categories",
-      "startButton": "Start Evaluation",
-      "running": "Evaluating...",
-      "engines": {
-        "mock": "Mock (Quick Test)",
-        "hermes": "Hermes",
-        "claude": "Claude",
-        "deepagents": "DeepAgents"
-      },
-      "thresholds": {
-        "0.5": "0.5 (Loose)",
-        "0.7": "0.7 (Standard)",
-        "0.8": "0.8 (Strict)",
-        "0.9": "0.9 (Very Strict)",
-        "0.95": "0.95 (Extremely Strict)"
-      },
-      "categories": {
-        "asset-query": "Asset Query",
-        "portfolio-analysis": "Portfolio Analysis",
-        "market-research": "Market Research",
-        "multi-turn": "Multi-turn Dialogue",
-        "edge-cases": "Edge Cases"
-      }
-    },
-    "progress": {
-      "status": "Status",
-      "score": "Score",
-      "total": "Total",
-      "passed": "Passed",
-      "failed": "Failed"
-    },
-    "history": {
-      "title": "Evaluation History",
-      "description": "View past evaluation run records",
-      "noRecords": "No evaluation records",
-      "table": {
-        "time": "Time",
-        "engine": "Engine",
-        "category": "Category",
-        "status": "Status",
-        "score": "Score",
-        "passedTotal": "Passed/Total",
-        "details": "Details"
-      },
-      "status": {
-        "completed": "Completed",
-        "running": "Running",
-        "failed": "Failed"
-      }
-    },
-    "result": {
-      "title": "Evaluation Results",
-      "notFound": "Evaluation details not found",
-      "deleteConfirm": "Are you sure you want to delete this evaluation record? This action cannot be undone.",
-      "summary": {
-        "totalScore": "Total Score",
-        "totalCases": "Total Cases",
-        "passed": "Passed",
-        "failed": "Failed"
-      },
-      "dimensions": {
-        "title": "Dimension Scores (MACEE)",
-        "mission": "Mission Understanding",
-        "action": "Action Execution",
-        "context": "Context",
-        "execution": "Execution Quality",
-        "ethics": "Ethics Compliance"
-      },
-      "cases": {
-        "title": "Case Results",
-        "caseId": "Case ID",
-        "category": "Category",
-        "status": "Status",
-        "score": "Score",
-        "passed": "Passed",
-        "failed": "Failed",
-        "dimensionScores": "Dimension Scores",
-        "scorerDetails": "Scorer Details",
-        "viewTrace": "View Trace"
-      },
-      "suggestions": {
-        "title": "Improvement Suggestions",
-        "description": "Suggestions based on evaluation results",
-        "affectedCases": "Affects {{count}} case(s)",
-        "noSuggestions": "All dimensions are performing well, no suggestions",
-        "priority": {
-          "high": "High Priority",
-          "medium": "Medium Priority",
-          "low": "Low Priority"
-        },
-        "effort": {
-          "small": "Small Change",
-          "medium": "Medium Change",
-          "large": "Large Change"
-        },
-        "category": {
-          "system-prompt": "System Prompt",
-          "tool-config": "Tool Config",
-          "timeout": "Timeout / Connectivity",
-          "knowledge": "Knowledge Base",
-          "architecture": "Architecture"
-        }
-      }
-    }
   }
 }

@@ -1,5 +1,6 @@
 import type { QuoteResponse } from '../../unifiedPriceService/types';
 import type { MarketType } from '@typings/asset';
+import { getUserLocale } from '@server/lib/userLocale';
 
 export interface CandleData {
   symbol: string;
@@ -66,19 +67,16 @@ export class MarkdownFormatter {
    * @param profile 公司档案（可选）
    * @returns Markdown 文本
    */
-  formatQuote(
-    quote: QuoteResponse,
-    market: MarketType,
-    profile?: CompanyProfile,
-  ): string {
+  formatQuote(quote: QuoteResponse, market: MarketType, profile?: CompanyProfile): string {
     const marketName = this.getMarketName(market);
     const companyName = profile?.name || quote.symbol.toUpperCase();
     const currency = quote.currency;
+    const userLocale = getUserLocale();
 
     const marketDataSection = `
 // ## 📊 实时行情
 // - 当前价格: ${quote.price.toFixed(2)} ${currency}
-// - 更新时间: ${new Date(quote.timestamp).toLocaleString('zh-CN')}
+// - 更新时间: ${new Date(quote.timestamp).toLocaleString(userLocale)}
 // - 数据来源: ${quote.source}
 // - 缓存状态: ${quote.cached ? '来自缓存' : '实时获取'}
 `;
@@ -92,7 +90,7 @@ ${marketDataSection}
 
 // ## 📈 数据概览
 // - 数据类型: 实时报价
-// - 数据生成时间: ${new Date().toLocaleString('zh-CN')}
+// - 数据生成时间: ${new Date().toLocaleString(userLocale)}
 // `;
 
     return formatted;
@@ -114,10 +112,15 @@ ${marketDataSection}
     const marketName = this.getMarketName(market);
     const companyName = profile?.name || data.symbol;
     const currency = profile?.currency || 'USD';
+    const userLocale = getUserLocale();
 
     let detailSection = '';
 
-    if (data.currentPrice !== undefined && data.change !== undefined && data.changePercent !== undefined) {
+    if (
+      data.currentPrice !== undefined &&
+      data.change !== undefined &&
+      data.changePercent !== undefined
+    ) {
       const changeSign = data.change >= 0 ? '+' : '';
       const changePercentSign = data.changePercent >= 0 ? '+' : '';
 
@@ -140,7 +143,7 @@ ${marketDataSection}
         detailSection += `\n// - 前收盘: ${data.previousClose.toFixed(2)} ${currency}`;
       }
       if (data.timestamp !== undefined) {
-        detailSection += `\n// - 更新时间: ${new Date(data.timestamp).toLocaleString('zh-CN')}`;
+        detailSection += `\n// - 更新时间: ${new Date(data.timestamp).toLocaleString(userLocale)}`;
       }
       if (data.source !== undefined) {
         detailSection += `\n// - 数据来源: ${data.source}`;
@@ -160,7 +163,7 @@ ${detailSection}
 
 // ## 📈 数据概览
 // - 数据类型: 实时报价
-// - 数据生成时间: ${new Date().toLocaleString('zh-CN')}
+// - 数据生成时间: ${new Date().toLocaleString(userLocale)}
 // `;
 
     return formatted;
@@ -186,6 +189,7 @@ ${detailSection}
     const marketName = this.getMarketName(market);
     const companyName = profile?.name || history.symbol.toUpperCase();
     const currency = profile?.currency || 'USD';
+    const userLocale = getUserLocale();
 
     const changeSign = history.change >= 0 ? '+' : '';
     const marketDataSection = `
@@ -198,9 +202,7 @@ ${detailSection}
 // - 期间涨跌: ${changeSign}${history.change.toFixed(2)} (${changeSign}${history.changePercent.toFixed(2)}%)
 `;
 
-    const dateRangeText = startDate && endDate
-      ? `// - 数据期间: ${startDate} 至 ${endDate}`
-      : '';
+    const dateRangeText = startDate && endDate ? `// - 数据期间: ${startDate} 至 ${endDate}` : '';
 
     const formatted = `# ${history.symbol.toUpperCase()} 市场数据分析
 
@@ -213,7 +215,7 @@ ${marketDataSection}
 // ## 📈 数据概览
 ${dateRangeText}
 // - 数据来源: Finnhub API
-// - 数据生成时间: ${new Date().toLocaleString('zh-CN')}
+// - 数据生成时间: ${new Date().toLocaleString(userLocale)}
 // `;
 
     return formatted;
@@ -235,14 +237,15 @@ ${dateRangeText}
     const marketName = this.getMarketName(market);
     const companyName = profile?.name || data.symbol;
     const currency = profile?.currency || 'USD';
+    const userLocale = getUserLocale();
 
     let marketDataSection = '';
 
     if (data.periodCount && data.firstPrice && data.lastPrice) {
-      const change = data.change ?? (data.lastPrice - (data.firstPrice ?? 0));
-      const changePercent = data.changePercent || (data.change !== undefined
-        ? ((change / data.firstPrice) * 100).toFixed(2) + '%'
-        : '0.00%');
+      const change = data.change ?? data.lastPrice - (data.firstPrice ?? 0);
+      const changePercent =
+        data.changePercent ||
+        (data.change !== undefined ? ((change / data.firstPrice) * 100).toFixed(2) + '%' : '0.00%');
       const changeSign = change >= 0 && !changePercent.startsWith('-') ? '+' : '';
 
       marketDataSection = `
@@ -255,9 +258,8 @@ ${dateRangeText}
 // - 期间涨跌: ${changeSign}${change.toFixed(2)} (${changePercent})`;
     }
 
-    const dateRangeText = data.startDate && data.endDate
-      ? `// - 数据期间: ${data.startDate} 至 ${data.endDate}`
-      : '';
+    const dateRangeText =
+      data.startDate && data.endDate ? `// - 数据期间: ${data.startDate} 至 ${data.endDate}` : '';
 
     const formatted = `# ${data.symbol.toUpperCase()} 市场数据分析
 
@@ -270,7 +272,7 @@ ${marketDataSection}
 // ## 📈 数据概览
 ${dateRangeText}
 // - 数据来源: Finnhub API
-// - 数据生成时间: ${new Date().toLocaleString('zh-CN')}
+// - 数据生成时间: ${new Date().toLocaleString(userLocale)}
 // `;
 
     return formatted;
@@ -294,6 +296,7 @@ ${dateRangeText}
     market?: MarketType,
   ): string {
     const marketName = market ? this.getMarketName(market) : '未指定';
+    const userLocale = getUserLocale();
 
     return `# ${symbol} 数据获取失败
 
@@ -305,7 +308,7 @@ ${errorMessage}
 - 数据期间: ${startDate} 至 ${endDate}
 - 建议稍后重试或检查网络连接
 
-生成时间: ${new Date().toLocaleString('zh-CN')}
+生成时间: ${new Date().toLocaleString(userLocale)}
 `;
   }
 

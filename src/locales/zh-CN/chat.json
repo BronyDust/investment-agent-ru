@@ -1,6 +1,10 @@
 {
   "addAiMessage": "添加AI消息",
   "addUserMessage": "添加用户消息",
+  "agent": {
+    "builtin": "内置",
+    "switchAgent": "切换智能体"
+  },
   "artifact": {
     "generating": "生成中...",
     "unknownTitle": "未命名的工件"
@@ -83,15 +87,52 @@
     "system": "系统",
     "user": "用户"
   },
-  "agent": {
-    "builtin": "内置",
-    "switchAgent": "切换智能体"
-  },
   "model": "模型",
   "newChat": "新对话",
   "noMessages": "暂无消息",
   "notLike": "点踩",
   "notLikeMessage": "点踩消息",
+  "observability": {
+    "action": "动作",
+    "arguments": "参数",
+    "cost": "成本",
+    "duration": "耗时",
+    "executionTimeline": "执行时间线",
+    "file": "文件",
+    "inputPrompt": "输入提示词",
+    "inputTokens": "输入 Token",
+    "latency": "延迟",
+    "live": "运行中",
+    "messages": "消息数",
+    "model": "模型",
+    "noTraceData": "暂无执行追踪数据",
+    "output": "输出",
+    "outputTokens": "输出 Token",
+    "rawAttributes": "原始属性",
+    "result": "结果",
+    "saved": "节省",
+    "skill": "技能",
+    "span": {
+      "contextCompression": "上下文压缩",
+      "llmCall": "LLM 调用",
+      "skillUse": "技能使用",
+      "toolCall": "工具调用"
+    },
+    "status": {
+      "error": "失败",
+      "internal": "内部",
+      "success": "成功"
+    },
+    "timeline": "时间线",
+    "title": "可观察性",
+    "tokens": "Token 数",
+    "tokensAfter": "压缩后 Token",
+    "tokensBefore": "压缩前 Token",
+    "tokensShort": "tok",
+    "tool": "工具",
+    "tools": "工具调用",
+    "total": "累计"
+  },
   "pin": "置顶",
   "pinnedSessions": "置顶",
   "professionalAssistantList": "助手列表",
@@ -137,46 +178,5 @@
   "withFooter": "带页脚",
   "withRole": "带角色",
   "withSystemRole": "带系统角色",
-  "observability": {
-    "title": "可观察性",
-    "live": "运行中",
-    "tokens": "Token 数",
-    "cost": "成本",
-    "latency": "延迟",
-    "tools": "工具调用",
-    "executionTimeline": "执行时间线",
-    "timeline": "时间线",
-    "noTraceData": "暂无执行追踪数据",
-    "total": "累计",
-    "tokensShort": "tok",
-    "span": {
-      "llmCall": "LLM 调用",
-      "toolCall": "工具调用",
-      "skillUse": "技能使用",
-      "contextCompression": "上下文压缩"
-    },
-    "status": {
-      "success": "成功",
-      "error": "失败",
-      "internal": "内部"
-    },
-    "model": "模型",
-    "duration": "耗时",
-    "inputTokens": "输入 Token",
-    "outputTokens": "输出 Token",
-    "messages": "消息数",
-    "inputPrompt": "输入提示词",
-    "output": "输出",
-    "rawAttributes": "原始属性",
-    "tool": "工具",
-    "skill": "技能",
-    "action": "动作",
-    "file": "文件",
-    "arguments": "参数",
-    "result": "结果",
-    "tokensBefore": "压缩前 Token",
-    "tokensAfter": "压缩后 Token",
-    "saved": "节省"
-  },
   "zenMode": "禅模式"
 }

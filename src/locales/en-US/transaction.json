@@ -15,6 +15,12 @@
     "descriptionPlaceholder": "Please enter transaction description",
     "etf": "ETF",
     "fund": "Fund",
+    "fundCode": "Fund Code",
+    "fundCodePlaceholder": "Please enter fund code, e.g. 110011",
+    "fundPrice": "NAV",
+    "fundPricePlaceholder": "Please enter NAV ({{symbol}})",
+    "fundQuantity": "Shares",
+    "fundQuantityPlaceholder": "Please enter fund shares",
     "marketType": "Market Type",
     "price": "Price",
     "pricePlaceholder": "Please enter price ({{symbol}})",
@@ -24,12 +30,6 @@
     "submitting": "Adding...",
     "symbol": "Symbol",
     "symbolPlaceholder": "Please enter symbol, e.g. AAPL",
-    "fundCode": "Fund Code",
-    "fundCodePlaceholder": "Please enter fund code, e.g. 110011",
-    "fundQuantity": "Shares",
-    "fundQuantityPlaceholder": "Please enter fund shares",
-    "fundPrice": "NAV",
-    "fundPricePlaceholder": "Please enter NAV ({{symbol}})",
     "time": "Trade Time",
     "timePlaceholder": "Please select trade time",
     "title": "Add Transaction Record",
@@ -45,7 +45,6 @@
   "history": {
     "addButton": "Add",
     "editButton": "Edit",
-    "reverseButton": "Reverse",
     "error": "Error loading transaction records",
     "filter": {
       "all": "All Types",
@@ -62,6 +61,15 @@
     },
     "noRecords": "No transaction records",
     "reload": "Reload",
+    "reverseButton": "Reverse",
+    "reverseConfirm": {
+      "cancel": "Cancel",
+      "confirm": "Confirm Reverse",
+      "description": "Reversing this transaction will roll back related position and balance changes. This action cannot be undone. Are you sure?",
+      "error": "Reverse failed: {{message}}",
+      "success": "Transaction has been successfully reversed",
+      "title": "Confirm Reverse Transaction"
+    },
     "searchPlaceholder": "Search transactions...",
     "table": {
       "action": "Action",
@@ -74,15 +82,7 @@
       "time": "Time",
       "type": "Type"
     },
-    "title": "Transaction History",
-    "reverseConfirm": {
-      "title": "Confirm Reverse Transaction",
-      "description": "Reversing this transaction will roll back related position and balance changes. This action cannot be undone. Are you sure?",
-      "confirm": "Confirm Reverse",
-      "cancel": "Cancel",
-      "success": "Transaction has been successfully reversed",
-      "error": "Reverse failed: {{message}}"
-    }
+    "title": "Transaction History"
   },
   "title": "Transaction"
 }

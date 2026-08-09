@@ -1,0 +1,80 @@
+{
+  "create": {
+    "form": {
+      "accountName": {
+        "description": "Username should be between 3-30 characters",
+        "label": "Аккаунт Name",
+        "placeholder": "Enter account name"
+      },
+      "creating": "Creating...",
+      "initialDeposit": {
+        "label": "Initial Deposit",
+        "placeholder": "Enter initial deposit amount"
+      },
+      "market": {
+        "description": "Select the market you want to trade in",
+        "label": "Trading Market",
+        "placeholder": "Select market"
+      },
+      "submit": "Создать торговый аккаунт"
+    },
+    "success": {
+      "manualRedirect": "Manual redirect to asset page",
+      "message": "Your account has been created successfully! Redirecting to asset page...",
+      "redirecting": "Setting up account and redirecting...",
+      "title": "Аккаунт Created Successfully"
+    },
+    "title": "Create Аккаунт"
+  },
+  "dashboard": {
+    "accountBalance": "Аккаунт Balance",
+    "accountName": "Аккаунт Name",
+    "leverage": "Leverage",
+    "market": "Market",
+    "noData": "No account data found",
+    "title": "Аккаунт Dashboard"
+  },
+  "error": {
+    "fetchFailed": "Ошибка to fetch account information",
+    "saveFailed": "Сохранить failed",
+    "title": "Ошибка",
+    "unknown": "Unknown error"
+  },
+  "list": {
+    "accountName": "Аккаунт Name",
+    "balance": "Balance",
+    "noData": "No account data",
+    "select": "Select",
+    "title": "Аккаунт List"
+  },
+  "loading": "Загрузка...",
+  "settings": {
+    "leverage": {
+      "description": "Leverage can amplify gains but also amplifies risk. Beginners are recommended to start with low leverage.",
+      "label": "Leverage Настройки",
+      "placeholder": "Select leverage"
+    },
+    "market": {
+      "description": "Select the market you want to trade in. Different markets have different trading rules and available stocks.",
+      "label": "Trading Market",
+      "placeholder": "Select market"
+    },
+    "riskMode": {
+      "advanced": "Advanced Mode",
+      "description": "Select risk assessment standard suitable for you",
+      "label": "Risk Mode",
+      "placeholder": "Risk Mode",
+      "retail": "Retail Mode",
+      "title": "Risk Mode"
+    },
+    "save": "Сохранить настройки",
+    "saved": "Настройки saved",
+    "saving": "Сохранение...",
+    "tabs": {
+      "account": "Аккаунт Настройки",
+      "risk": "Risk Mode"
+    },
+    "title": "Аккаунт Настройки"
+  },
+  "title": "Аккаунт Management"
+}

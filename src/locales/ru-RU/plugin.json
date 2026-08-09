@@ -1,0 +1,35 @@
+{
+  "actions": {
+    "disable": "Disable",
+    "enable": "Enable",
+    "settings": "Настройки"
+  },
+  "detail": {
+    "author": "Author",
+    "description": "Description",
+    "disabled": "Disabled",
+    "enabled": "Enabled",
+    "install": "Install",
+    "permissions": "Permissions",
+    "uninstall": "Uninstall",
+    "update": "Обновление",
+    "version": "Версия"
+  },
+  "installed": {
+    "manage": "Manage Installed Plugins",
+    "title": "Installed Plugins"
+  },
+  "marketplace": {
+    "categories": "Categories",
+    "featured": "Featured",
+    "new": "New",
+    "popular": "Popular",
+    "search": "Поиск plugins...",
+    "title": "Plugin Marketplace"
+  },
+  "store": {
+    "communityPlugin": "Community Plugin",
+    "customPlugin": "Пользовательские Plugin"
+  },
+  "title": "Plugins"
+}

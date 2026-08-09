@@ -1,14 +1,11 @@
 import 'dayjs/locale/es';
 import 'dayjs/locale/en';
 import 'dayjs/locale/zh-cn';
-import dayjs from 'dayjs'
+import 'dayjs/locale/ru';
+import dayjs from 'dayjs';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import {
-  DEFAULT_LANGUAGE,
-  SUPPORTED_LANGUAGES,
-  SupportedLanguage,
-} from '@/app/const/languages';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, SupportedLanguage } from '@/app/const/languages';
 
 // 全局类型声明（与 layout.tsx 中一致）
 declare global {
@@ -57,13 +54,14 @@ export const namespaces = [
 const dayjsLocaleMap: Record<string, string> = {
   'zh-CN': 'zh-cn',
   'en-US': 'en',
+  'ru-RU': 'ru',
   'es-ES': 'es',
-}
+};
 
 export const setDayjsLocale = (language: string) => {
-  const dayjsLocale = dayjsLocaleMap[language] || 'en'
-  dayjs.locale(dayjsLocale)
-}
+  const dayjsLocale = dayjsLocaleMap[language] || 'en';
+  dayjs.locale(dayjsLocale);
+};
 
 export type AppNamespace = (typeof namespaces)[number];
 
@@ -96,7 +94,6 @@ import zhCNTask from '@/locales/zh-CN/task.json';
 import zhCNScheduledJob from '@/locales/zh-CN/scheduled-job.json';
 import zhCNAssetTrend from '@/locales/zh-CN/asset-trend.json';
 
-
 import enUSCommon from '@/locales/en-US/common.json';
 import enUSChat from '@/locales/en-US/chat.json';
 import enUSTool from '@/locales/en-US/tool.json';
@@ -125,7 +122,34 @@ import enUSTask from '@/locales/en-US/task.json';
 import enUSScheduledJob from '@/locales/en-US/scheduled-job.json';
 import enUSAssetTrend from '@/locales/en-US/asset-trend.json';
 
-
+// ru-RU locale resources
+import ruRUCommon from '@/locales/ru-RU/common.json';
+import ruRUChat from '@/locales/ru-RU/chat.json';
+import ruRUTool from '@/locales/ru-RU/tool.json';
+import ruRUSetting from '@/locales/ru-RU/setting.json';
+import ruRUSettingNotification from '@/locales/ru-RU/setting.notification.json';
+import ruRUPlugin from '@/locales/ru-RU/plugin.json';
+import ruRUTopic from '@/locales/ru-RU/topic.json';
+import ruRUPortal from '@/locales/ru-RU/portal.json';
+import ruRUComponents from '@/locales/ru-RU/components.json';
+import ruRUSearch from '@/locales/ru-RU/search.json';
+import ruRUNote from '@/locales/ru-RU/note.json';
+import ruRUMarket from '@/locales/ru-RU/market.json';
+import ruRUReport from '@/locales/ru-RU/report.json';
+import ruRUTransaction from '@/locales/ru-RU/transaction.json';
+import ruRUAsset from '@/locales/ru-RU/asset.json';
+import ruRUInsight from '@/locales/ru-RU/insight.json';
+import ruRUResearch from '@/locales/ru-RU/research.json';
+import ruRUSnapshot from '@/locales/ru-RU/snapshot.json';
+import ruRUAssetMeta from '@/locales/ru-RU/asset-meta.json';
+import ruRUAccount from '@/locales/ru-RU/account.json';
+import ruRUAssetMarketInfo from '@/locales/ru-RU/asset-market-info.json';
+import ruRUAssetMarketInfoFetcher from '@/locales/ru-RU/asset-market-info-fetcher.json';
+import ruRUAssetManagement from '@/locales/ru-RU/asset-management.json';
+import ruRUNotification from '@/locales/ru-RU/notification.json';
+import ruRUTask from '@/locales/ru-RU/task.json';
+import ruRUScheduledJob from '@/locales/ru-RU/scheduled-job.json';
+import ruRUAssetTrend from '@/locales/ru-RU/asset-trend.json';
 
 export const resources = {
   'zh-CN': {
@@ -186,7 +210,35 @@ export const resources = {
     'scheduled-job': enUSScheduledJob,
     'asset-trend': enUSAssetTrend,
   },
-
+  'ru-RU': {
+    common: ruRUCommon,
+    chat: ruRUChat,
+    tool: ruRUTool,
+    setting: ruRUSetting,
+    settingNotification: ruRUSettingNotification,
+    plugin: ruRUPlugin,
+    topic: ruRUTopic,
+    portal: ruRUPortal,
+    components: ruRUComponents,
+    search: ruRUSearch,
+    note: ruRUNote,
+    market: ruRUMarket,
+    report: ruRUReport,
+    transaction: ruRUTransaction,
+    asset: ruRUAsset,
+    insight: ruRUInsight,
+    research: ruRUResearch,
+    snapshot: ruRUSnapshot,
+    'asset-meta': ruRUAssetMeta,
+    account: ruRUAccount,
+    'asset-market-info': ruRUAssetMarketInfo,
+    'asset-market-info-fetcher': ruRUAssetMarketInfoFetcher,
+    'asset-management': ruRUAssetManagement,
+    notification: ruRUNotification,
+    task: ruRUTask,
+    'scheduled-job': ruRUScheduledJob,
+    'asset-trend': ruRUAssetTrend,
+  },
 };
 
 // Detect initial language from window.__INITIAL_LANGUAGE__ (set by inline script in layout)
@@ -197,7 +249,10 @@ const getInitialLanguage = (): SupportedLanguage => {
   }
 
   // 优先使用 layout 中内联脚本设置的语言（避免闪烁）
-  if (window.__INITIAL_LANGUAGE__ && supportedLanguages.includes(window.__INITIAL_LANGUAGE__ as SupportedLanguage)) {
+  if (
+    window.__INITIAL_LANGUAGE__ &&
+    supportedLanguages.includes(window.__INITIAL_LANGUAGE__ as SupportedLanguage)
+  ) {
     return window.__INITIAL_LANGUAGE__ as SupportedLanguage;
   }
 
@@ -223,10 +278,13 @@ const getInitialLanguage = (): SupportedLanguage => {
     return browserLang as SupportedLanguage;
   }
 
-  // Try to match partial language code (e.g., 'zh' -> 'zh-CN')
+  // Try to match partial language code (e.g., 'zh' -> 'zh-CN', 'ru' -> 'ru-RU')
   const langPrefix = browserLang.split('-')[0];
   if (langPrefix === 'zh') {
     return 'zh-CN';
+  }
+  if (langPrefix === 'ru') {
+    return 'ru-RU';
   }
 
   return defaultLanguage;
@@ -246,8 +304,8 @@ i18n.use(initReactI18next).init({
   },
   initImmediate: false, // Important: for SSR，
   missingKeyHandler: (_1, _2, key) => {
-    console.error(`Missing key: ${key}`)
-  }
+    console.error(`Missing key: ${key}`);
+  },
 });
 
 export default i18n;
