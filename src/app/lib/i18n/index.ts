@@ -49,6 +49,7 @@ export const namespaces = [
   'task',
   'scheduled-job',
   'asset-trend',
+  'auth',
 ] as const;
 
 const dayjsLocaleMap: Record<string, string> = {
@@ -93,6 +94,7 @@ import zhCNNotification from '@/locales/zh-CN/notification.json';
 import zhCNTask from '@/locales/zh-CN/task.json';
 import zhCNScheduledJob from '@/locales/zh-CN/scheduled-job.json';
 import zhCNAssetTrend from '@/locales/zh-CN/asset-trend.json';
+import zhCNAuth from '@/locales/zh-CN/auth.json';
 
 import enUSCommon from '@/locales/en-US/common.json';
 import enUSChat from '@/locales/en-US/chat.json';
@@ -121,6 +123,7 @@ import enUSSettingNotification from '@/locales/en-US/setting.notification.json';
 import enUSTask from '@/locales/en-US/task.json';
 import enUSScheduledJob from '@/locales/en-US/scheduled-job.json';
 import enUSAssetTrend from '@/locales/en-US/asset-trend.json';
+import enUSAuth from '@/locales/en-US/auth.json';
 
 // ru-RU locale resources
 import ruRUCommon from '@/locales/ru-RU/common.json';
@@ -150,6 +153,7 @@ import ruRUNotification from '@/locales/ru-RU/notification.json';
 import ruRUTask from '@/locales/ru-RU/task.json';
 import ruRUScheduledJob from '@/locales/ru-RU/scheduled-job.json';
 import ruRUAssetTrend from '@/locales/ru-RU/asset-trend.json';
+import ruRUAuth from '@/locales/ru-RU/auth.json';
 
 export const resources = {
   'zh-CN': {
@@ -179,6 +183,7 @@ export const resources = {
     notification: zhCNNotification,
     task: zhCNTask,
     'scheduled-job': zhCNScheduledJob,
+    auth: zhCNAuth,
     'asset-trend': zhCNAssetTrend,
   },
   'en-US': {
@@ -208,6 +213,7 @@ export const resources = {
     notification: enUSNotification,
     task: enUSTask,
     'scheduled-job': enUSScheduledJob,
+    auth: enUSAuth,
     'asset-trend': enUSAssetTrend,
   },
   'ru-RU': {
@@ -237,6 +243,7 @@ export const resources = {
     notification: ruRUNotification,
     task: ruRUTask,
     'scheduled-job': ruRUScheduledJob,
+    auth: ruRUAuth,
     'asset-trend': ruRUAssetTrend,
   },
 };

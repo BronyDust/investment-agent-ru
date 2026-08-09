@@ -2,7 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@renderer/components/ui/card';
+import { useTranslation } from 'react-i18next';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@renderer/components/ui/card';
 import { Button } from '@renderer/components/ui/button';
 import { Input } from '@renderer/components/ui/input';
 import { Label } from '@renderer/components/ui/label';
@@ -12,6 +19,7 @@ import { useAuthStore } from '@renderer/store/auth/store';
 import type { LoginInput } from '@/types/auth';
 
 export function LoginForm() {
+  const { t } = useTranslation('auth');
   const router = useRouter();
   const searchParams = useSearchParams();
   const { setAuth, setLoading, loading, error, setError } = useAuthStore();
@@ -28,7 +36,7 @@ export function LoginForm() {
   useEffect(() => {
     const token = document.cookie
       .split('; ')
-      .find(row => row.startsWith('auth_token='))
+      .find((row) => row.startsWith('auth_token='))
       ?.split('=')[1];
 
     if (token) {
@@ -42,7 +50,7 @@ export function LoginForm() {
     setError(null);
 
     if (!formData.username || !formData.password) {
-      setError('请输入用户名和密码');
+      setError(t('login.missingCredentials'));
       return;
     }
 
@@ -70,10 +78,10 @@ export function LoginForm() {
         // 跳转到目标页面或默认页面
         router.push(redirectUrl);
       } else {
-        setError(data.message || '登录失败，请稍后重试');
+        setError(data.message || t('login.failed'));
       }
     } catch (err) {
-      setError('网络错误，请检查连接后重试');
+      setError(t('login.networkError'));
     } finally {
       setLoading(false);
     }
@@ -82,8 +90,8 @@ export function LoginForm() {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader>
-        <CardTitle className="text-2xl">欢迎回来</CardTitle>
-        <CardDescription>输入您的用户名和密码登录</CardDescription>
+        <CardTitle className="text-2xl">{t('login.title')}</CardTitle>
+        <CardDescription>{t('login.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -94,11 +102,11 @@ export function LoginForm() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="username">用户名</Label>
+            <Label htmlFor="username">{t('common.username')}</Label>
             <Input
               id="username"
               type="text"
-              placeholder="输入用户名"
+              placeholder={t('common.placeholder.username')}
               value={formData.username}
               onChange={(e) => setFormData({ ...formData, username: e.target.value })}
               disabled={loading}
@@ -107,19 +115,19 @@ export function LoginForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">密码</Label>
+            <Label htmlFor="password">{t('common.password')}</Label>
             <PasswordInput
               id="password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="输入密码"
+              placeholder={t('common.placeholder.password')}
               disabled={loading}
               autoComplete="current-password"
             />
           </div>
 
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? '登录中...' : '登录'}
+            {loading ? t('login.submitting') : t('login.submit')}
           </Button>
         </form>
       </CardContent>

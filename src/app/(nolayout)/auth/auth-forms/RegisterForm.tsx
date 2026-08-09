@@ -2,7 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@renderer/components/ui/card';
+import { useTranslation } from 'react-i18next';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@renderer/components/ui/card';
 import { Button } from '@renderer/components/ui/button';
 import { Input } from '@renderer/components/ui/input';
 import { Label } from '@renderer/components/ui/label';
@@ -16,6 +23,7 @@ interface RegisterFormData extends RegisterInput {
 }
 
 export function RegisterForm() {
+  const { t } = useTranslation('auth');
   const router = useRouter();
   const { setAuth, setLoading, loading, error, setError, setToken } = useAuthStore();
 
@@ -32,21 +40,21 @@ export function RegisterForm() {
 
     // 验证用户名
     if (formData.username.length < 3) {
-      errors.username = '用户名至少 3 个字符';
+      errors.username = t('register.validation.usernameMin');
     } else if (formData.username.length > 30) {
-      errors.username = '用户名最多 30 个字符';
+      errors.username = t('register.validation.usernameMax');
     } else if (!/^[a-zA-Z0-9_]+$/.test(formData.username)) {
-      errors.username = '用户名只能包含字母、数字和下划线';
+      errors.username = t('register.validation.usernameCharset');
     }
 
     // 验证密码
     if (formData.password.length < 6) {
-      errors.password = '密码至少需要 6 个字符';
+      errors.password = t('register.validation.passwordMin');
     }
 
     // 验证密码确认
     if (formData.password !== formData.passwordConfirm) {
-      errors.passwordConfirm = '两次输入的密码不一致';
+      errors.passwordConfirm = t('register.validation.passwordMismatch');
     }
 
     setValidationErrors(errors);
@@ -91,10 +99,10 @@ export function RegisterForm() {
         // 注册成功后跳转到资产页面
         router.push('/asset');
       } else {
-        setError(data.message || '注册失败，请稍后重试');
+        setError(data.message || t('register.failed'));
       }
     } catch (err) {
-      setError('网络错误，请检查连接后重试');
+      setError(t('register.networkError'));
     } finally {
       setLoading(false);
     }
@@ -107,8 +115,8 @@ export function RegisterForm() {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader>
-        <CardTitle className="text-2xl">创建账户</CardTitle>
-        <CardDescription>输入用户名和密码来创建您的账户</CardDescription>
+        <CardTitle className="text-2xl">{t('register.title')}</CardTitle>
+        <CardDescription>{t('register.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -119,11 +127,11 @@ export function RegisterForm() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="username">用户名</Label>
+            <Label htmlFor="username">{t('common.username')}</Label>
             <Input
               id="username"
               type="text"
-              placeholder="输入用户名"
+              placeholder={t('common.placeholder.username')}
               value={formData.username}
               onChange={(e) => setFormData({ ...formData, username: e.target.value })}
               disabled={loading}
@@ -134,20 +142,25 @@ export function RegisterForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">密码</Label>
+            <Label htmlFor="password">{t('common.password')}</Label>
             <PasswordInput
               id="password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="输入密码"
+              placeholder={t('common.placeholder.password')}
               disabled={loading}
             />
             {formData.password && (
               <div className="space-y-1">
                 <div className="flex gap-1">
                   <div
-                    className={`h-1 flex-1 rounded ${isWeakPassword ? 'bg-destructive' : isMediumPassword ? 'bg-yellow-500' : 'bg-green-500'
-                      }`}
+                    className={`h-1 flex-1 rounded ${
+                      isWeakPassword
+                        ? 'bg-destructive'
+                        : isMediumPassword
+                          ? 'bg-yellow-500'
+                          : 'bg-green-500'
+                    }`}
                   />
                   <div
                     className={`h-1 flex-1 rounded ${isMediumPassword || isStrongPassword ? 'bg-yellow-500' : 'bg-muted'}`}
@@ -157,9 +170,9 @@ export function RegisterForm() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  {isWeakPassword && '弱密码'}
-                  {isMediumPassword && '中等强度密码'}
-                  {isStrongPassword && '强密码'}
+                  {isWeakPassword && t('register.passwordStrength.weak')}
+                  {isMediumPassword && t('register.passwordStrength.medium')}
+                  {isStrongPassword && t('register.passwordStrength.strong')}
                 </p>
               </div>
             )}
@@ -169,12 +182,12 @@ export function RegisterForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="passwordConfirm">确认密码</Label>
+            <Label htmlFor="passwordConfirm">{t('common.passwordConfirm')}</Label>
             <PasswordInput
               id="passwordConfirm"
               value={formData.passwordConfirm}
               onChange={(e) => setFormData({ ...formData, passwordConfirm: e.target.value })}
-              placeholder="再次输入密码"
+              placeholder={t('common.placeholder.passwordConfirm')}
               disabled={loading}
             />
             {validationErrors.passwordConfirm && (
@@ -183,7 +196,7 @@ export function RegisterForm() {
           </div>
 
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? '创建中...' : '注册'}
+            {loading ? t('register.submitting') : t('register.submit')}
           </Button>
 
           <p className="text-xs text-muted-foreground text-center">
